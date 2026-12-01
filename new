@@ -1,0 +1,22 @@
+#!/bin/bash
+# Start a new entry:  ./new blog "Why I rewrote it"   (kinds: blog diary essay presentation note)
+set -euo pipefail
+cd "$(dirname "$0")"
+kind="${1:-blog}"; title="${2:-Untitled}"
+slug=$(date +%Y-%m-%d)-$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')
+f="content/$slug.md"
+[ -e "$f" ] && { echo "exists: $f"; exit 1; }
+cat > "$f" <<EOF
+---
+title: "$title"
+date: $(date +%Y-%m-%d)
+kind: $kind
+summary:
+draft: true
+---
+
+EOF
+node build.mjs >/dev/null
+echo "$f"
+echo "Write it, set a summary, remove 'draft: true', then: node build.mjs"
+${EDITOR:-open} "$f"
