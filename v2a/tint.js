@@ -7,9 +7,13 @@
 
   const KEY = 'hue';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The page's own --h in the stylesheet is the single source of truth for the
+  // default; this only overrides it when the visitor has chosen a hue before.
+  const cssDefault = Number(getComputedStyle(root).getPropertyValue('--h').trim());
+  const fallback = Number.isFinite(cssDefault) ? cssDefault : 131;
   const stored = localStorage.getItem(KEY);
   let hue = stored === null ? NaN : Number(stored);
-  if (!Number.isFinite(hue) || hue < 0 || hue > 359) hue = 222;
+  if (!Number.isFinite(hue) || hue < 0 || hue > 359) hue = fallback;
 
   const apply = h => { root.style.setProperty('--h', h.toFixed(1)); };
   apply(hue);

@@ -16,12 +16,19 @@
 </header>
 
 <section class="hero">
-  <div class="blob" aria-hidden="true"></div>
-  <h1>Riccardo&nbsp;Ragni<br>builds software<br>and studies<br>public&nbsp;health.</h1>
+  <h1>Riccardo&nbsp;Ragni<br>builds software<br>and studies<br>public&nbsp;health<span class="stop">.</span></h1>
+  <div class="mesh-wrap" aria-hidden="true"><!--MESH--></div>
+  <figcaption class="mesh-cap">1,463 buildings, Hammersmith &amp; Fulham, at their modelled heights — from my own OpenStreetMap build</figcaption>
 </section>
 
+<div class="tint" role="group" aria-label="Page colour">
+  <label class="tint-l" for="hue">Colour</label>
+  <input id="hue" class="tint-s" type="range" min="0" max="359" value="222" aria-label="Hue">
+  <button id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
+</div>
+
 <section class="strip">
-  <p>Five things worth looking at. Everything else is in the drawer.</p>
+  <p>Five things I have actually finished or am actually working on.</p>
   <p class="avail">Available July&nbsp;2027</p>
 </section>
 
@@ -61,7 +68,7 @@
   <div class="item">
     <span class="num">05</span>
     <span class="name">H&amp;F in 3D</span>
-    <span class="desc">A borough modelled from OpenStreetMap as a base for airflow and transmission work.</span>
+    <span class="desc">A borough modelled from OpenStreetMap as a base for airflow and transmission work. The shape at the top of this page is a slice of it.</span>
     <span class="year">2026</span>
   </div>
 </section>
@@ -81,5 +88,6 @@
   <span class="yr">2026</span>
 </footer>
 
+<script src="tint.js"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 :root{
-  --h:222;
+  --h:131;
   --bg:#e9e9e6; --paper:#f4f4f1; --ink:#0d0d0c; --dim:#6c6c65;
   --accent:hsl(var(--h) 84% 50%);
-  --accent-dk:hsl(var(--h) 84% 36%);
+  --accent-dk:hsl(var(--h) 84% 34%);
+  --accent-ink:hsl(var(--h) 72% 27%);
   --accent-lt:hsl(var(--h) 84% 62%);
   --grotesk:"Helvetica Neue",Helvetica,Inter,"Arial Nova",Arial,sans-serif;
 }
@@ -99,7 +100,7 @@ a.item:hover::after{color:#fff}
   position:relative;z-index:1;margin:28px 0 0;max-width:40ch;
   font-size:12.5px;line-height:1.45;color:var(--dim);
 }
-.stop{color:var(--accent)}
+.stop{color:var(--accent-ink)}
 
 /* ---------- colour control ---------- */
 .tint{
@@ -142,5 +143,5 @@ a.item:hover::after{color:#fff}
   background:var(--accent);
   transition:background .2s linear;
 }
-.label{color:var(--accent)}
+.label{color:var(--accent-ink)}
 .credo p:last-child{color:var(--accent)}
