@@ -1,183 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riccardo Ragni — public health & software</title>
-<meta name="description" content="Riccardo Ragni: MPH at Imperial College London, building software for reading, recommendation, modelling and markets. Projects, essays and public-health work.">
-<meta property="og:title" content="Riccardo Ragni — public health & software">
-<meta property="og:description" content="MPH at Imperial College London. I build things that have to be right: verified editions, reproducible data pipelines, desktop software, trading agents.">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick a direction</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17171a;color:#f2f2ef;
+    font:400 16px/1.5 ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif}
+  .box{max-width:620px;padding:40px 28px}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+  p.sub{color:#9a9a93;margin:0 0 32px}
+  a.opt{display:block;text-decoration:none;color:inherit;border:1px solid #32323a;border-radius:8px;
+    padding:18px 20px;margin-bottom:12px;transition:border-color .15s,background .15s}
+  a.opt:hover{border-color:#6f6f80;background:#1d1d22}
+  .t{font-size:18px;font-weight:600;margin-bottom:4px}
+  .d{color:#9a9a93;font-size:14.5px}
+  .n{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6f6f80;
+    text-transform:uppercase;margin-bottom:8px}
+</style>
 </head>
-<body>
-<header class="site-head"><div class="wrap">
-  <a class="brand" href="index.html">Riccardo Ragni</a>
-  <nav class="main">
-    <a href="#work">Work</a>
-    <a href="#health">Public health</a>
-    <a href="writing.html">Writing</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</div></header>
+<body><div class="box">
+  <h1>Three directions</h1>
+  <p class="sub">Same five projects in all three. Pick one and we'll refine it; mix and match is fine too.</p>
 
-<main class="wrap">
+  <a class="opt" href="v1/"><div class="n">v1</div><div class="t">Dark split-screen</div>
+    <div class="d">Fixed left panel, scrolling work on the right. Teal accent, tag pills. The engineer-portfolio archetype.</div></a>
 
-  <section class="hero">
-    <h1>Riccardo Ragni</h1>
-    <p class="lede">I'm an <strong>MPH candidate at Imperial College London</strong> who builds software. Most of what I make shares one obsession: <strong>the output has to be checkable</strong> — a quote proved against its source, a pipeline that runs from raw files, a claim that names where it came from.</p>
-    <p class="meta-row">
-      <span>London</span><span class="dot">·</span>
-      <span>MPH, Imperial College London — to July 2027</span><span class="dot">·</span>
-      <span><a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a></span>
-    </p>
-  </section>
+  <a class="opt" href="v2/"><div class="n">v2</div><div class="t">Bold Swiss grotesk</div>
+    <div class="d">Huge type, light grey, one vermilion shape. Project names at 46px, full-row hover inversion.</div></a>
 
-  <section id="work">
-    <h2 class="sec">Things I've built</h2>
-    <div class="cards">
-
-      <div class="card wide">
-        <h3><a href="https://github.com/zipslap/deskpet">DeskPet</a></h3>
-        <p>A voxel desktop pet that lives on your screen and talks to any AI — Claude, OpenAI, Gemini, a local Ollama model — with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Electron and TypeScript, ~1,000 unit tests, CI on macOS, Windows and Linux, installers for all three.</p>
-        <div class="card-foot">
-          <span class="tag live">Open source</span>
-          <span class="tag">TypeScript · Electron</span>
-          <span class="tag">v0.10.0</span>
-          <span class="links">
-            <a href="https://github.com/zipslap/deskpet">Repo</a>
-            <a href="https://github.com/zipslap/deskpet/releases">Releases</a>
-          </span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Text Atlas</h3>
-        <p>A reading environment built around a text rather than a reader's settings. It ships Dante's <em>Inferno</em> in Longfellow's 1867 translation as a curated edition: the poem exactly as the source file gives it, with an editorial layer machine-checked line by line against it. Nothing in it needs a network or an account.</p>
-        <div class="card-foot">
-          <span class="tag">TypeScript · Vite</span>
-          <span class="tag">In progress</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Cinematch</h3>
-        <p>Import your Letterboxd export and get a real read on your taste: descriptive statistics, what your reviews say that your ratings don't, predicted ratings for films you haven't seen, a card game played with your own diary, and a 3D room that furnishes itself from your library. Your data never touches disk.</p>
-        <div class="card-foot">
-          <span class="tag">Python · FastAPI</span>
-          <span class="tag">Private beta</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Claude Hub</h3>
-        <p>One window for every coding session I have running: a chat app with a pixel-art city on top. Each session is a tower on a block named after its project, and you can see at a glance which ones are working, which need an answer, and which have finished.</p>
-        <div class="card-foot">
-          <span class="tag">Electron · TypeScript</span>
-          <span class="tag">In progress</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Autonomous trading fund</h3>
-        <p>A set of agents that research, size and place their own trades on the Binance testnet, with a smart-money signal built from top Hyperliquid traders, a scorecard that grades each sleeve, and a master agent over the top. Paper money, real decisions, every one logged.</p>
-        <div class="card-foot">
-          <span class="tag">Python</span>
-          <span class="tag">Research</span>
-        </div>
-      </div>
-
-      <div class="card wide">
-        <h3>Crime Shorts</h3>
-        <p>A semi-automated short-form channel about documented criminal cases whose own evidence contradicts itself, narrated in my voice. Its binding rule is the interesting part: every claim has to come from a fetched source, every quote is copied by code rather than retyped, and the writer and the fact-checker run on different models so one can catch the other.</p>
-        <div class="card-foot">
-          <span class="tag">Pipeline</span>
-          <span class="tag">Source-verified</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="health">
-    <h2 class="sec">Public health</h2>
-    <p class="sec-note">Coursework and independent work from the MPH, plus the data engineering underneath it.</p>
-    <div class="cards">
-
-      <div class="card">
-        <h3>NHS urgent &amp; emergency care: data feasibility audit</h3>
-        <p>Can you actually model coordination between ambulance services and acute trusts with published NHS data? An audit that answers it properly: raw collections left unmodified with checksums, an R pipeline that runs in order from scratch, and coverage checks by trust across the winter.</p>
-        <div class="card-foot">
-          <span class="tag">R</span>
-          <span class="tag">Reproducible</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Hammersmith &amp; Fulham in 3D</h3>
-        <p>An interactive 3D model of the borough built from OpenStreetMap, made as a base for airflow, transmission and disease modelling — buildings at real heights, so an exposure model has somewhere to happen.</p>
-        <div class="card-foot">
-          <span class="tag">OpenStreetMap</span>
-          <span class="tag">Modelling</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="writing">
-    <h2 class="sec">Writing</h2>
-    <p class="sec-note">Essays, notes on what I'm building, and a working diary.</p>
-<!--WRITING:START-->
-<ul class="entries">
-  <li>
-    <div class="entry-top">
-      <h3><a href="writing/2026-12-01-what-this-is.html">What this site is</a></h3>
-      <span class="kind">Blog</span>
-      <time datetime="2026-12-01">1 December 2026</time>
-    </div>
-    <p>A single page for the things I build and write, instead of a trail of repos nobody can find.</p>
-  </li>
-  <li>
-    <div class="entry-top">
-      <h3><a href="writing/2026-11-25-essay-placeholder.html">Essay: replace me</a></h3>
-      <span class="kind">Essay</span>
-      <time datetime="2026-11-25">25 November 2026</time>
-    </div>
-    <p>Placeholder entry. Delete this file or overwrite it with a real essay.</p>
-  </li>
-  <li>
-    <div class="entry-top">
-      <h3><a href="writing/2026-11-20-diary-placeholder.html">Diary: replace me</a></h3>
-      <span class="kind">Diary</span>
-      <time datetime="2026-11-20">20 November 2026</time>
-    </div>
-    <p>Placeholder entry. Diary entries are meant to be short — a few lines on what you did and what broke.</p>
-  </li>
-</ul>
-<!--WRITING:END-->
-    <p class="more"><a href="writing.html">All writing →</a></p>
-  </section>
-
-  <section id="contact">
-    <h2 class="sec">Contact</h2>
-    <p class="sec-note">The fastest way to reach me is email. I'm interested in public-health data work, modelling, and anything where software has to be verifiable.</p>
-    <p class="meta-row" style="margin-top:18px;font-size:16px">
-      <a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a><span class="dot">·</span>
-      <a href="https://github.com/zipslap">github.com/zipslap</a><span class="dot">·</span>
-      <a href="LINKEDIN_URL">LinkedIn</a>
-    </p>
-  </section>
-
-</main>
-
-<footer class="site-foot"><div class="wrap">
-  <div class="social">
-    <a href="mailto:riccardoragni05@gmail.com">Email</a>
-    <a href="https://github.com/zipslap">GitHub</a>
-    <a href="LINKEDIN_URL">LinkedIn</a>
-  </div>
-  <div class="copy">© 2026 Riccardo Ragni</div>
-</div></footer>
-</body>
-</html>
+  <a class="opt" href="v3/"><div class="n">v3</div><div class="t">Monochrome index</div>
+    <div class="d">A ruled catalogue — number, project, stack, status. Monospace metadata, no accent colour, inverts in dark mode.</div></a>
+</div></body></html>
