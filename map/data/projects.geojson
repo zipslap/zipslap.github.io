@@ -1,0 +1,241 @@
+{
+ "type": "FeatureCollection",
+ "height_note": "Tower height is linear in source lines of code, floor 45 m.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "deskpet",
+    "n": "01",
+    "title": "DeskPet",
+    "commits": 16,
+    "stack": "TypeScript \u00b7 Electron",
+    "status": "Shipped",
+    "year": 2026,
+    "url": "https://github.com/zipslap/deskpet",
+    "blurb": "A voxel pet that lives on your desktop and talks to any AI \u2014 Claude, OpenAI, Gemini, a local model \u2014 with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.",
+    "h": 159.0,
+    "loc": 24615,
+    "centre": [
+     -0.2385,
+     51.5225
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.238832,
+       51.522292
+      ],
+      [
+       -0.238168,
+       51.522292
+      ],
+      [
+       -0.238168,
+       51.522708
+      ],
+      [
+       -0.238832,
+       51.522708
+      ],
+      [
+       -0.238832,
+       51.522292
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "atlas",
+    "n": "02",
+    "title": "Text Atlas",
+    "commits": 43,
+    "stack": "TypeScript \u00b7 Vite",
+    "status": "Building",
+    "year": 2026,
+    "url": null,
+    "blurb": "A reading environment built around a text rather than a reader's settings. Dante's Inferno in Longfellow's 1867 translation, with an editorial layer machine-checked line by line against the source. No network, no account, no model at runtime.",
+    "h": 91.4,
+    "loc": 10020,
+    "centre": [
+     -0.23615,
+     51.523278
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.236482,
+       51.52307
+      ],
+      [
+       -0.235818,
+       51.52307
+      ],
+      [
+       -0.235818,
+       51.523486
+      ],
+      [
+       -0.236482,
+       51.523486
+      ],
+      [
+       -0.236482,
+       51.52307
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cinematch",
+    "n": "03",
+    "title": "Cinematch",
+    "commits": 74,
+    "stack": "Python \u00b7 FastAPI",
+    "status": "Building",
+    "year": 2026,
+    "url": null,
+    "blurb": "Import a Letterboxd export and get a read on your taste: what the reviews say that the ratings don't, a predicted rating for films you haven't seen, a card game played with your own diary, and a 3D room furnished from your library. Nothing you upload is written to disk.",
+    "h": 260.0,
+    "loc": 46412,
+    "centre": [
+     -0.2338,
+     51.5236
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.234132,
+       51.523392
+      ],
+      [
+       -0.233468,
+       51.523392
+      ],
+      [
+       -0.233468,
+       51.523808
+      ],
+      [
+       -0.234132,
+       51.523808
+      ],
+      [
+       -0.234132,
+       51.523392
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "uec",
+    "n": "04",
+    "title": "NHS UEC data feasibility audit",
+    "commits": null,
+    "stack": "R",
+    "status": "Thesis groundwork",
+    "year": 2026,
+    "url": null,
+    "blurb": "Before modelling coordination between ambulance services and acute trusts: can published NHS data support it at all? Raw collections kept unmodified and checksummed, a five-stage pipeline that reruns from scratch, coverage tested trust by trust across the winter, and the gaps written down rather than filled in. No synthetic data.",
+    "h": 63.8,
+    "loc": 4064,
+    "centre": [
+     -0.23145,
+     51.523278
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.231782,
+       51.52307
+      ],
+      [
+       -0.231118,
+       51.52307
+      ],
+      [
+       -0.231118,
+       51.523486
+      ],
+      [
+       -0.231782,
+       51.523486
+      ],
+      [
+       -0.231782,
+       51.52307
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "hf3d",
+    "n": "05",
+    "title": "Hammersmith & Fulham in 3D",
+    "commits": null,
+    "stack": "MapLibre GL \u00b7 Python",
+    "status": "Building",
+    "year": 2026,
+    "url": null,
+    "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling \u2014 buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
+    "h": 55.9,
+    "loc": 2349,
+    "centre": [
+     -0.2291,
+     51.5225
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.229432,
+       51.522292
+      ],
+      [
+       -0.228768,
+       51.522292
+      ],
+      [
+       -0.228768,
+       51.522708
+      ],
+      [
+       -0.229432,
+       51.522708
+      ],
+      [
+       -0.229432,
+       51.522292
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
