@@ -9,17 +9,18 @@
     "n": "01",
     "title": "DeskPet",
     "commits": 16,
-    "stack": "TypeScript \u00b7 Electron",
+    "stack": "TypeScript · Electron",
     "status": "Shipped",
     "year": 2026,
     "url": "https://github.com/zipslap/deskpet",
-    "blurb": "A voxel pet that lives on your desktop and talks to any AI \u2014 Claude, OpenAI, Gemini, a local model \u2014 with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.",
+    "blurb": "A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model — with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.",
     "h": 159.0,
     "loc": 24615,
     "centre": [
      -0.2385,
      51.5225
-    ]
+    ],
+    "short": "DeskPet"
    },
    "geometry": {
     "type": "Polygon",
@@ -56,7 +57,7 @@
     "n": "02",
     "title": "Text Atlas",
     "commits": 43,
-    "stack": "TypeScript \u00b7 Vite",
+    "stack": "TypeScript · Vite",
     "status": "Building",
     "year": 2026,
     "url": null,
@@ -66,7 +67,8 @@
     "centre": [
      -0.23615,
      51.523278
-    ]
+    ],
+    "short": "Text Atlas"
    },
    "geometry": {
     "type": "Polygon",
@@ -103,7 +105,7 @@
     "n": "03",
     "title": "Cinematch",
     "commits": 74,
-    "stack": "Python \u00b7 FastAPI",
+    "stack": "Python · FastAPI",
     "status": "Building",
     "year": 2026,
     "url": null,
@@ -113,7 +115,8 @@
     "centre": [
      -0.2338,
      51.5236
-    ]
+    ],
+    "short": "Cinematch"
    },
    "geometry": {
     "type": "Polygon",
@@ -160,7 +163,8 @@
     "centre": [
      -0.23145,
      51.523278
-    ]
+    ],
+    "short": "NHS UEC audit"
    },
    "geometry": {
     "type": "Polygon",
@@ -197,17 +201,18 @@
     "n": "05",
     "title": "Hammersmith & Fulham in 3D",
     "commits": null,
-    "stack": "MapLibre GL \u00b7 Python",
+    "stack": "MapLibre GL · Python",
     "status": "Building",
     "year": 2026,
     "url": null,
-    "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling \u2014 buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
+    "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling — buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
     "h": 55.9,
     "loc": 2349,
     "centre": [
      -0.2291,
      51.5225
-    ]
+    ],
+    "short": "H&F in 3D"
    },
    "geometry": {
     "type": "Polygon",

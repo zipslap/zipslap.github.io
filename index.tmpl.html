@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ragni.it/">
 <meta property="og:title" content="Riccardo Ragni — software and public health">
-<meta property="og:description" content="Five things I have actually finished or am actually working on. MPH, Imperial College London.">
+<meta property="og:description" content="Five projects standing in a model of Hammersmith &amp; Fulham. Each tower is as tall as the project has lines of code.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Add assets/og.png (1200×630) and uncomment for a picture on the LinkedIn card:
 <meta property="og:image" content="https://ragni.it/assets/og.png"> -->
@@ -24,9 +24,25 @@
 </header>
 
 <section class="hero">
-  <h1>Riccardo&nbsp;Ragni<br>builds software<br>and studies<br>public&nbsp;health<button type="button" class="stop" id="tint" aria-label="Change the page colour" title="Click to change the colour — hold to run through them">.</button><span class="stop-hint" id="tint-hint" aria-hidden="true">click</span></h1>
-  <div class="mesh-wrap" aria-hidden="true"><!--MESH--></div>
-  <figcaption class="mesh-cap">1,463 buildings, Hammersmith &amp; Fulham, at their modelled heights — from my own OpenStreetMap build</figcaption>
+  <div class="scene"><!--MESH--></div>
+
+  <div class="herotext">
+    <h1>Riccardo&nbsp;Ragni<br>builds software<br>and studies<br>public&nbsp;health<button type="button" class="stop" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the page colour" title="Change the colour">.</button></h1>
+    <p class="lede">Every block here is a real building. The five towers are mine &mdash; each one stands as tall as the project has lines of code. Click a tower.</p>
+    <div class="tintpop" id="tintpop" hidden>
+      <label class="tint-l" for="hue">Colour</label>
+      <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
+      <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
+    </div>
+  </div>
+
+  <figcaption class="scene-cap">
+    {{BUILDINGS}} buildings of Hammersmith &amp; Fulham at their modelled heights, from my own
+    OpenStreetMap build &mdash; the same model I use as a base for airflow and transmission work.
+    {{PCT_LEVELS}}% of these heights come from mapped floor counts; the rest are inferred from what
+    the building is for. The towers are not real: they are the five projects below,
+    dropped on the open ground of Wormwood Scrubs.
+  </figcaption>
 </section>
 
 <section class="strip">
@@ -37,42 +53,60 @@
 <section class="list" id="work">
   <h2 class="label">Software</h2>
 
-  <a class="item" href="https://github.com/zipslap/deskpet">
+  <article class="item" id="deskpet">
     <span class="num">01</span>
-    <span class="name">DeskPet</span>
-    <span class="desc">A desktop pet that talks to any AI. Open source, installers for three platforms.</span>
+    <h3 class="name">DeskPet</h3>
+    <p class="desc">A voxel pet that lives on your desktop and talks to any AI &mdash; Claude, OpenAI,
+      Gemini, a local model &mdash; with offline voices and speech recognition. Ask it to become a
+      mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.</p>
+    <p class="meta">TypeScript · Electron <span class="sep">/</span> Shipped <span class="sep">/</span> 24,615 lines</p>
+    <p class="links"><a href="https://github.com/zipslap/deskpet">GitHub ↗</a></p>
     <span class="year">2026</span>
-  </a>
+  </article>
 
-  <div class="item">
+  <article class="item" id="atlas">
     <span class="num">02</span>
-    <span class="name">Text Atlas</span>
-    <span class="desc">Dante's <em>Inferno</em> as a curated edition, every line proved against its source.</span>
+    <h3 class="name">Text Atlas</h3>
+    <p class="desc">A reading environment built around a text rather than a reader's settings.
+      Dante's <em>Inferno</em> in Longfellow's 1867 translation, with an editorial layer
+      machine-checked line by line against the source. No network, no account, no model at runtime.</p>
+    <p class="meta">TypeScript · Vite <span class="sep">/</span> Building <span class="sep">/</span> 10,020 lines</p>
     <span class="year">2026</span>
-  </div>
+  </article>
 
-  <div class="item">
+  <article class="item" id="cinematch">
     <span class="num">03</span>
-    <span class="name">Cinematch</span>
-    <span class="desc">Your Letterboxd export, read back to you. Nothing is written to disk.</span>
+    <h3 class="name">Cinematch</h3>
+    <p class="desc">Import a Letterboxd export and get a read on your taste: what the reviews say
+      that the ratings don't, a predicted rating for films you haven't seen, a card game played with
+      your own diary, and a 3D room furnished from your library. Nothing you upload is written to disk.</p>
+    <p class="meta">Python · FastAPI <span class="sep">/</span> Building <span class="sep">/</span> 46,412 lines</p>
     <span class="year">2026</span>
-  </div>
+  </article>
 
   <h2 class="label">Public health</h2>
 
-  <div class="item">
+  <article class="item" id="uec">
     <span class="num">04</span>
-    <span class="name">NHS UEC audit</span>
-    <span class="desc">Thesis groundwork: can published NHS data carry a coordination model? An answer, with the gaps written down.</span>
+    <h3 class="name">NHS UEC data feasibility audit</h3>
+    <p class="desc">Before modelling coordination between ambulance services and acute trusts: can
+      published NHS data support it at all? Raw collections kept unmodified and checksummed, a
+      five-stage pipeline that reruns from scratch, coverage tested trust by trust across the winter,
+      and the gaps written down rather than filled in. No synthetic data.</p>
+    <p class="meta">R <span class="sep">/</span> Thesis groundwork <span class="sep">/</span> 4,064 lines</p>
     <span class="year">2026</span>
-  </div>
+  </article>
 
-  <div class="item">
+  <article class="item" id="hf3d">
     <span class="num">05</span>
-    <span class="name">H&amp;F in 3D</span>
-    <span class="desc">A borough modelled from OpenStreetMap as a base for airflow and transmission work. The shape at the top of this page is a slice of it.</span>
+    <h3 class="name">Hammersmith &amp; Fulham in 3D</h3>
+    <p class="desc">The borough modelled from OpenStreetMap as a base for airflow, transmission and
+      disease modelling &mdash; buildings at real heights, a 500 m context ring kept because upwind
+      buildings matter, and a colour mode showing which heights are measured and which are inferred.
+      You are standing in it: the city at the top of this page is one slice of this model.</p>
+    <p class="meta">MapLibre GL · Python <span class="sep">/</span> Building <span class="sep">/</span> 2,349 lines</p>
     <span class="year">2026</span>
-  </div>
+  </article>
 </section>
 
 <section class="credo">
@@ -86,10 +120,10 @@
 <footer class="foot">
   <a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a>
   <a href="https://github.com/zipslap">GitHub</a>
-  <a href="LINKEDIN_URL">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">LinkedIn</a>
   <span class="yr">2026</span>
 </footer>
 
-<script src="tint.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
