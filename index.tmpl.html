@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ragni.it/">
 <meta property="og:title" content="Riccardo Ragni — software and public health">
-<meta property="og:description" content="An interactive model of Hammersmith &amp; Fulham. Five projects stand in it: three markers on open ground, one on the hospital it is about, one that is the model itself.">
+<meta property="og:description" content="An interactive model of Hammersmith &amp; Fulham. Five buildings in it carry a project: click one to read about it.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Add assets/og.png (1200×630) and uncomment for a picture on the LinkedIn card:
 <meta property="og:image" content="https://ragni.it/assets/og.png"> -->
@@ -18,42 +18,68 @@
 </head>
 <body>
 
-<div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. The five projects are also listed below the map." role="application"></div>
+<div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. Five buildings carry a project; the same five are listed below the map." role="application"></div>
 
 <header class="hud top">
-  <button type="button" class="mark" id="overview" title="Back to the whole borough">R.R.</button>
+  <button type="button" class="mark" id="me" aria-expanded="false" aria-controls="bio">
+    <span class="mark-n">Riccardo Ragni</span>
+    <span class="mark-s">About</span>
+  </button>
+  <div class="tintwrap">
+    <button type="button" class="tint" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the colour" title="Change the colour"></button>
+    <div class="tintpop" id="tintpop" hidden>
+      <label class="tint-l" for="hue">Colour</label>
+      <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
+      <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
+    </div>
+  </div>
   <p class="where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">{{BUILDINGS}}</span></p>
   <nav class="links" aria-label="Contact">
-    <a href="mailto:riccardoragni05@gmail.com">Email</a>
-    <a href="https://github.com/zipslap">GitHub</a>
-    <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">LinkedIn</a>
+    <a href="mailto:riccardoragni05@gmail.com">
+      <span class="k-long">riccardoragni05@gmail.com</span><span class="k-short">Email</span></a>
+    <a href="https://github.com/zipslap">
+      <span class="k-long">github.com/zipslap</span><span class="k-short">GitHub</span></a>
+    <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">
+      <span class="k-long">linkedin.com/in/riccardo-ragni-36a099328</span><span class="k-short">LinkedIn</span></a>
   </nav>
 </header>
 
 <section class="hud intro" id="intro">
-  <h1>Riccardo&nbsp;Ragni builds software and studies public&nbsp;health<button type="button" class="stop" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the page colour" title="Change the colour">.</button></h1>
-  <p>MPH, Imperial College London. Five projects stand in this model of the borough:
-     three as markers on the open ground of Wormwood Scrubs, one on the hospital it is
-     about, one that <em>is</em> the model. Available July&nbsp;2027.</p>
-  <div class="tintpop" id="tintpop" hidden>
-    <label class="tint-l" for="hue">Colour</label>
-    <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
-    <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
-  </div>
+  <h1>Riccardo&nbsp;Ragni builds software and studies public&nbsp;health</h1>
+  <p>MPH, Imperial College London. Five of the buildings in this model carry a
+     project — they are lit darker than the rest. Click one to read it.
+     Available July&nbsp;2027.</p>
 </section>
 
-<nav class="hud dock" id="dock" aria-label="Projects"></nav>
+<aside class="hud bio" id="bio" hidden>
+  <button type="button" class="p-close" id="bio-close" aria-label="Close">✕</button>
+  <p class="p-n">About</p>
+  <h2 class="p-t">Riccardo Ragni</h2>
+  <p class="p-b">Based in London. BA in Global Health and Social Medicine from King's
+     College London, now an MPH at Imperial College London, finishing July&nbsp;2027.</p>
+  <p class="p-b">I work where the two halves of this page meet: health services, and the
+     software that measures them. My dissertation was a cross-country panel analysis of
+     demographic ageing and economic growth, in R and Stata; my MPH project is a simulation
+     of how delays build up in NHS urgent and emergency care. Alongside that I build and
+     ship my own things — the five buildings standing out on this map.</p>
+  <p class="p-b">What I am after: a research or analyst role in hospital operations and
+     service evaluation, close enough to the ward that the measurement changes what happens
+     on it. Available from July&nbsp;2027.</p>
+  <p class="p-w"><a class="p-link" href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a></p>
+</aside>
+
+<nav class="hud jump" id="dock" aria-label="Projects (keyboard)"></nav>
 
 <aside class="hud panel" id="panel" hidden aria-live="polite"></aside>
 
 <button type="button" class="hud reset" id="reset">Overview</button>
 
-<div class="hud hint" id="hint">Drag to look around <span class="sep">/</span> scroll to zoom <span class="sep">/</span> right-drag to orbit</div>
+<div class="hud hint" id="hint">Drag to look around <span class="sep">/</span> scroll to zoom <span class="sep">/</span> click a dark building</div>
 
 <footer class="hud credit">
   <span>Buildings: OpenStreetMap contributors (ODbL), heights modelled</span>
   <span class="sep">/</span>
-  <span>Project markers are not buildings</span>
+  <span>A project's building is a stand-in, not its address</span>
 </footer>
 
 <noscript>

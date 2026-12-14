@@ -33,33 +33,50 @@ button{font:inherit;color:inherit}
 /* every overlay sits above the canvas but only takes the pointer where it must */
 .hud{position:fixed;z-index:5}
 
-/* ---------- top bar ---------- */
+/* ---------- top bar: the name and the links never leave ---------- */
 .top{
-  top:0;left:0;right:0;display:flex;align-items:center;gap:16px;
+  top:0;left:0;right:0;display:flex;align-items:center;gap:10px;
   padding:calc(var(--gut) * .72) var(--gut);
   font-size:13px;letter-spacing:.01em;pointer-events:none;
 }
 .top>*{pointer-events:auto}
 .mark{
-  font-weight:700;font-size:14px;letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:9px;
   background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:7px 12px;cursor:pointer;backdrop-filter:blur(8px);
+  padding:7px 14px;cursor:pointer;backdrop-filter:blur(8px);
   transition:color .18s,border-color .18s;
 }
-.mark:hover{color:var(--accent-ink);border-color:var(--accent)}
+.mark:hover,.mark[aria-expanded="true"]{color:var(--accent-ink);border-color:var(--accent)}
+.mark-n{font-weight:700;font-size:14px;letter-spacing:-.015em;white-space:nowrap}
+.mark-s{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mark:hover .mark-s,.mark[aria-expanded="true"] .mark-s{color:var(--accent-ink)}
+
+/* the colour dot sits beside the name and its slider hangs under it */
+.tintwrap{position:relative;display:flex;align-items:center}
+.tint{
+  width:26px;height:26px;border-radius:50%;padding:0;cursor:pointer;
+  background:var(--accent);border:1px solid var(--line);
+  box-shadow:inset 0 0 0 2px var(--glass);transition:transform .18s,box-shadow .18s;
+}
+.tint:hover,.tint[aria-expanded="true"]{transform:scale(1.08);box-shadow:inset 0 0 0 3px var(--glass)}
+.tint:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
 .where{
   margin:0;display:flex;align-items:center;gap:8px;color:var(--dim);
   background:var(--glass);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px);
+  white-space:nowrap;
 }
 .where .place{font-weight:600;color:var(--ink)}
 #context{font-variant-numeric:tabular-nums}
 .sep{opacity:.4}
-.links{margin-left:auto;display:flex;gap:4px}
+.links{margin-left:auto;display:flex;gap:4px;min-width:0}
 .links a{
   background:var(--glass);border-radius:999px;padding:7px 13px;font-weight:600;
-  backdrop-filter:blur(8px);transition:color .18s;
+  backdrop-filter:blur(8px);transition:color .18s,border-color .18s;
+  border:1px solid transparent;white-space:nowrap;
 }
-.links a:hover{color:var(--accent-ink)}
+.links a:hover,.links a:focus-visible{color:var(--accent-ink);border-color:var(--accent)}
+.k-short{display:none}
 
 /* ---------- introduction: small, and it gets out of the way ---------- */
 .intro{
@@ -82,10 +99,9 @@ button{font:inherit;color:inherit}
   position:absolute;top:0;left:0;display:flex;align-items:baseline;gap:7px;
   background:var(--glass);border:1px solid var(--line);border-radius:999px;
   padding:5px 12px 6px;box-shadow:var(--shadow);backdrop-filter:blur(6px);
-  cursor:pointer;pointer-events:auto;white-space:nowrap;
+  pointer-events:none;white-space:nowrap;
   transition:opacity .22s,color .18s,border-color .18s;
 }
-.label:hover,.label:focus-visible{border-color:var(--accent);color:var(--accent-ink)}
 .label.off{opacity:0;pointer-events:none}
 /* a lifted label keeps a leader down to the thing it names */
 .label.lifted::after{
@@ -95,22 +111,38 @@ button{font:inherit;color:inherit}
 .l-n{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
 .l-t{font-size:13px;font-weight:700;letter-spacing:-.02em}
 
-/* ---------- dock ---------- */
-.dock{
+/* ---------- keyboard route to the five buildings ----------
+   Out of sight until one of the buttons takes focus: clicking a building is the
+   way in, this is the way in without a mouse. */
+.jump{
   left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
   display:flex;gap:6px;flex-wrap:wrap;max-width:min(620px,calc(100vw - var(--gut) * 2));
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;
 }
-.dock-item{
+.jump:focus-within{opacity:1;transform:none;pointer-events:auto}
+.jump-item{
   display:flex;align-items:baseline;gap:7px;cursor:pointer;
   background:var(--glass);border:1px solid var(--line);border-radius:999px;
   padding:8px 14px;box-shadow:var(--shadow);backdrop-filter:blur(8px);
   transition:background .18s,color .18s,border-color .18s;
 }
-.dock-item:hover{border-color:var(--accent)}
-.dock-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.dock-item.on .d-n{color:rgba(255,255,255,.8)}
+.jump-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.jump-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.jump-item.on .d-n{color:rgba(255,255,255,.8)}
 .d-n{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
 .d-t{font-size:13px;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- about: same card, on the name's side ---------- */
+.bio{
+  left:var(--gut);top:calc(var(--gut) * 3.6);width:min(420px,calc(100vw - var(--gut) * 2));
+  max-height:min(74vh,660px);overflow:auto;
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px 22px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  opacity:0;transform:translateY(-8px);transition:opacity .24s,transform .24s;
+}
+.bio.on{opacity:1;transform:none}
+.bio[hidden]{display:none}
+.bio .p-b+.p-b{margin-top:-4px}
 
 /* ---------- project panel ---------- */
 .panel{
@@ -163,16 +195,12 @@ button{font:inherit;color:inherit}
 }
 
 /* ---------- colour control ---------- */
-.stop{
-  font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--accent-ink);
-  background:none;border:0;padding:0;margin:0;appearance:none;cursor:pointer;transition:color .2s;
-}
-.stop:hover,.stop[aria-expanded="true"]{color:var(--accent)}
-.stop:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-.tintpop[hidden],.panel[hidden]{display:none}
+.tintpop[hidden],.panel[hidden],.bio[hidden]{display:none}
 .tintpop{
-  display:flex;align-items:center;gap:12px;margin-top:16px;
-  padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  position:absolute;top:calc(100% + 8px);left:-6px;z-index:6;
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(10px);
   opacity:0;transform:translateY(-5px);transition:opacity .18s,transform .18s;
 }
 .tintpop.on{opacity:1;transform:none}
@@ -198,35 +226,48 @@ button{font:inherit;color:inherit}
 .tint-b:hover{color:var(--ink);border-color:var(--ink)}
 .tint-b[aria-pressed="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
 
-/* ---------- small screens: the map keeps the top, the interface the bottom ---------- */
+/* ---------- small screens: the name and the links stay on the top ---------- */
+@media (max-width:1180px){
+  .k-long{display:none}
+  .k-short{display:inline}
+}
 @media (max-width:860px){
-  .top{gap:8px;flex-wrap:wrap}
+  .top{gap:8px;row-gap:8px;flex-wrap:wrap}
   .where{order:3;width:100%;font-size:12px}
-  .links{margin-left:auto}
-  .intro{top:auto;bottom:calc(var(--gut) + 104px + env(safe-area-inset-bottom,0px));
+  .links{margin-left:auto;gap:3px}
+  .links a{padding:7px 11px;font-size:12px}
+  .mark{padding:7px 12px}
+  .mark-n{font-size:13px}
+  .mark-s{display:none}
+  .tintpop{left:auto;right:-6px}
+  .intro{top:auto;bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
     left:var(--gut);right:var(--gut);max-width:none;padding:16px 18px 14px}
   .intro h1{font-size:20px}
   .intro p{font-size:12.5px}
-  .panel{
+  .panel,.bio{
     top:auto;left:0;right:0;bottom:0;width:100%;max-height:68dvh;
     border-radius:20px 20px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
     transform:translateY(18px);
   }
-  .dock{
+  .jump{
     left:0;right:0;bottom:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;
     padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));
     scrollbar-width:none;
   }
-  .dock::-webkit-scrollbar{display:none}
-  .dock-item{flex:0 0 auto}
+  .jump::-webkit-scrollbar{display:none}
+  .jump-item{flex:0 0 auto}
   .credit{display:none}
   .hint{display:none}
   .reset{bottom:calc(var(--gut) + 150px);right:var(--gut);padding:8px 14px}
-  .maplibregl-ctrl-bottom-right{margin-bottom:calc(var(--gut) + 86px)}
+  /* drag, pinch and two fingers do all of this on a touch screen */
+  .maplibregl-ctrl-bottom-right{display:none}
+}
+@media (max-width:520px){
+  .where{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .intro,.panel,.label,.tintpop{transition:none}
+  .intro,.panel,.bio,.label,.tintpop{transition:none}
 }
 
 /* ---------- no JavaScript ---------- */

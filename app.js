@@ -5,10 +5,10 @@
  * No projection of my own sits between the data and the screen, so nothing can
  * drift out of place when the camera moves.
  *
- * The five projects are anchored geographically, not placed by eye:
- *   - three have no address, so they are markers on the open ground of the Scrubs
- *   - one grows out of the roof of the hospital it is about
- *   - one is the model itself, so selecting it lights the whole city
+ * The five projects are not markers. Each one is carried by a building that is
+ * already in the model, tagged "pj" by build_city.py. The buildings are chosen
+ * for the skyline, not for any connection to the project, and a project is
+ * reached only by clicking its building.
  */
 (function () {
   'use strict';
@@ -44,10 +44,28 @@
     cityLit: hsl(hue, 85, 62),
     cityPick: hsl(hue, 90, 26),
     cityDim: hsl(hue, 30, 72),
-    marker: INK,
-    markerLit: hsl(hue, 85, 55),
+    host: INK,
+    hostLit: hsl(hue, 55, 95),   // a lit host reads as a lamp among the green
     ring: hsl(hue, 85, 45)
   });
+
+  /* ---------- how a building is painted ---------- */
+
+  // One expression for the whole city. A building carrying a project is ink,
+  // so it reads as deliberate against the green; the rest take the height ramp.
+  function cityColour(p) {
+    const sel = ['boolean', ['feature-state', 'sel'], false];
+    const hov = ['boolean', ['feature-state', 'hover'], false];
+    return [
+      'case',
+      ['all', ['has', 'pj'], ['any', sel, hov]], p.hostLit,
+      ['has', 'pj'], p.host,
+      sel, p.cityPick,
+      hov, p.cityLit,
+      cityLit ? p.cityLit
+              : ['interpolate', ['linear'], ['get', 'h'], 3, p.cityLow, 12, p.city, 30, p.cityHigh]
+    ];
+  }
 
   /* ---------- style ---------- */
 
@@ -62,8 +80,7 @@
         water: src('water.json'),
         roads: src('roads.json'),
         rail: src('rail.json'),
-        city: src('city.json'),
-        projects: src('projects.json')
+        city: src('city.json')
       },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': p.bg } },
@@ -104,13 +121,7 @@
         {
           id: 'city', type: 'fill-extrusion', source: 'city',
           paint: {
-            'fill-extrusion-color': [
-              'case',
-              ['boolean', ['feature-state', 'sel'], false], p.cityPick,
-              ['boolean', ['feature-state', 'hover'], false], p.cityLit,
-              ['interpolate', ['linear'], ['get', 'h'],
-                3, p.cityLow, 12, p.city, 30, p.cityHigh]
-            ],
+            'fill-extrusion-color': cityColour(p),
             'fill-extrusion-height': ['get', 'h'],
             'fill-extrusion-base': 0,
             'fill-extrusion-opacity': 0.97,
@@ -118,24 +129,13 @@
           }
         },
         {
-          id: 'project-ring', type: 'line', source: 'projects',
+          // an accent line around the footprint of a building that carries a
+          // project: enough to say "this one is a door", drawn on the ground
+          id: 'host-ring', type: 'line', source: 'city',
+          filter: ['has', 'pj'],
           paint: {
             'line-color': p.ring,
-            'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1.5, 17, 4]
-          }
-        },
-        {
-          id: 'projects', type: 'fill-extrusion', source: 'projects',
-          paint: {
-            'fill-extrusion-color': [
-              'case', ['boolean', ['feature-state', 'sel'], false], p.markerLit,
-              ['boolean', ['feature-state', 'hover'], false], p.markerLit,
-              p.marker
-            ],
-            'fill-extrusion-height': ['get', 'top'],
-            'fill-extrusion-base': ['get', 'base'],
-            'fill-extrusion-opacity': 0.88,
-            'fill-extrusion-vertical-gradient': true
+            'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1.4, 17, 4]
           }
         }
       ]
@@ -152,26 +152,15 @@
     set('roads-minor', 'line-color', p.road);
     set('roads-mid', 'line-color', p.roadMid);
     set('roads-major', 'line-color', p.roadMajor);
-    set('city', 'fill-extrusion-color', [
-      'case',
-      ['boolean', ['feature-state', 'sel'], false], p.cityPick,
-      ['boolean', ['feature-state', 'hover'], false], p.cityLit,
-      cityLit ? p.cityLit : ['interpolate', ['linear'], ['get', 'h'],
-                3, p.cityLow, 12, p.city, 30, p.cityHigh]
-    ]);
-    set('project-ring', 'line-color', p.ring);
-    set('projects', 'fill-extrusion-color', [
-      'case', ['boolean', ['feature-state', 'sel'], false], p.markerLit,
-      ['boolean', ['feature-state', 'hover'], false], p.markerLit,
-      p.marker
-    ]);
+    set('city', 'fill-extrusion-color', cityColour(p));
+    set('host-ring', 'line-color', p.ring);
     document.documentElement.style.setProperty('--h', hue.toFixed(1));
   }
 
   /* ---------- state ---------- */
 
   let map, meta, projects = [], byId = {}, labels = [];
-  let selected = null, hovered = null, cityLit = false, home = null;
+  let selected = null, hovered = null, cityLit = false, home = null, closeBio = null;
 
   /* ---------- labels: DOM, anchored to the geography ---------- */
 
@@ -190,7 +179,7 @@
         const mpp = metresPerPixel(l.centre[1], zoom);
         // a point h metres up appears this far up the screen; the cosine is the
         // foreshortening as the camera tilts towards the horizon
-        const metres = l.project.anchor === 'city' ? 0 : l.project.base + l.project.height;
+        const metres = l.project.height;   // the host building's own roof
         // MapLibre keeps extrusions nearly screen-vertical, so the apparent rise
         // is the flat metres-to-pixels with only a little perspective taken out
         const rise = metres / mpp * (1 - 0.1 * Math.sin(pitch));
@@ -225,26 +214,28 @@
 
   function buildLabels() {
     const layer = el('div', 'labels');
-    labels = projects.filter(p => p.anchor !== 'city').map(p => {
-      const node = el('button', 'label');
-      node.type = 'button';
+    labels = projects.map(p => {
+      const node = el('div', 'label');
       node.innerHTML = `<span class="l-n">${p.n}</span><span class="l-t">${p.short}</span>`;
-      node.addEventListener('click', e => { e.stopPropagation(); select(p.id, true); });
       layer.appendChild(node);
       return { project: p, node, centre: p.centre };
     });
     document.body.appendChild(layer);
   }
 
-  /* ---------- the dock: every project reachable without the map ---------- */
+  /* ---------- keyboard route to the same five buildings ----------
+   * The projects are meant to be reached by clicking their building. These
+   * buttons are the way in without a mouse: they stay out of sight until one
+   * of them takes focus. */
 
   function buildDock() {
     const dock = $('#dock');
     projects.forEach(p => {
-      const b = el('button', 'dock-item');
+      const b = el('button', 'jump-item');
       b.type = 'button';
       b.dataset.project = p.id;
       b.innerHTML = `<span class="d-n">${p.n}</span><span class="d-t">${p.short}</span>`;
+      b.setAttribute('aria-label', 'Go to ' + p.title);
       b.addEventListener('click', () => select(p.id, true));
       dock.appendChild(b);
     });
@@ -254,9 +245,9 @@
 
   function openPanel(p) {
     const panel = $('#panel');
-    const where = p.anchor === 'building'
-      ? `Anchored to ${p.building_name || 'a real building'}`
-      : p.anchor === 'city' ? 'This is the whole model' : 'Marker on open ground';
+    const where = p.building_name
+      ? `Stands in ${p.building_name}`
+      : 'Stand-in building';
     panel.innerHTML = '';
     const close = el('button', 'p-close', '✕');
     close.type = 'button';
@@ -296,11 +287,8 @@
 
   function markerState(id, state, on) {
     const p = byId[id];
-    if (!p || p.anchor === 'city') return;
-    const idx = projects.filter(q => q.anchor !== 'city').findIndex(q => q.id === id);
-    if (idx < 0) return;
-    map.setFeatureState({ source: 'projects', id: idx }, { [state]: on });
-    if (p.building != null) map.setFeatureState({ source: 'city', id: p.building }, { [state]: on });
+    if (!p || p.building == null) return;
+    map.setFeatureState({ source: 'city', id: p.building }, { [state]: on });
   }
 
   function select(id, moveCamera) {
@@ -309,26 +297,23 @@
     if (selected && selected !== id) markerState(selected, 'sel', false);
     selected = id;
     markerState(id, 'sel', true);
-    setCityLit(p.anchor === 'city');
-    document.querySelectorAll('.dock-item').forEach(b =>
+    setCityLit(!!p.lights);
+    document.querySelectorAll('.jump-item').forEach(b =>
       b.classList.toggle('on', b.dataset.project === id));
     $('#context').textContent = p.short;
     collapseIntro();
+    if (closeBio) closeBio();
     openPanel(p);
     if (moveCamera) {
-      if (p.anchor === 'city') {
-        overview();
-      } else {
-        const move = {
-          center: p.centre,
-          zoom: Math.min(Math.max(map.getZoom(), 15.0), 15.9),
-          pitch: 52,
-          bearing: bearingToCity(p.centre),
-          offset: panelOffset(),
-          essential: true
-        };
-        REDUCED ? map.jumpTo(move) : map.flyTo(Object.assign({ duration: 1500, curve: 1.3 }, move));
-      }
+      const move = {
+        center: p.centre,
+        zoom: Math.min(Math.max(map.getZoom(), 15.4), 16.4),
+        pitch: 52,
+        bearing: bearingToCity(p.centre),
+        offset: panelOffset(),
+        essential: true
+      };
+      REDUCED ? map.jumpTo(move) : map.flyTo(Object.assign({ duration: 1500, curve: 1.3 }, move));
     }
     placeLabels();
   }
@@ -337,7 +322,7 @@
     if (selected) markerState(selected, 'sel', false);
     selected = null;
     setCityLit(false);
-    document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.jump-item').forEach(b => b.classList.remove('on'));
     $('#context').textContent = meta.buildings.toLocaleString() + ' buildings';
     closePanel();
     placeLabels();
@@ -361,25 +346,40 @@
       : [0, Math.min(90, innerHeight * 0.1)];
   }
 
+  // You should never be able to pull back past the whole model. fitBounds has
+  // to be free to pick its own zoom, so the floor is set from the zoom it lands
+  // on, once the camera has settled, and it is re-measured on every resize.
+  function clampZoomOut() {
+    map.once('moveend', () => {
+      const z = map.getZoom();
+      if (Number.isFinite(z)) map.setMinZoom(Math.max(11, z - 0.25));
+    });
+  }
+
   function overview() {
-    const b = meta.bounds;
+    map.setMinZoom(11);        // let fitBounds pick freely, then clamp to it
     const wide = innerWidth > 860;
-    // frame the middle of the window: the city should run off the edges rather
-    // than sit as an island in the viewport
-    const k = wide ? 0.46 : 0.52;
-    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-    const hx = (b[2] - b[0]) / 2 * k, hy = (b[3] - b[1]) / 2 * k;
+    // Frame the five buildings that carry a project, with room around them, so
+    // the overview always has all five in it and the city still runs off the
+    // edges rather than sitting as an island in the viewport.
+    const lons = projects.map(p => p.centre[0]), lats = projects.map(p => p.centre[1]);
+    const pad = 0.22;
+    let w = Math.min(...lons), e = Math.max(...lons);
+    let s2 = Math.min(...lats), n = Math.max(...lats);
+    const mx = (e - w) * pad, my = (n - s2) * pad;
+    w -= mx; e += mx; s2 -= my; n += my;
     // fitBounds measures the bounds flat, so a pitched camera leaves the city
     // sitting low in the frame; the offset puts it back in the middle
-    map.fitBounds([[cx - hx, cy - hy], [cx + hx, cy + hy]], {
-      pitch: wide ? 46 : 40,
+    map.fitBounds([[w, s2], [e, n]], {
+      pitch: wide ? 46 : 36,
       bearing: -18,
-      padding: wide ? { top: 110, right: 80, bottom: 150, left: 80 }
-                    : { top: 90, right: 20, bottom: 230, left: 20 },
-      offset: [0, wide ? innerHeight * 0.06 : innerHeight * 0.03],
+      padding: wide ? { top: 110, right: 80, bottom: 120, left: 80 }
+                    : { top: 56, right: 14, bottom: 210, left: 14 },
+      offset: [0, wide ? innerHeight * 0.05 : 0],
       duration: REDUCED ? 0 : 1200,
       essential: true
     });
+    clampZoomOut();
   }
 
   function collapseIntro() {
@@ -387,6 +387,30 @@
     if (intro && !intro.classList.contains('gone')) intro.classList.add('gone');
     const hint = $('#hint');
     if (hint) hint.classList.add('gone');
+  }
+
+  /* ---------- about ---------- */
+
+  function bioControl() {
+    const btn = $('#me'), bio = $('#bio'), close = $('#bio-close');
+    if (!btn || !bio) return;
+    const isOpen = () => !bio.hidden;
+    const open = () => {
+      bio.hidden = false;
+      requestAnimationFrame(() => bio.classList.add('on'));
+      btn.setAttribute('aria-expanded', 'true');
+      collapseIntro();
+      close.focus({ preventScroll: true });
+    };
+    const shut = () => {
+      bio.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { if (!bio.classList.contains('on')) bio.hidden = true; }, 240);
+    };
+    btn.addEventListener('click', () => (isOpen() ? shut() : open()));
+    close.addEventListener('click', () => { shut(); btn.focus(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { shut(); btn.focus(); } });
+    return { shut, isOpen };
   }
 
   /* ---------- colour control ---------- */
@@ -454,37 +478,31 @@
     const canvas = map.getCanvas();
     let hoverCity = null;
 
+    const clearCity = () => {
+      if (hoverCity !== null) {
+        map.setFeatureState({ source: 'city', id: hoverCity }, { hover: false });
+        hoverCity = null;
+      }
+    };
+
     map.on('mousemove', e => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['projects', 'project-ring'] });
-      const id = hits.length ? hits[0].properties.id : null;
-      if (id !== hovered) {
-        if (hovered) markerState(hovered, 'hover', false);
-        hovered = id;
-        if (id) markerState(id, 'hover', true);
-      }
-      if (id) {
-        canvas.style.cursor = 'pointer';
-        if (hoverCity !== null) { map.setFeatureState({ source: 'city', id: hoverCity }, { hover: false }); hoverCity = null; }
-        return;
-      }
-      canvas.style.cursor = '';
       const b = map.queryRenderedFeatures(e.point, { layers: ['city'] });
-      const bid = b.length ? b[0].id : null;
-      if (bid !== hoverCity) {
-        if (hoverCity !== null) map.setFeatureState({ source: 'city', id: hoverCity }, { hover: false });
-        hoverCity = bid;
-        if (bid !== null) map.setFeatureState({ source: 'city', id: bid }, { hover: true });
-      }
+      const feat = b.length ? b[0] : null;
+      const bid = feat ? feat.id : null;
+      if (bid !== hoverCity) { clearCity(); hoverCity = bid; }
+      if (bid !== null) map.setFeatureState({ source: 'city', id: bid }, { hover: true });
+      // only a building that carries a project is a door
+      const pj = feat && feat.properties.pj;
+      canvas.style.cursor = pj ? 'pointer' : '';
+      if (pj !== hovered) { hovered = pj || null; }
     });
 
-    map.on('mouseout', () => {
-      if (hovered) { markerState(hovered, 'hover', false); hovered = null; }
-      if (hoverCity !== null) { map.setFeatureState({ source: 'city', id: hoverCity }, { hover: false }); hoverCity = null; }
-    });
+    map.on('mouseout', () => { clearCity(); hovered = null; });
 
     map.on('click', e => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['projects', 'project-ring'] });
-      if (hits.length) select(hits[0].properties.id, true);
+      const b = map.queryRenderedFeatures(e.point, { layers: ['city'] });
+      const pj = b.length ? b[0].properties.pj : null;
+      if (pj && byId[pj]) select(pj, true);
     });
   }
 
@@ -495,6 +513,8 @@
     projects = meta.projects;
     projects.forEach(p => { byId[p.id] = p; });
 
+    const bio = bioControl();
+    closeBio = bio ? () => { if (bio.isOpen()) bio.shut(); } : null;
     colourControl();
     buildDock();
 
@@ -506,7 +526,7 @@
       pitch: 54,
       bearing: -18,
       maxPitch: 72,
-      minZoom: 12.5,
+      minZoom: 12,      // replaced by clampZoomOut() once the opening shot lands
       maxZoom: 18.5,
       maxBounds: [[meta.bounds[0] - 0.02, meta.bounds[1] - 0.015],
                   [meta.bounds[2] + 0.02, meta.bounds[3] + 0.015]],
@@ -532,13 +552,16 @@
       document.body.classList.add('ready');
       map.resize();
       const hint = $('#hint');
-      if (hint && COARSE) hint.innerHTML = 'Drag to look around <span class="sep">/</span> pinch to zoom <span class="sep">/</span> two fingers to tilt';
+      if (hint && COARSE) hint.innerHTML = 'Drag to look around <span class="sep">/</span> pinch to zoom <span class="sep">/</span> tap a dark building';
       setTimeout(() => { const h = $('#hint'); if (h) h.classList.add('gone'); }, 9000);
     });
 
     map.on('move', placeLabels);
     map.on('resize', placeLabels);
-    addEventListener('resize', () => { map.resize(); placeLabels(); });
+    addEventListener('resize', () => {
+      map.resize();
+      placeLabels();
+    });
     addEventListener('orientationchange', () => setTimeout(() => { map.resize(); overview(); }, 250));
     const userMove = e => { if (e && e.originalEvent) collapseIntro(); };
     map.on('dragstart', userMove);
@@ -546,7 +569,6 @@
     map.on('rotatestart', userMove);
 
     const goHome = () => { deselect(); overview(); };
-    $('#overview').addEventListener('click', goHome);
     $('#reset').addEventListener('click', goHome);
     addEventListener('keydown', e => {
       if (e.key === 'Escape' && selected) deselect();

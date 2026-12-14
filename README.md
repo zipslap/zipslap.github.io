@@ -4,9 +4,14 @@ The site is a map. Not a page with a map in it: the browser window is an
 interactive 3D model of part of Hammersmith & Fulham, and the interface —
 name, introduction, projects, panel — is laid over it.
 
-Five projects stand in the model. Three have no real address and are markers on
-the open ground of Wormwood Scrubs; one grows out of the roof of the hospital it
-is about; one *is* the model, so selecting it lights every building in the scene.
+Five projects stand in the model, and there are no markers: each project is
+carried by a building that is already there. The buildings are picked for the
+skyline — one per zone of the window, the tallest sizeable one near each — and
+the projects are dealt onto them, so a building is a stand-in and never claims
+to be an address. A project is opened by clicking its building.
+
+The name, the About card and the three contact links stay on screen the whole
+time, and the camera cannot pull back further than the overview.
 
 ```
 index.tmpl.html   the page you edit
@@ -17,7 +22,7 @@ style.css         the interface laid over the map
 vendor/           MapLibre GL JS 5.24.0 (BSD-3), vendored: no CDN, no tile server
 build_city.py     cuts the city out of the H&F 3D model into data/
 data/*.json       GENERATED. The city, the context layers, the projects, the meta
-map/data/projects.geojson   SOURCE. Project text, size, and geographical anchor
+map/data/projects.geojson   SOURCE. Project text and the line the panel shows
 v2a/ v2b/ v2c/ fonts/       earlier design studies, not part of the site
 ```
 
@@ -42,22 +47,23 @@ projection, which is what the previous version had and what put the buildings in
 the wrong places.
 
 Knobs are at the top of `build_city.py`: the window (`WEST/EAST/SOUTH/NORTH`),
-`SIMPLIFY_M`, `MIN_AREA`, and the marker height curve (`MARK_MIN`, `MARK_SPAN`,
-`MARK_POW` — compressed, so a 46,000-line project does not dwarf the city).
+`SIMPLIFY_M`, `MIN_AREA`, and the host-building rules (`HOST_MIN_AREA`,
+`HOST_MIN_GAP`, `ZONE_RADIUS`). `pick_hosts()` never looks at the projects: it
+chooses five buildings, then `build_projects()` deals the projects onto them in
+order and tags each chosen building with a `pj` property. That tag is the whole
+mechanism — the paint rule and the click handler both key off it.
 
 ## Adding or changing a project
 
-`map/data/projects.geojson` is the source of truth: text, `loc` (which sets the
-marker's height), and `anchor`, which is one of
+`map/data/projects.geojson` is the source of truth for the text: title, `short`,
+blurb, stack, status, year, url, `loc`, and an `anchor.why` string that the
+panel prints under the heading, so the page always says the building is a
+stand-in. `"lights": true` on a project makes selecting it light the whole model
+(Hammersmith & Fulham in 3D uses it, because the model is the project).
 
-| anchor | meaning |
-| --- | --- |
-| `{"type":"ground","centre":[lon,lat],"radius_m":26}` | no real address: a marker on open ground |
-| `{"type":"building","fid":45576}` | grows out of that OSM building; `fid` must be inside the window |
-| `{"type":"city"}` | no marker; selecting it lights the whole model |
-
-Every anchor carries a `why` string, which the panel shows, so the page always
-says what a marker is and is not. Then `python3 -I build_city.py && ./assemble.sh`.
+Which building a project lands on is not set here and is not meant to be: it
+falls out of `pick_hosts()` and changes if the window or the rules change.
+Then `python3 -I build_city.py && ./assemble.sh`.
 
 ## Weight
 
@@ -67,8 +73,10 @@ context layers ~55 KB. It is cached after that. A smaller window in
 
 ## Accessibility and no JavaScript
 
-Every project is reachable from the dock along the bottom, by keyboard, without
-touching the map. With JavaScript off, the page is the project list as text —
+The projects are meant to be reached by clicking their building, so there is no
+visible list. For keyboard use, five buttons sit at the bottom left and appear
+as soon as one of them takes focus (Tab from the top bar); they select the same
+projects and fly the same camera. With JavaScript off, the page is the project list as text —
 `assemble.sh` builds that from `data/meta.json`, so it cannot drift from the map.
 
 ## Deploy (GitHub Pages)

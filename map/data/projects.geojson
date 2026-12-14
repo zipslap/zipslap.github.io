@@ -22,13 +22,8 @@
     ],
     "short": "DeskPet",
     "anchor": {
-     "type": "ground",
-     "centre": [
-      -0.2385,
-      51.5225
-     ],
-     "radius_m": 26,
-     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+     "type": "stand-in",
+     "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on."
     }
    },
    "geometry": {
@@ -79,13 +74,8 @@
     ],
     "short": "Text Atlas",
     "anchor": {
-     "type": "ground",
-     "centre": [
-      -0.23615,
-      51.523278
-     ],
-     "radius_m": 26,
-     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+     "type": "stand-in",
+     "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine."
     }
    },
    "geometry": {
@@ -136,13 +126,8 @@
     ],
     "short": "Cinematch",
     "anchor": {
-     "type": "ground",
-     "centre": [
-      -0.2338,
-      51.5236
-     ],
-     "radius_m": 26,
-     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+     "type": "stand-in",
+     "why": "A building in the model stands in for the project. Cinematch has no address: nothing you upload to it is written to disk anywhere."
     }
    },
    "geometry": {
@@ -193,9 +178,8 @@
     ],
     "short": "NHS UEC audit",
     "anchor": {
-     "type": "building",
-     "fid": 45576,
-     "why": "Queen Charlotte's & Chelsea Hospital, Du Cane Road — an Imperial College Healthcare acute site, the kind of trust the audit is about."
+     "type": "stand-in",
+     "why": "A building in the model stands in for the project. The audit is about urgent and emergency care across a trust, not about one site."
     }
    },
    "geometry": {
@@ -246,9 +230,10 @@
     ],
     "short": "H&F in 3D",
     "anchor": {
-     "type": "city",
-     "why": "This project is the model itself: selecting it lights every building in the scene."
-    }
+     "type": "stand-in",
+     "why": "A building in the model stands in for the project — and the project is the model: selecting it lights every building in the scene."
+    },
+    "lights": true
    },
    "geometry": {
     "type": "Polygon",

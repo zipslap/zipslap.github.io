@@ -5,8 +5,11 @@ Everything stays in WGS84 lon/lat from source to screen: MapLibre does the
 projection, so there is no hand-rolled coordinate transform to drift.
 
 In:  ~/hf-3d-map/web/data/{buildings,roads,green,water,railway}.geojson
-     map/data/projects.geojson  (metadata + the geographical anchor of each project)
-Out: data/{city,roads,green,water,rail,projects,meta}.json
+     map/data/projects.geojson  (project metadata)
+Out: data/{city,roads,green,water,rail,meta}.json
+
+Projects are not markers. Each one is given a building that is already in the
+model: the building carries a "pj" property and clicking it opens the project.
 Run: python3 -I build_city.py
 """
 import json, math, os, sys
@@ -23,9 +26,12 @@ SIMPLIFY_M = 0.7          # polygon simplification tolerance, metres
 MIN_AREA = 25             # drop sheds and bin stores
 PRECISION = 6             # decimal places kept (~0.11 m)
 
-# Marker height: linear in lines of code reads as a bar chart dropped on a city,
-# so it is compressed. Still monotonic, still honest about relative scale.
-MARK_MIN, MARK_SPAN, MARK_POW = 28.0, 95.0, 0.55
+# Host buildings: each project is given a building that already exists in the
+# model. They are picked for the skyline, not for any link to the project, and
+# they are spread out so no two sit on top of each other.
+HOST_MIN_AREA = 500       # square metres: big enough to aim at
+HOST_MIN_GAP = 260        # metres between two hosts
+ZONE_RADIUS = 520         # metres searched around each zone centre to start with
 
 MLAT = 110540.0
 
@@ -113,85 +119,91 @@ def write(name, features, **extra):
 
 
 def build_buildings():
-    feats, by_fid, used = [], {}, 0
+    feats, catalog, used = [], [], 0
     for f in load('buildings'):
         p = f['properties']
         c = centre(f['geometry'])
         if not c or not in_window(*c):
             continue
-        if (p.get('area_m2') or 0) < MIN_AREA:
+        area = float(p.get('area_m2') or 0)
+        if area < MIN_AREA:
             continue
         rings = clean_polygon(f['geometry'], c[1])
         if not rings:
             continue
         h = float(p.get('h') or 8.0)
         props = {'h': round(h, 1), 'u': p.get('use') or 'other'}
-        if p.get('name') and (p.get('area_m2') or 0) > 2000:
+        if p.get('name') and area > 2000:
             props['n'] = p['name']
         feat = {'type': 'Feature', 'id': used,
                 'properties': props,
                 'geometry': {'type': 'Polygon', 'coordinates': rings}}
-        by_fid[p.get('fid')] = (used, feat, c, h)
+        catalog.append({'id': used, 'feat': feat, 'centre': c, 'h': h, 'area': area})
         feats.append(feat)
         used += 1
-    return feats, by_fid
+    return feats, catalog
 
 
-def ground_ring(lon, lat, radius_m, sides=6):
-    kx, ky = mlon(lat), MLAT
-    ring = []
-    for i in range(sides):
-        a = 2 * math.pi * i / sides + math.pi / 6
-        ring.append([round(lon + radius_m * math.cos(a) / kx, PRECISION),
-                     round(lat + radius_m * math.sin(a) / ky, PRECISION)])
-    return ring + [ring[0]]
+def pick_hosts(catalog, n):
+    """n buildings from the model: one near each corner and one in the middle.
+
+    Nothing here looks at the projects. The zones come first, the tallest
+    sizeable building in each zone is taken, and the projects are dealt onto
+    them in order, so no building is claimed to mean anything.
+    """
+    # fractions of the window: four quarters and the centre, so the five
+    # projects are spread across the whole city instead of clustering on the
+    # tall blocks at White City
+    zones = [(0.22, 0.30), (0.26, 0.74), (0.50, 0.50), (0.76, 0.28), (0.78, 0.72)][:n]
+    pool = [b for b in catalog if b['area'] >= HOST_MIN_AREA]
+    hosts = []
+    for fx, fy in zones:
+        zlon = WEST + (EAST - WEST) * fx
+        zlat = SOUTH + (NORTH - SOUTH) * fy
+        kx = mlon(zlat)
+        def far_enough(b):
+            lon, lat = b['centre']
+            return all(math.hypot((lon - h['centre'][0]) * kx,
+                                  (lat - h['centre'][1]) * MLAT) >= HOST_MIN_GAP
+                       for h in hosts)
+        def within(b, radius):
+            lon, lat = b['centre']
+            return math.hypot((lon - zlon) * kx, (lat - zlat) * MLAT) <= radius
+        chosen = None
+        radius = ZONE_RADIUS
+        while chosen is None and radius < 2000:
+            near = [b for b in pool if within(b, radius) and far_enough(b)]
+            near.sort(key=lambda b: (-b['h'], -b['area'], b['id']))
+            chosen = near[0] if near else None
+            radius *= 1.5
+        if chosen is None:
+            sys.exit('no host building found for zone %.2f,%.2f' % (fx, fy))
+        pool.remove(chosen)
+        hosts.append(chosen)
+    return hosts
 
 
-def build_projects(by_fid):
-    src = json.load(open(os.path.join(HERE, 'map/data/projects.geojson')))['features']
-    loc_max = max(f['properties']['loc'] for f in src)
-    out, index = [], []
-    for f in src:
+def build_projects(catalog):
+    src_feats = json.load(open(os.path.join(HERE, 'map/data/projects.geojson')))['features']
+    src_feats.sort(key=lambda f: f['properties']['n'])
+    hosts = pick_hosts(catalog, len(src_feats))
+    index = []
+    for f, host in zip(src_feats, hosts):
         p = dict(f['properties'])
         anchor = p.pop('anchor')
-        height = MARK_MIN + MARK_SPAN * (p['loc'] / loc_max) ** MARK_POW
         entry = {k: p[k] for k in ('id', 'n', 'title', 'short', 'blurb', 'stack',
                                    'status', 'year', 'url', 'loc')}
-        entry['anchor'] = anchor['type']
         entry['why'] = anchor['why']
-        entry['height'] = round(height, 1)
-
-        if anchor['type'] == 'city':
-            entry['centre'] = [round((WEST + EAST) / 2, PRECISION),
-                               round((SOUTH + NORTH) / 2, PRECISION)]
-            entry['base'] = 0
-            index.append(entry)
-            continue
-
-        if anchor['type'] == 'building':
-            hit = by_fid.get(anchor['fid'])
-            if not hit:
-                sys.exit(f"project {p['id']}: fid {anchor['fid']} is not in the window")
-            bid, bfeat, bcentre, bh = hit
-            rings = bfeat['geometry']['coordinates']
-            base = bh            # the marker grows out of the real building's roof
-            lon, lat = bcentre
-            entry['building'] = bid
-            entry['building_name'] = bfeat['properties'].get('n')
-        else:
-            lon, lat = anchor['centre']
-            rings = [ground_ring(lon, lat, anchor['radius_m'])]
-            base = 0.0
-
-        entry['centre'] = [round(lon, PRECISION), round(lat, PRECISION)]
-        entry['base'] = round(base, 1)
+        entry['lights'] = bool(p.get('lights'))
+        entry['building'] = host['id']
+        entry['building_name'] = host['feat']['properties'].get('n')
+        entry['height'] = round(host['h'], 1)
+        entry['centre'] = [round(host['centre'][0], PRECISION),
+                           round(host['centre'][1], PRECISION)]
+        host['feat']['properties']['pj'] = p['id']
         index.append(entry)
-        out.append({'type': 'Feature', 'id': len(out),
-                    'properties': {'id': p['id'], 'n': p['n'], 'short': p['short'],
-                                   'base': round(base, 1),
-                                   'top': round(base + height, 1)},
-                    'geometry': {'type': 'Polygon', 'coordinates': rings}})
-    return out, index
+    index.sort(key=lambda e: e['n'])
+    return index
 
 
 def build_lines(name, keep_key, keep_values, classify):
@@ -236,11 +248,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     print('building the city:')
 
-    buildings, by_fid = build_buildings()
+    buildings, catalog = build_buildings()
+    index = build_projects(catalog)       # tags the host buildings before they are written
     write('city', buildings)
-
-    projects, index = build_projects(by_fid)
-    write('projects', projects)
 
     road_class = {'motorway': 'major', 'trunk': 'major', 'primary': 'major',
                   'secondary': 'mid', 'tertiary': 'mid', 'unclassified': 'minor',
@@ -258,7 +268,7 @@ def main():
             'projects': index,
             'source': 'OpenStreetMap contributors (ODbL), via the H&F 3D build',
             'height_note': 'Building heights are modelled, mostly from mapped floor counts. '
-                           'Project markers are not buildings.'}
+                           'The buildings that carry a project are stand-ins, not its address.'}
     with open(os.path.join(OUT, 'meta.json'), 'w') as fh:
         json.dump(meta, fh, indent=1)
     print(f"  data/meta.json    {len(index)} projects, {len(buildings)} buildings")
