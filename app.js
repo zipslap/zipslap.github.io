@@ -44,8 +44,11 @@
     cityLit: hsl(hue, 85, 62),
     cityPick: hsl(hue, 90, 26),
     cityDim: hsl(hue, 30, 72),
-    host: INK,
-    hostLit: hsl(hue, 55, 95),   // a lit host reads as a lamp among the green
+    // a building carrying a project is pale: it reads as lit from inside,
+    // which is legible at any hue and is not a black blob on the skyline
+    host: hsl(hue, 42, 95),
+    hostHover: hsl(hue, 60, 86),
+    hostLit: hsl(hue, 88, 52),
     ring: hsl(hue, 85, 45)
   });
 
@@ -58,7 +61,8 @@
     const hov = ['boolean', ['feature-state', 'hover'], false];
     return [
       'case',
-      ['all', ['has', 'pj'], ['any', sel, hov]], p.hostLit,
+      ['all', ['has', 'pj'], sel], p.hostLit,
+      ['all', ['has', 'pj'], hov], p.hostHover,
       ['has', 'pj'], p.host,
       sel, p.cityPick,
       hov, p.cityLit,
@@ -135,7 +139,7 @@
           filter: ['has', 'pj'],
           paint: {
             'line-color': p.ring,
-            'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1.4, 17, 4]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1.8, 17, 5]
           }
         }
       ]
@@ -187,7 +191,7 @@
       })
       .sort((a, b) => a.y - b.y)
       .forEach(({ l, x, y }) => {
-        const w = l.node.offsetWidth || 110, h = l.node.offsetHeight || 34;
+        const w = l.node.offsetWidth || 130, h = l.node.offsetHeight || 40;
         const base = COARSE ? 10 : 16;
         const onScreen = x > -80 && y > -40 && x < innerWidth + 80 && y < innerHeight + 60;
         const hits = box => placed.some(b =>
@@ -208,15 +212,21 @@
         if (show) placed.push(box);
         l.node.style.setProperty('--lead', Math.max(0, off - base) + 'px');
         l.node.classList.toggle('lifted', off > base + 2);
-        l.node.style.transform = `translate(-50%,-100%) translate(${x}px,${y - off}px)`;
+        l.node.style.left = x + 'px';
+        l.node.style.top = (y - off) + 'px';
       });
   }
 
   function buildLabels() {
     const layer = el('div', 'labels');
     labels = projects.map(p => {
-      const node = el('div', 'label');
+      const node = el('button', 'label');
+      node.type = 'button';
+      node.dataset.project = p.id;
       node.innerHTML = `<span class="l-n">${p.n}</span><span class="l-t">${p.short}</span>`;
+      node.addEventListener('click', e => { e.stopPropagation(); select(p.id, true); });
+      node.addEventListener('pointerenter', () => markerState(p.id, 'hover', true));
+      node.addEventListener('pointerleave', () => markerState(p.id, 'hover', false));
       layer.appendChild(node);
       return { project: p, node, centre: p.centre };
     });
@@ -245,36 +255,76 @@
 
   function openPanel(p) {
     const panel = $('#panel');
-    const where = p.building_name
-      ? `Stands in ${p.building_name}`
-      : 'Stand-in building';
     panel.innerHTML = '';
+    panel.scrollTop = 0;
+
     const close = el('button', 'p-close', '✕');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close');
     close.addEventListener('click', () => deselect());
     panel.appendChild(close);
+
     const STATUS = { 'Building': 'In progress', 'Shipped': 'Shipped', 'Thesis groundwork': 'Thesis groundwork' };
     panel.appendChild(el('p', 'p-n', p.n + ' / ' + (STATUS[p.status] || p.status)));
     panel.appendChild(el('h2', 'p-t', p.title));
+
+    if (p.image) {
+      const fig = el('figure', 'p-shot');
+      const img = el('img');
+      img.src = p.image;
+      img.alt = p.title + ' — screenshot';
+      img.loading = 'lazy';
+      fig.appendChild(img);
+      panel.appendChild(fig);
+    }
+
     panel.appendChild(el('p', 'p-b', p.blurb));
+    if (p.detail) panel.appendChild(el('p', 'p-d', p.detail));
+    if (p.points && p.points.length) {
+      const ul = el('ul', 'p-pts');
+      p.points.forEach(t => ul.appendChild(el('li', null, t)));
+      panel.appendChild(ul);
+    }
     panel.appendChild(el('p', 'p-m', `${p.stack} / ${p.loc.toLocaleString()} lines / ${p.year}`));
+
+    // the building a project stands in has no meaning, so it is not named here
     const w = el('p', 'p-w');
-    w.appendChild(el('span', 'p-tag', where));
+    w.appendChild(el('span', 'p-tag', p.lights ? 'The model itself' : 'Stand-in building'));
     w.appendChild(document.createTextNode(' ' + p.why));
     panel.appendChild(w);
+
+
     if (p.url) {
       const a = el('a', 'p-link', 'Open on GitHub ↗');
       a.href = p.url;
       panel.appendChild(a);
     }
+
+    // step through the projects without going back to the map
+    const nav = el('nav', 'p-nav');
+    nav.setAttribute('aria-label', 'Projects');
+    const prev = el('button', 'p-arrow', '‹');
+    const next = el('button', 'p-arrow', '›');
+    prev.type = next.type = 'button';
+    const at = projects.findIndex(q => q.id === p.id);
+    prev.setAttribute('aria-label', 'Previous project: ' + projects[(at + projects.length - 1) % projects.length].title);
+    next.setAttribute('aria-label', 'Next project: ' + projects[(at + 1) % projects.length].title);
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    nav.appendChild(prev);
+    nav.appendChild(el('span', 'p-count', `${p.n} of ${String(projects.length).padStart(2, '0')}`));
+    nav.appendChild(next);
+    panel.appendChild(nav);
+
     panel.hidden = false;
+    document.body.classList.add('reading');
     requestAnimationFrame(() => panel.classList.add('on'));
   }
 
   function closePanel() {
     const panel = $('#panel');
     panel.classList.remove('on');
+    document.body.classList.remove('reading');
     setTimeout(() => { if (!panel.classList.contains('on')) panel.hidden = true; }, 240);
   }
 
@@ -298,7 +348,7 @@
     selected = id;
     markerState(id, 'sel', true);
     setCityLit(!!p.lights);
-    document.querySelectorAll('.jump-item').forEach(b =>
+    document.querySelectorAll('.jump-item, .label').forEach(b =>
       b.classList.toggle('on', b.dataset.project === id));
     $('#context').textContent = p.short;
     collapseIntro();
@@ -322,10 +372,18 @@
     if (selected) markerState(selected, 'sel', false);
     selected = null;
     setCityLit(false);
-    document.querySelectorAll('.jump-item').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.jump-item, .label').forEach(b => b.classList.remove('on'));
     $('#context').textContent = meta.buildings.toLocaleString() + ' buildings';
     closePanel();
     placeLabels();
+  }
+
+  function step(delta) {
+    const order = projects.map(p => p.id);
+    const at = selected ? order.indexOf(selected) : -1;
+    const next = at < 0 ? (delta > 0 ? 0 : order.length - 1)
+                        : (at + delta + order.length) % order.length;
+    select(order[next], true);
   }
 
   function bearingToCity(centre) {
@@ -356,26 +414,26 @@
     });
   }
 
+  // How much city the opening shot holds, in metres across. This is also the
+  // furthest the camera can pull back: the floor is taken from the zoom this
+  // lands on, so the page always looks like this and never like a dot on a map.
+  const SPAN_M = { wide: 1250, narrow: 1000 };
+
   function overview() {
     map.setMinZoom(11);        // let fitBounds pick freely, then clamp to it
     const wide = innerWidth > 860;
-    // Frame the five buildings that carry a project, with room around them, so
-    // the overview always has all five in it and the city still runs off the
-    // edges rather than sitting as an island in the viewport.
-    const lons = projects.map(p => p.centre[0]), lats = projects.map(p => p.centre[1]);
-    const pad = 0.22;
-    let w = Math.min(...lons), e = Math.max(...lons);
-    let s2 = Math.min(...lats), n = Math.max(...lats);
-    const mx = (e - w) * pad, my = (n - s2) * pad;
-    w -= mx; e += mx; s2 -= my; n += my;
+    const [clon, clat] = meta.centre;
+    const half = SPAN_M[wide ? 'wide' : 'narrow'] / 2;
+    const kx = 111320 * Math.cos(clat * Math.PI / 180), ky = 110540;
+    const dx = half / kx, dy = half / ky;
     // fitBounds measures the bounds flat, so a pitched camera leaves the city
     // sitting low in the frame; the offset puts it back in the middle
-    map.fitBounds([[w, s2], [e, n]], {
-      pitch: wide ? 46 : 36,
+    map.fitBounds([[clon - dx, clat - dy], [clon + dx, clat + dy]], {
+      pitch: wide ? 52 : 44,
       bearing: -18,
-      padding: wide ? { top: 110, right: 80, bottom: 120, left: 80 }
-                    : { top: 56, right: 14, bottom: 210, left: 14 },
-      offset: [0, wide ? innerHeight * 0.05 : 0],
+      padding: wide ? { top: 90, right: 60, bottom: 90, left: 60 }
+                    : { top: 56, right: 14, bottom: 180, left: 14 },
+      offset: [0, wide ? innerHeight * 0.04 : 0],
       duration: REDUCED ? 0 : 1200,
       essential: true
     });
@@ -398,12 +456,14 @@
     const open = () => {
       bio.hidden = false;
       requestAnimationFrame(() => bio.classList.add('on'));
+      document.body.classList.add('reading');
       btn.setAttribute('aria-expanded', 'true');
       collapseIntro();
       close.focus({ preventScroll: true });
     };
     const shut = () => {
       bio.classList.remove('on');
+      if ($('#panel').hidden) document.body.classList.remove('reading');
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(() => { if (!bio.classList.contains('on')) bio.hidden = true; }, 240);
     };
@@ -411,6 +471,27 @@
     close.addEventListener('click', () => { shut(); btn.focus(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { shut(); btn.focus(); } });
     return { shut, isOpen };
+  }
+
+  /* ---------- where the map comes from ---------- */
+
+  function infoControl() {
+    const btn = $('#info'), pop = $('#infopop');
+    if (!btn || !pop) return;
+    const isOpen = () => !pop.hidden;
+    const open = () => {
+      pop.hidden = false;
+      requestAnimationFrame(() => pop.classList.add('on'));
+      btn.setAttribute('aria-expanded', 'true');
+    };
+    const shut = () => {
+      pop.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { if (!pop.classList.contains('on')) pop.hidden = true; }, 200);
+    };
+    btn.addEventListener('click', e => { e.stopPropagation(); isOpen() ? shut() : open(); });
+    addEventListener('pointerdown', e => { if (isOpen() && !pop.contains(e.target) && e.target !== btn) shut(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { shut(); btn.focus(); } });
   }
 
   /* ---------- colour control ---------- */
@@ -449,7 +530,7 @@
 
     let raf = null, last = 0;
     function tick(t) {
-      if (last) { hue = (hue + ((t - last) / 1000) * 24) % 360; repaint(); slider.value = String(Math.round(hue)); }
+      if (last) { hue = (hue + ((t - last) / 1000) * 6) % 360; repaint(); slider.value = String(Math.round(hue)); }
       last = t;
       raf = requestAnimationFrame(tick);
     }
@@ -516,6 +597,7 @@
     const bio = bioControl();
     closeBio = bio ? () => { if (bio.isOpen()) bio.shut(); } : null;
     colourControl();
+    infoControl();
     buildDock();
 
     map = new maplibregl.Map({
@@ -571,7 +653,12 @@
     const goHome = () => { deselect(); overview(); };
     $('#reset').addEventListener('click', goHome);
     addEventListener('keydown', e => {
-      if (e.key === 'Escape' && selected) deselect();
+      if (e.key === 'Escape' && selected) { deselect(); return; }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '');
+      // only once a project is open: otherwise the arrows pan the map, as they should
+      if (!selected || typing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
   }
 

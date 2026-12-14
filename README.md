@@ -11,7 +11,13 @@ the projects are dealt onto them, so a building is a stand-in and never claims
 to be an address. A project is opened by clicking its building.
 
 The name, the About card and the three contact links stay on screen the whole
-time, and the camera cannot pull back further than the overview.
+time, and the camera cannot pull back further than the overview: `SPAN_M` in
+`app.js` sets how much city the opening shot holds, and the zoom floor is taken
+from the shot it lands on.
+
+Hammersmith & Fulham in 3D is the exception to the zone picks: because the
+project *is* the model, `build_projects()` gives it the tallest building in the
+window, the reference point of the skyline.
 
 ```
 index.tmpl.html   the page you edit
@@ -56,9 +62,14 @@ mechanism — the paint rule and the click handler both key off it.
 ## Adding or changing a project
 
 `map/data/projects.geojson` is the source of truth for the text: title, `short`,
-blurb, stack, status, year, url, `loc`, and an `anchor.why` string that the
-panel prints under the heading, so the page always says the building is a
-stand-in. `"lights": true` on a project makes selecting it light the whole model
+blurb, `detail` (a paragraph on what it actually is), `points` (3-4 bullets),
+an optional `image` (a path under `assets/projects/`), stack, status, year, url,
+`loc`, and an `anchor.why` string that the panel prints, so the page always says
+the building is a stand-in.
+
+**Screenshots:** only DeskPet has one so far. Take one the next time a project
+is running, drop it in `assets/projects/<id>.jpg`, add `"image"` to that
+project in the geojson and rebuild. `"lights": true` on a project makes selecting it light the whole model
 (Hammersmith & Fulham in 3D uses it, because the model is the project).
 
 Which building a project lands on is not set here and is not meant to be: it

@@ -24,7 +24,15 @@
     "anchor": {
      "type": "stand-in",
      "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on."
-    }
+    },
+    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Ask it to become a mermaid and the AI redesigns the voxel body live, no code involved.",
+    "points": [
+     "Any provider, switchable mid-chat, or a local model",
+     "179 offline neural voices in 49 languages, plus offline speech recognition",
+     "Keys encrypted by the OS; screen sharing off until you ask, per message",
+     "macOS, Windows and Linux installers, MIT licensed"
+    ],
+    "image": "assets/projects/deskpet.jpg"
    },
    "geometry": {
     "type": "Polygon",
@@ -76,7 +84,14 @@
     "anchor": {
      "type": "stand-in",
      "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine."
-    }
+    },
+    "detail": "Most reading apps are a set of preferences wrapped around any text. This is the opposite: one edition, laid out for that edition, with an editorial layer — summaries, glosses, context, questions — sitting beside the verse. Every line of that layer is checked by machine against the source text, and anything that drifts is logged as an erratum and closed before it ships. Dante's Inferno in Longfellow's 1867 translation is the first work; Jekyll and Hyde is the second.",
+    "points": [
+     "One edition, typeset for itself, not a settings panel",
+     "Editorial layer machine-checked line by line against the source",
+     "Errata logged and closed before release",
+     "No network, no account, no model at runtime"
+    ]
    },
    "geometry": {
     "type": "Polygon",
@@ -128,7 +143,14 @@
     "anchor": {
      "type": "stand-in",
      "why": "A building in the model stands in for the project. Cinematch has no address: nothing you upload to it is written to disk anywhere."
-    }
+    },
+    "detail": "You export your Letterboxd diary and drop it in. It reads the reviews, not only the stars: what you say about a film you rated three, what you keep coming back to, where your taste and your ratings disagree. Then it predicts how you would rate things you have not seen, deals your own diary out as a card game, and builds a 3D room furnished from your library. The upload lives in memory for the session and is never written to disk.",
+    "points": [
+     "Reads the text of your reviews, not just the ratings",
+     "Predicted ratings for films you have not seen",
+     "A card game dealt from your own diary",
+     "A 3D room furnished from your library; nothing written to disk"
+    ]
    },
    "geometry": {
     "type": "Polygon",
@@ -180,7 +202,14 @@
     "anchor": {
      "type": "stand-in",
      "why": "A building in the model stands in for the project. The audit is about urgent and emergency care across a trust, not about one site."
-    }
+    },
+    "detail": "Groundwork for an MPH simulation of coordination between ambulance services and acute trusts. Before modelling anything, the question is whether published NHS data can carry the model at all. Downloads are kept exactly as they arrived and checksummed, a five-stage R pipeline rebuilds every derived table from scratch, coverage is tested trust by trust across the winter, and the holes are written down instead of filled with synthetic numbers.",
+    "points": [
+     "Raw collections kept unmodified and checksummed",
+     "Five-stage pipeline that reruns from scratch",
+     "Coverage tested trust by trust across the winter",
+     "No synthetic data anywhere; the gaps are written down"
+    ]
    },
    "geometry": {
     "type": "Polygon",
@@ -230,10 +259,17 @@
     ],
     "short": "H&F in 3D",
     "anchor": {
-     "type": "stand-in",
-     "why": "A building in the model stands in for the project — and the project is the model: selecting it lights every building in the scene."
+     "type": "landmark",
+     "why": "The tallest building in the window, which is the reference point of the model — and the model is the project: selecting it lights every building in the scene."
     },
-    "lights": true
+    "lights": true,
+    "detail": "The borough rebuilt from OpenStreetMap as a base for airflow, transmission and disease modelling, with a 500 m ring of context kept outside the boundary because upwind buildings matter. Heights are honest about themselves: a colour mode shows which are mapped, which come from floor counts and which are guessed from building type. It has an editor — draw, move, retype, export — so a model can start from a corrected city. You are standing in a slice of it.",
+    "points": [
+     "Every building at its modelled height, in WGS84",
+     "500 m context ring kept for upwind effects",
+     "Colour mode for height provenance: mapped, floors, guessed",
+     "Edit, draw and export GeoJSON for a model to start from"
+    ]
    },
    "geometry": {
     "type": "Polygon",

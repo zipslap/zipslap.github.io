@@ -144,7 +144,7 @@ def build_buildings():
     return feats, catalog
 
 
-def pick_hosts(catalog, n):
+def pick_hosts(catalog, n, avoid=()):
     """n buildings from the model: one near each corner and one in the middle.
 
     Nothing here looks at the projects. The zones come first, the tallest
@@ -154,9 +154,10 @@ def pick_hosts(catalog, n):
     # fractions of the window: four quarters and the centre, so the five
     # projects are spread across the whole city instead of clustering on the
     # tall blocks at White City
-    zones = [(0.22, 0.30), (0.26, 0.74), (0.50, 0.50), (0.76, 0.28), (0.78, 0.72)][:n]
+    zones = [(0.22, 0.30), (0.26, 0.74), (0.74, 0.30), (0.76, 0.72), (0.50, 0.50)][:n]
     pool = [b for b in catalog if b['area'] >= HOST_MIN_AREA]
-    hosts = []
+    hosts = list(avoid)          # kept out of the way, not handed to a project
+    keep = len(hosts)
     for fx, fy in zones:
         zlon = WEST + (EAST - WEST) * fx
         zlat = SOUTH + (NORTH - SOUTH) * fy
@@ -180,19 +181,31 @@ def pick_hosts(catalog, n):
             sys.exit('no host building found for zone %.2f,%.2f' % (fx, fy))
         pool.remove(chosen)
         hosts.append(chosen)
-    return hosts
+    return hosts[keep:]
 
 
 def build_projects(catalog):
     src_feats = json.load(open(os.path.join(HERE, 'map/data/projects.geojson')))['features']
     src_feats.sort(key=lambda f: f['properties']['n'])
-    hosts = pick_hosts(catalog, len(src_feats))
+    # the one project that is the model itself gets the reference point of the
+    # skyline: the tallest building in the window. The rest take the zone picks.
+    landmark = max((b for b in catalog if b['area'] >= HOST_MIN_AREA),
+                   key=lambda b: (b['h'], b['area']))
+    taken = {f['properties']['id']: landmark
+             for f in src_feats if f['properties']['anchor']['type'] == 'landmark'}
+    rest = [f for f in src_feats if f['properties']['id'] not in taken]
+    pool = [b for b in catalog if b['id'] != landmark['id']]
+    zone_hosts = iter(pick_hosts(pool, len(rest), avoid=[landmark]))
+    hosts = [taken[f['properties']['id']] if f['properties']['id'] in taken else next(zone_hosts)
+             for f in src_feats]
     index = []
     for f, host in zip(src_feats, hosts):
         p = dict(f['properties'])
         anchor = p.pop('anchor')
-        entry = {k: p[k] for k in ('id', 'n', 'title', 'short', 'blurb', 'stack',
-                                   'status', 'year', 'url', 'loc')}
+        entry = {k: p[k] for k in ('id', 'n', 'title', 'short', 'blurb', 'detail',
+                                   'points', 'stack', 'status', 'year', 'url', 'loc')}
+        if p.get('image'):
+            entry['image'] = p['image']
         entry['why'] = anchor['why']
         entry['lights'] = bool(p.get('lights'))
         entry['building'] = host['id']
