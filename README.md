@@ -1,15 +1,26 @@
 # ragni.it — personal site
 
-Static. No framework, no dependencies, no JavaScript at runtime. Four kinds of
-file matter:
+Static. No framework, no dependencies, one small script at runtime. The site is
+the v2c direction (headline, then the Hammersmith & Fulham building mesh as a
+full-bleed band) promoted to the repo root.
 
 ```
-index.html     the homepage (projects, public health, contact) — edit by hand
-style.css      all the styling, light + dark
-content/*.md   writing, one file per entry
-build.mjs      turns content/*.md into writing/*.html + writing.html + the
-               "latest writing" block on index.html
+index.tmpl.html   the page you edit — the mesh is a <!--MESH--> placeholder
+mesh.svg          1,463 buildings from the OpenStreetMap build
+assemble.sh       inlines mesh.svg into the template -> index.html
+index.html        GENERATED. Do not edit by hand; run ./assemble.sh
+style.css         all the styling, light only
+tint.js           the colour control
 ```
+
+After any edit to `index.tmpl.html`, `mesh.svg` or both:
+
+```bash
+./assemble.sh
+```
+
+`v2a/`, `v2b/` and `v2c/` are the three design directions, kept for reference.
+They are not part of the site and nothing links to them.
 
 ## Look at it locally
 
@@ -18,38 +29,29 @@ python3 -m http.server 8111 -d .
 # then open http://localhost:8111
 ```
 
-## Add a piece of writing
+## The colour control
 
-```bash
-./new essay "Why coordination data is missing"   # creates the file, opens it
-# write it, set `summary:`, delete the `draft: true` line
-node build.mjs
-```
+The full stop at the end of the headline *is* the control: click it to step the
+hue by 47°, hold it to run through the wheel until you let go, arrow keys nudge
+it 6° at a time while it has focus. The choice is kept in `localStorage`. A
+small "click" hint appears once, on pointer devices only, and never again after
+the first use.
 
-Front matter:
-
-| key | notes |
-| --- | --- |
-| `title` | quote it if it contains a colon |
-| `date` | `YYYY-MM-DD`; sorting and display both use it |
-| `kind` | `blog`, `diary`, `essay`, `presentation`, `note` — sets the section it appears under |
-| `summary` | one line, shown in the lists |
-| `draft` | `true` keeps it off the site entirely |
-
-Rename or delete a `.md` file and re-run `node build.mjs`; stale pages in
-`writing/` are not swept, so delete those by hand if you remove an entry.
+The default is green, `--h:131` in `style.css` — that single value is the source
+of truth; `tint.js` only overrides it when the visitor has chosen a hue before.
 
 ## Add or change a project
 
-`index.html`, in the `#work` or `#health` section. Copy a `.card` block. Add
-`class="card wide"` to make it span both columns.
+`index.tmpl.html`, in the `.list` section: copy an `.item` block, renumber the
+`.num` spans, then run `./assemble.sh`. An item with a link is an `<a class="item">`,
+one without is a `<div class="item">`.
 
 ## Deploy (GitHub Pages)
 
 The repo is `zipslap/zipslap.github.io`, so `main` is the live site:
 
 ```bash
-node build.mjs
+./assemble.sh
 git add -A && git commit -m "update" && git push
 ```
 
@@ -89,6 +91,9 @@ Check propagation with `dig +short ragni.it A`.
 ## LinkedIn
 
 Profile → **Add profile section → Recommended → Add featured → Link**, paste the
-URL. LinkedIn reads the page's `og:title`, `og:description` and `og:image` for
-the card, so if you want a picture on it, add an image to `assets/` and an
-`og:image` meta tag to `index.html`.
+URL. `og:title` and `og:description` are already in `index.tmpl.html`. For a
+picture on the card, drop a 1200×630 image at `assets/og.png` and uncomment the
+`og:image` line in `index.tmpl.html`, then run `./assemble.sh`.
+
+The footer's LinkedIn link is still the placeholder `LINKEDIN_URL` — replace it
+with the profile URL.
