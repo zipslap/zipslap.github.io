@@ -2,128 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Riccardo Ragni</title>
-<meta name="description" content="Riccardo Ragni — public health and software. MPH, Imperial College London.">
+<meta name="description" content="Riccardo Ragni — public health and software. MPH, Imperial College London. Five projects standing in a model of Hammersmith &amp; Fulham.">
 <link rel="canonical" href="https://ragni.it/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ragni.it/">
 <meta property="og:title" content="Riccardo Ragni — software and public health">
-<meta property="og:description" content="Five projects standing in a model of Hammersmith &amp; Fulham. Each tower is as tall as the project has lines of code.">
+<meta property="og:description" content="An interactive model of Hammersmith &amp; Fulham. Five projects stand in it: three markers on open ground, one on the hospital it is about, one that is the model itself.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Add assets/og.png (1200×630) and uncomment for a picture on the LinkedIn card:
 <meta property="og:image" content="https://ragni.it/assets/og.png"> -->
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <span class="mark">R.R.</span>
-  <span class="loc">London <span class="sep">/</span> MPH, Imperial College London</span>
-  <a class="mailtop" href="mailto:riccardoragni05@gmail.com">Email ↗</a>
+<div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. The five projects are also listed below the map." role="application"></div>
+
+<header class="hud top">
+  <button type="button" class="mark" id="overview" title="Back to the whole borough">R.R.</button>
+  <p class="where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">{{BUILDINGS}}</span></p>
+  <nav class="links" aria-label="Contact">
+    <a href="mailto:riccardoragni05@gmail.com">Email</a>
+    <a href="https://github.com/zipslap">GitHub</a>
+    <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">LinkedIn</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="scene"><!--MESH--></div>
-
-  <div class="herotext">
-    <h1>Riccardo&nbsp;Ragni<br>builds software<br>and studies<br>public&nbsp;health<button type="button" class="stop" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the page colour" title="Change the colour">.</button></h1>
-    <p class="lede">Every block here is a real building. The five towers are mine &mdash; each one stands as tall as the project has lines of code. Click a tower.</p>
-    <div class="tintpop" id="tintpop" hidden>
-      <label class="tint-l" for="hue">Colour</label>
-      <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
-      <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
-    </div>
+<section class="hud intro" id="intro">
+  <h1>Riccardo&nbsp;Ragni builds software and studies public&nbsp;health<button type="button" class="stop" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the page colour" title="Change the colour">.</button></h1>
+  <p>MPH, Imperial College London. Five projects stand in this model of the borough:
+     three as markers on the open ground of Wormwood Scrubs, one on the hospital it is
+     about, one that <em>is</em> the model. Available July&nbsp;2027.</p>
+  <div class="tintpop" id="tintpop" hidden>
+    <label class="tint-l" for="hue">Colour</label>
+    <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
+    <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
   </div>
-
-  <figcaption class="scene-cap">
-    {{BUILDINGS}} buildings of Hammersmith &amp; Fulham at their modelled heights, from my own
-    OpenStreetMap build &mdash; the same model I use as a base for airflow and transmission work.
-    {{PCT_LEVELS}}% of these heights come from mapped floor counts; the rest are inferred from what
-    the building is for. The towers are not real: they are the five projects below,
-    dropped on the open ground of Wormwood Scrubs.
-  </figcaption>
 </section>
 
-<section class="strip">
-  <p>Five things I have actually finished or am actually working on.</p>
-  <p class="avail">Available July&nbsp;2027</p>
-</section>
+<nav class="hud dock" id="dock" aria-label="Projects"></nav>
 
-<section class="list" id="work">
-  <h2 class="label">Software</h2>
+<aside class="hud panel" id="panel" hidden aria-live="polite"></aside>
 
-  <article class="item" id="deskpet">
-    <span class="num">01</span>
-    <h3 class="name">DeskPet</h3>
-    <p class="desc">A voxel pet that lives on your desktop and talks to any AI &mdash; Claude, OpenAI,
-      Gemini, a local model &mdash; with offline voices and speech recognition. Ask it to become a
-      mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.</p>
-    <p class="meta">TypeScript · Electron <span class="sep">/</span> Shipped <span class="sep">/</span> 24,615 lines</p>
-    <p class="links"><a href="https://github.com/zipslap/deskpet">GitHub ↗</a></p>
-    <span class="year">2026</span>
-  </article>
+<button type="button" class="hud reset" id="reset">Overview</button>
 
-  <article class="item" id="atlas">
-    <span class="num">02</span>
-    <h3 class="name">Text Atlas</h3>
-    <p class="desc">A reading environment built around a text rather than a reader's settings.
-      Dante's <em>Inferno</em> in Longfellow's 1867 translation, with an editorial layer
-      machine-checked line by line against the source. No network, no account, no model at runtime.</p>
-    <p class="meta">TypeScript · Vite <span class="sep">/</span> Building <span class="sep">/</span> 10,020 lines</p>
-    <span class="year">2026</span>
-  </article>
+<div class="hud hint" id="hint">Drag to look around <span class="sep">/</span> scroll to zoom <span class="sep">/</span> right-drag to orbit</div>
 
-  <article class="item" id="cinematch">
-    <span class="num">03</span>
-    <h3 class="name">Cinematch</h3>
-    <p class="desc">Import a Letterboxd export and get a read on your taste: what the reviews say
-      that the ratings don't, a predicted rating for films you haven't seen, a card game played with
-      your own diary, and a 3D room furnished from your library. Nothing you upload is written to disk.</p>
-    <p class="meta">Python · FastAPI <span class="sep">/</span> Building <span class="sep">/</span> 46,412 lines</p>
-    <span class="year">2026</span>
-  </article>
-
-  <h2 class="label">Public health</h2>
-
-  <article class="item" id="uec">
-    <span class="num">04</span>
-    <h3 class="name">NHS UEC data feasibility audit</h3>
-    <p class="desc">Before modelling coordination between ambulance services and acute trusts: can
-      published NHS data support it at all? Raw collections kept unmodified and checksummed, a
-      five-stage pipeline that reruns from scratch, coverage tested trust by trust across the winter,
-      and the gaps written down rather than filled in. No synthetic data.</p>
-    <p class="meta">R <span class="sep">/</span> Thesis groundwork <span class="sep">/</span> 4,064 lines</p>
-    <span class="year">2026</span>
-  </article>
-
-  <article class="item" id="hf3d">
-    <span class="num">05</span>
-    <h3 class="name">Hammersmith &amp; Fulham in 3D</h3>
-    <p class="desc">The borough modelled from OpenStreetMap as a base for airflow, transmission and
-      disease modelling &mdash; buildings at real heights, a 500 m context ring kept because upwind
-      buildings matter, and a colour mode showing which heights are measured and which are inferred.
-      You are standing in it: the city at the top of this page is one slice of this model.</p>
-    <p class="meta">MapLibre GL · Python <span class="sep">/</span> Building <span class="sep">/</span> 2,349 lines</p>
-    <span class="year">2026</span>
-  </article>
-</section>
-
-<section class="credo">
-  <p>Make it checkable.</p>
-  <p>Make it narrow.</p>
-  <p>Make it run from scratch.</p>
-  <p>Make it without a framework.</p>
-  <p>Make it.</p>
-</section>
-
-<footer class="foot">
-  <a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a>
-  <a href="https://github.com/zipslap">GitHub</a>
-  <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">LinkedIn</a>
-  <span class="yr">2026</span>
+<footer class="hud credit">
+  <span>Buildings: OpenStreetMap contributors (ODbL), heights modelled</span>
+  <span class="sep">/</span>
+  <span>Project markers are not buildings</span>
 </footer>
 
-<script src="site.js"></script>
+<noscript>
+  <div class="fallback">
+    <h1>Riccardo Ragni builds software and studies public health.</h1>
+    <p>This page is an interactive 3D model of Hammersmith &amp; Fulham with my projects
+       standing in it, and it needs JavaScript. Here are the projects as text.</p>
+    {{NOSCRIPT_PROJECTS}}
+    <p class="f-contact">
+      <a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a> ·
+      <a href="https://github.com/zipslap">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">LinkedIn</a>
+    </p>
+  </div>
+</noscript>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

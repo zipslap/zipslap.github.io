@@ -20,7 +20,16 @@
      -0.2385,
      51.5225
     ],
-    "short": "DeskPet"
+    "short": "DeskPet",
+    "anchor": {
+     "type": "ground",
+     "centre": [
+      -0.2385,
+      51.5225
+     ],
+     "radius_m": 26,
+     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -68,7 +77,16 @@
      -0.23615,
      51.523278
     ],
-    "short": "Text Atlas"
+    "short": "Text Atlas",
+    "anchor": {
+     "type": "ground",
+     "centre": [
+      -0.23615,
+      51.523278
+     ],
+     "radius_m": 26,
+     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -116,7 +134,16 @@
      -0.2338,
      51.5236
     ],
-    "short": "Cinematch"
+    "short": "Cinematch",
+    "anchor": {
+     "type": "ground",
+     "centre": [
+      -0.2338,
+      51.5236
+     ],
+     "radius_m": 26,
+     "why": "No real address: a marker on the open ground of Wormwood Scrubs."
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -164,7 +191,12 @@
      -0.23145,
      51.523278
     ],
-    "short": "NHS UEC audit"
+    "short": "NHS UEC audit",
+    "anchor": {
+     "type": "building",
+     "fid": 45576,
+     "why": "Queen Charlotte's & Chelsea Hospital, Du Cane Road — an Imperial College Healthcare acute site, the kind of trust the audit is about."
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -212,7 +244,11 @@
      -0.2291,
      51.5225
     ],
-    "short": "H&F in 3D"
+    "short": "H&F in 3D",
+    "anchor": {
+     "type": "city",
+     "why": "This project is the model itself: selecting it lights every building in the scene."
+    }
    },
    "geometry": {
     "type": "Polygon",

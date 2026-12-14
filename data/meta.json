@@ -1,0 +1,119 @@
+{
+ "bounds": [
+  -0.2435,
+  51.5035,
+  -0.2115,
+  51.5235
+ ],
+ "centre": [
+  -0.2275,
+  51.5135
+ ],
+ "buildings": 3260,
+ "projects": [
+  {
+   "id": "deskpet",
+   "n": "01",
+   "title": "DeskPet",
+   "short": "DeskPet",
+   "blurb": "A voxel pet that lives on your desktop and talks to any AI \u2014 Claude, OpenAI, Gemini, a local model \u2014 with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.",
+   "stack": "TypeScript \u00b7 Electron",
+   "status": "Shipped",
+   "year": 2026,
+   "url": "https://github.com/zipslap/deskpet",
+   "loc": 24615,
+   "anchor": "ground",
+   "why": "No real address: a marker on the open ground of Wormwood Scrubs.",
+   "height": 95.0,
+   "centre": [
+    -0.2385,
+    51.5225
+   ],
+   "base": 0.0
+  },
+  {
+   "id": "atlas",
+   "n": "02",
+   "title": "Text Atlas",
+   "short": "Text Atlas",
+   "blurb": "A reading environment built around a text rather than a reader's settings. Dante's Inferno in Longfellow's 1867 translation, with an editorial layer machine-checked line by line against the source. No network, no account, no model at runtime.",
+   "stack": "TypeScript \u00b7 Vite",
+   "status": "Building",
+   "year": 2026,
+   "url": null,
+   "loc": 10020,
+   "anchor": "ground",
+   "why": "No real address: a marker on the open ground of Wormwood Scrubs.",
+   "height": 68.9,
+   "centre": [
+    -0.23615,
+    51.523278
+   ],
+   "base": 0.0
+  },
+  {
+   "id": "cinematch",
+   "n": "03",
+   "title": "Cinematch",
+   "short": "Cinematch",
+   "blurb": "Import a Letterboxd export and get a read on your taste: what the reviews say that the ratings don't, a predicted rating for films you haven't seen, a card game played with your own diary, and a 3D room furnished from your library. Nothing you upload is written to disk.",
+   "stack": "Python \u00b7 FastAPI",
+   "status": "Building",
+   "year": 2026,
+   "url": null,
+   "loc": 46412,
+   "anchor": "ground",
+   "why": "No real address: a marker on the open ground of Wormwood Scrubs.",
+   "height": 123.0,
+   "centre": [
+    -0.2338,
+    51.5236
+   ],
+   "base": 0.0
+  },
+  {
+   "id": "uec",
+   "n": "04",
+   "title": "NHS UEC data feasibility audit",
+   "short": "NHS UEC audit",
+   "blurb": "Before modelling coordination between ambulance services and acute trusts: can published NHS data support it at all? Raw collections kept unmodified and checksummed, a five-stage pipeline that reruns from scratch, coverage tested trust by trust across the winter, and the gaps written down rather than filled in. No synthetic data.",
+   "stack": "R",
+   "status": "Thesis groundwork",
+   "year": 2026,
+   "url": null,
+   "loc": 4064,
+   "anchor": "building",
+   "why": "Queen Charlotte's & Chelsea Hospital, Du Cane Road \u2014 an Imperial College Healthcare acute site, the kind of trust the audit is about.",
+   "height": 52.9,
+   "building": 1736,
+   "building_name": "Queen Charlotte's & Chelsea Hospital",
+   "centre": [
+    -0.237371,
+    51.516425
+   ],
+   "base": 15.5
+  },
+  {
+   "id": "hf3d",
+   "n": "05",
+   "title": "Hammersmith & Fulham in 3D",
+   "short": "H&F in 3D",
+   "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling \u2014 buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
+   "stack": "MapLibre GL \u00b7 Python",
+   "status": "Building",
+   "year": 2026,
+   "url": null,
+   "loc": 2349,
+   "anchor": "city",
+   "why": "This project is the model itself: selecting it lights every building in the scene.",
+   "height": 46.4,
+   "centre": [
+    -0.2275,
+    51.5135
+   ],
+   "base": 0
+  }
+ ],
+ "source": "OpenStreetMap contributors (ODbL), via the H&F 3D build",
+ "height_note": "Building heights are modelled, mostly from mapped floor counts. Project markers are not buildings."
+}
