@@ -28,4 +28,21 @@ browser:** a local server was blocked in this session, so the lit block has not
 actually been looked at.
 
 Map: no copy change (the mechanism moved, not what any project says).
-Picture: none — could not serve the page.
+Picture: `assets/projects/portfolio.jpg`, and `assets/og.jpg` for the card.
+
+## 2026-12-15 — live at zipslap.github.io
+Seen in a browser at last and it works: the block lights as one patch of
+ground, clicking a non-anchor building in the DeskPet block opens DeskPet, no
+console errors. Pushed to the new public repo `zipslap/zipslap.github.io`,
+GitHub Pages built it, HTTPS enforced. Every asset checked live — meta.json,
+the 10.8 MB city, the fonts, the OG card.
+
+Two things deliberately held back. The CV PDF carries his phone number, so it
+is in `.gitignore` and the Download PDF button now only renders when
+`cv.file` is set — the card itself reads in full without it. And there is no
+custom domain yet: `canonical`, `og:url` and `og:image` point at
+zipslap.github.io, which is one edit in `index.tmpl.html` plus a rebuild if
+ragni.it is pointed here later.
+
+Map: canonical/og URLs, og:image enabled, og:description now says blocks.
+Picture: `assets/og.jpg` (1200x630, letterboxed so the masthead is not clipped).
