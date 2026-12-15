@@ -1,4 +1,4 @@
-# ragni.it — personal site
+# zipslap.github.io — personal site
 
 The site is a map. Not a page with a map in it: the browser window is an
 interactive 3D model of part of Hammersmith & Fulham, and the interface —
@@ -488,10 +488,17 @@ git add -A && git commit -m "update" && git push
 
 Live about a minute later at https://zipslap.github.io.
 
-## Custom domain: ragni.it
+## Custom domain — not used
 
-`ragni.it` is registered with Aruba and its mail (`mx.ragni.it`) must not be
-touched. Only the A/CNAME records below change.
+**Decided 15 December 2026: the site stays at `zipslap.github.io`.** There is
+no `CNAME` file and no DNS to maintain, and `canonical`, `og:url` and
+`og:image` in `index.tmpl.html` all point at the github.io address. Leave them
+alone unless that decision changes.
+
+The rest of this section is kept only in case it ever does. `ragni.it` is
+registered with Aruba and its mail (`mx.ragni.it`) must not be touched; only
+the A/CNAME records below would change. Moving would be: the three URLs above,
+`./assemble.sh`, and the steps here.
 
 1. In the repo: **Settings → Pages → Custom domain** → enter the domain. That
    writes the `CNAME` file (keep it committed).
@@ -521,10 +528,18 @@ Check propagation with `dig +short ragni.it A`.
 
 ## LinkedIn
 
-Profile → **Add profile section → Recommended → Add featured → Link**, paste the
-URL. `og:title` and `og:description` are already in `index.tmpl.html`. For a
-picture on the card, drop a 1200×630 image at `assets/og.png` (a screenshot of
-the map is the obvious one) and uncomment the `og:image` line in
-`index.tmpl.html`, then run `./assemble.sh`.
+Profile → **Add profile section → Recommended → Add featured → Link**, paste
+
+    https://zipslap.github.io
+
+The card's title, description and picture are all set: `og:title`,
+`og:description` and `og:image` are in `index.tmpl.html`, and the picture is
+`assets/og.jpg` — 1200×630, a shot of the map letterboxed rather than cropped,
+because a centre crop clips the top of the masthead.
+
+To replace the picture, overwrite `assets/og.jpg` at the same size and push.
+LinkedIn caches a card for a while, so a changed image may not show on a link
+already posted; the Post Inspector at
+<https://www.linkedin.com/post-inspector/> forces a re-scrape.
 
 
