@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>og card</title>
+<!--
+  The LinkedIn / share card, at its exact size. Not the map: at 1200x630,
+  scaled into a feed, nine thousand buildings turn to mush and the name
+  disappears. This is the same palette and the same two faces as the site, so
+  the card and the page it opens read as one thing.
+
+  To regenerate: serve the repo, open /tools/og-card.html?shot=<W>, where W is
+  the pixel width of the screenshot your tool returns, then screenshot the
+  window and centre-crop to 1200x630. The card is centred, so a centred crop
+  lands on it; the script below scales the card so that it measures exactly
+  1200x630 in a screenshot W px wide, whatever the window size and whatever
+  the device pixel ratio. Scaling UP and letting the capture scale back down
+  also supersamples the type, so the edges come out cleaner than a 1:1 shot.
+  The black surround makes a misaligned crop obvious. See README, "LinkedIn".
+-->
+<style>
+  @font-face{font-family:"Oswald";src:url(../vendor/fonts/oswald-400.woff2) format("woff2");font-weight:400}
+  @font-face{font-family:"Oswald";src:url(../vendor/fonts/oswald-600.woff2) format("woff2");font-weight:600}
+  @font-face{font-family:"Barlow Semi Condensed";src:url(../vendor/fonts/barlow-semi-condensed-400.woff2) format("woff2");font-weight:400}
+  @font-face{font-family:"Barlow Semi Condensed";src:url(../vendor/fonts/barlow-semi-condensed-600.woff2) format("woff2");font-weight:600}
+
+  :root{
+    --h:131;
+    --bg:#1a1613; --ink:#f6f1e8; --dim:#a79a89;
+    --accent:hsl(var(--h) 66% 56%);
+    --accent-ink:hsl(var(--h) 72% 72%);
+    --gold:#f0ab3f;
+  }
+  html,body{margin:0;height:100%}
+  body{
+    background:#000;                      /* surround: not part of the card */
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card{
+    width:1200px;height:630px;flex:none;position:relative;overflow:hidden;
+    transform-origin:center center;
+    background:var(--bg);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:0 88px;box-sizing:border-box;
+    font-family:"Barlow Semi Condensed",system-ui,sans-serif;
+  }
+  /* one slow wash of the site's green, off to one corner, so the field is not
+     flat but nothing competes with the name */
+  .card::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 100% 0%, hsl(var(--h) 60% 30% / .55), transparent 60%),
+      radial-gradient(90% 80% at -10% 110%, hsl(var(--h) 50% 22% / .45), transparent 62%);
+  }
+  /* the hairline grid: the city, abstracted to nothing but its streets */
+  .card::after{
+    content:"";position:absolute;inset:0;opacity:.055;
+    background-image:
+      linear-gradient(to right, var(--ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ink) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:linear-gradient(115deg, #000 0%, transparent 72%);
+    -webkit-mask-image:linear-gradient(115deg, #000 0%, transparent 72%);
+  }
+  .in{position:relative;z-index:1}
+
+  .rule{display:flex;align-items:center;gap:14px;margin:0 0 30px}
+  .dot{width:15px;height:15px;border-radius:50%;background:var(--accent);flex:none}
+  .dot.g{background:var(--gold)}
+  .kicker{
+    font-size:19px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--dim);font-weight:600;
+  }
+
+  h1{
+    margin:0;font-family:"Oswald",sans-serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:.005em;
+    font-size:122px;line-height:.92;color:var(--ink);
+    text-shadow:0 6px 34px rgba(0,0,0,.45);
+  }
+  .sub{
+    margin:26px 0 0;font-size:38px;line-height:1.22;color:var(--dim);
+    font-weight:400;max-width:17em;
+  }
+  .sub b{color:var(--accent-ink);font-weight:600}
+
+  .foot{
+    position:absolute;left:88px;right:88px;bottom:54px;z-index:1;
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:21px;letter-spacing:.055em;text-transform:uppercase;
+    color:var(--dim);font-weight:600;
+    border-top:1px solid rgba(246,241,232,.16);padding-top:20px;
+  }
+  .foot .r{color:rgba(167,154,137,.62);letter-spacing:.07em}
+</style>
+
+<div class="card">
+  <div class="in">
+    <p class="rule"><span class="dot"></span><span class="dot g"></span><span class="kicker">Five projects and a CV</span></p>
+    <h1>Riccardo<br>Ragni</h1>
+    <p class="sub">Builds software and studies <b>public health</b>.</p>
+  </div>
+  <div class="foot">
+    <span>MPH, Imperial College London</span>
+    <span class="r">zipslap.github.io</span>
+  </div>
+</div>
+
+<script>
+  // Make the card measure exactly 1200x630 in the screenshot, whatever this
+  // window happens to be. A capture W px wide maps innerWidth CSS px onto W
+  // image px, so the card has to be drawn innerWidth/W times its nominal size.
+  (function () {
+    const shot = Number(new URLSearchParams(location.search).get('shot')) || 1456;
+    const k = innerWidth / shot;
+    document.querySelector('.card').style.transform = 'scale(' + k + ')';
+    document.title = 'og card - scale ' + k.toFixed(4) + ' for a ' + shot + 'px shot';
+  })();
+</script>

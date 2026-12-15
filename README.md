@@ -368,6 +368,15 @@ past that. Its first five are the ring the published map stands on and must not
 be reordered — adding a sixth project is verified to leave all five existing
 anchors *and* all five existing blocks untouched.
 
+### The CV PDF is deliberately not published
+
+`assets/cv/` is gitignored and `map/data/cv.json` has `"file": null`, so the
+**Download PDF** button does not render at all — `fillCv()` only adds it when
+`cv.file` is set. Decided 15 December 2026: the PDF carries a phone number,
+and the CV is on LinkedIn already, so there is nothing for the site to add by
+serving it. The CV *card* on the map still reads in full; it is only the
+download that is gone. Don't wire it back up without asking.
+
 ## Changing the CV
 
 `map/data/cv.json` is the source: `profile`, `sections` (each with `k` and
@@ -533,11 +542,24 @@ Profile → **Add profile section → Recommended → Add featured → Link**, p
     https://zipslap.github.io
 
 The card's title, description and picture are all set: `og:title`,
-`og:description` and `og:image` are in `index.tmpl.html`, and the picture is
-`assets/og.jpg` — 1200×630, a shot of the map letterboxed rather than cropped,
-because a centre crop clips the top of the masthead.
+`og:description` and `og:image` are in `index.tmpl.html`.
 
-To replace the picture, overwrite `assets/og.jpg` at the same size and push.
+The picture is **not** the map. At 1200×630, scaled again into a feed, nine
+thousand buildings turn to mush and the name disappears — so `assets/og.jpg`
+is a plain typographic card in the same palette and the same two faces as the
+site, and the map is the reward for clicking. `tools/og-card.html` is the
+card: edit that, not the JPEG.
+
+To regenerate it:
+
+1. Serve the repo and open `/tools/og-card.html?shot=W`, where `W` is the
+   pixel width your screenshot tool returns (1456 here).
+2. Screenshot the window and centre-crop to 1200×630.
+
+The page scales itself so the card measures exactly 1200×630 in a shot `W` px
+wide, whatever the window size and device pixel ratio, so the crop always
+lands; the black surround is there to make it obvious if it ever doesn't.
+Scaling up and letting the capture scale back down also supersamples the type.
 LinkedIn caches a card for a while, so a changed image may not show on a link
 already posted; the Post Inspector at
 <https://www.linkedin.com/post-inspector/> forces a re-scrape.
