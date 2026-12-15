@@ -17,7 +17,6 @@ for p in meta['projects']:
         f'  <p>{html.escape(p["blurb"])}</p>\n'
         f'  <p class="f-meta">{html.escape(p["stack"])} / {html.escape(p["status"])} / '
         f'{p["loc"]:,} lines / {p["year"]}{link}</p>\n'
-        f'  <p class="f-where">{html.escape(p["why"])}</p>\n'
         f'</article>')
 
 out = (tmpl.replace('{{NOSCRIPT_PROJECTS}}', '\n'.join(parts))

@@ -1,0 +1,120 @@
+{
+  "label": "Curriculum Vitae",
+  "n": "CV",
+  "tagline": "The whole record, on one building",
+  "file": null,
+  "profile": "Global Health graduate studying an MPH at Imperial College London. I have run back-end operations in a small food business, reviewed and trained AI systems, and taught; the thread through all of it is measurement. I am after health policy, management and service-evaluation work where the analysis changes what happens on the ward.",
+  "sections": [
+    {
+      "k": "Education",
+      "items": [
+        {
+          "t": "Imperial College London",
+          "s": "MPH Public Health",
+          "d": "Oct 2026 — present",
+          "p": [
+            "Dissertation in progress: a simulation of how delays build up in NHS urgent and emergency care."
+          ]
+        },
+        {
+          "t": "King's College London",
+          "s": "BA Global Health and Social Science — 2:1",
+          "d": "Sep 2023 — Jul 2026",
+          "p": [
+            "Dissertation: the relationship between demographic ageing and economic growth, a cross-country panel analysis in R and Stata, aimed at policies for socioeconomic equity across age groups."
+          ]
+        },
+        {
+          "t": "Marymount International School of Rome",
+          "s": "International Baccalaureate — 37/45",
+          "d": "",
+          "p": [
+            "7 in Economics (HL), 6 in Mathematics: Analysis and Approaches (SL)."
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Experience",
+      "items": [
+        {
+          "t": "Administrative Assistant",
+          "s": "Farina & More",
+          "d": "Mar 2024 — present",
+          "p": [
+            "Manage and optimise back-end operations, daily and long-term, including cash-flow logistics.",
+            "Built and maintain a virtual inventory system."
+          ]
+        },
+        {
+          "t": "AI Reviewer and Trainer",
+          "s": "Outlier",
+          "d": "Oct 2024 — Jan 2025",
+          "p": [
+            "Evaluated prompts and model responses for clarity, relevance and accuracy.",
+            "Refined training datasets."
+          ]
+        },
+        {
+          "t": "KS3 / KS4 Tutor",
+          "s": "Private tuition",
+          "d": "Oct 2023 — Dec 2025",
+          "p": [
+            "Part-time GCSE preparation: subject knowledge and confidence."
+          ]
+        },
+        {
+          "t": "Waiter",
+          "s": "INGENIO Business",
+          "d": "Sep 2025 — present",
+          "p": [
+            "High-end private and corporate events for GESSI, Dolce & Gabbana, Tod's and Ferragamo.",
+            "Setup, guest reception, table service and event coordination."
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Selected projects",
+      "items": [
+        {
+          "t": "Public Health LLM",
+          "s": "Aug 2026",
+          "d": "",
+          "p": [
+            "A local LLM-based public health advisor grounded in core MPH textbook material and structured around Imperial's programme learning outcomes."
+          ]
+        },
+        {
+          "t": "Letterboxd recommender",
+          "s": "Sep 2026",
+          "d": "",
+          "p": [
+            "A content-based film recommender that scrapes a user's own Letterboxd ratings and reviews — no external API — and ships as a hosted site, deployed from GitHub via Render."
+          ]
+        },
+        {
+          "t": "The five on this map",
+          "s": "2026",
+          "d": "",
+          "p": [
+            "DeskPet, Text Atlas, Cinematch, the NHS UEC audit and this model itself. Click a labelled building to read one."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    "R",
+    "Stata",
+    "Excel",
+    "Microsoft Office",
+    "Large-scale data analysis",
+    "Literature review and synthesis",
+    "GenAI workflows",
+    "Financial and retail awareness",
+    "Customer service",
+    "Italian and English"
+  ],
+  "interests": "Administrative healthcare, public health and operational management. Sociology, psychology and philosophy, with a leaning towards critical theory. University football (BUCS). Writing and music."
+}

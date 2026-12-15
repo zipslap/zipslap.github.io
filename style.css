@@ -1,39 +1,110 @@
 /* ---------- type ----------
-   Five narrow faces, vendored (OFL, see vendor/fonts/README.md). Only the one
-   in use is downloaded: pick it in the colour/type popover. */
-@font-face{font-family:"Archivo Narrow";src:url(vendor/fonts/archivo-narrow-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Archivo Narrow";src:url(vendor/fonts/archivo-narrow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+   One pairing, decided: Oswald for display, Barlow Semi Condensed for the rest.
+   Both vendored (OFL, see vendor/fonts/README.md): no font service, no CDN. */
 @font-face{font-family:"Oswald";src:url(vendor/fonts/oswald-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Oswald";src:url(vendor/fonts/oswald-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow Semi Condensed";src:url(vendor/fonts/barlow-semi-condensed-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow Semi Condensed";src:url(vendor/fonts/barlow-semi-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Condensed";src:url(vendor/fonts/ibm-plex-sans-condensed-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Condensed";src:url(vendor/fonts/ibm-plex-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Fira Sans Condensed";src:url(vendor/fonts/fira-sans-condensed-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Fira Sans Condensed";src:url(vendor/fonts/fira-sans-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
   --h:131;
-  --bg:#e9e9e6; --paper:#f4f4f1; --ink:#0d0d0c; --dim:#6c6c65;
-  --accent:hsl(var(--h) 84% 50%);
-  --accent-dk:hsl(var(--h) 84% 34%);
-  --accent-ink:hsl(var(--h) 72% 27%);
-  --line:rgba(13,13,12,.16);
-  --glass:rgba(244,244,241,.88);
-  --shadow:0 12px 34px rgba(13,13,12,.12);
+  --bg:#1a1613; --paper:#241f1a; --ink:#f6f1e8; --dim:#a79a89;
+  --accent:hsl(var(--h) 66% 56%);
+  --accent-dk:hsl(var(--h) 60% 42%);
+  --accent-ink:hsl(var(--h) 72% 72%);
+  --gold:#f0ab3f; --gold-ink:#ffc978; --gold-lit:#ffd79a;
+  --gold-a75:rgba(240,171,63,.75); --gold-a32:rgba(240,171,63,.32);
+  --gold-a12:rgba(240,171,63,.12); --gold-a70:rgba(240,171,63,.7);
+  --line:rgba(246,241,232,.15);
+  --line-hi:rgba(246,241,232,.3);
+  --glass:rgba(26,22,19,.76);
+  --glass-hi:rgba(42,35,29,.88);
+  --shadow:0 18px 48px rgba(0,0,0,.5);
+  /* the ink that goes on top of a filled accent or gold button */
+  --on-accent:#15110e; --on-gold:#1a1308; --on-fill-dim:rgba(0,0,0,.55);
+  /* a label has no plate: the outline burnt into the type is its legibility,
+     and it is the one thing that has to invert outright in daylight */
+  --out:#0f0c0a; --out-glow:rgba(10,8,6,.95); --out-soft:rgba(10,8,6,.75);
+  --tip-ring:rgba(15,12,10,.9);
+  --leader-a:rgba(246,241,232,.7); --leader-b:rgba(246,241,232,.22);
+  --leader-c:rgba(246,241,232,.2);
+  --chip:rgba(246,241,232,.05);
+  --dot-ring:rgba(0,0,0,.35);
+  /* type set straight on the model needs a shadow under it, and in daylight it
+     needs the opposite one */
+  --shade:0 1px 10px rgba(0,0,0,.6);
+  --shade-hi:0 2px 24px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.5);
+  --shade-sub:0 1px 10px rgba(0,0,0,.7);
+  --shade-svg:drop-shadow(0 1px 8px rgba(0,0,0,.6));
   --fallback:"Helvetica Neue Condensed","Arial Narrow",Helvetica,Arial,sans-serif;
-  --grotesk:"Archivo Narrow",var(--fallback);
-  --display:var(--grotesk);
-  --bold:700;
-  --gut:clamp(14px,2.4vw,26px);
+  --grotesk:"Barlow Semi Condensed",var(--fallback);
+  --display:"Oswald",var(--fallback);
+  --bold:600;
+  --gut:clamp(14px,2.2vw,26px);
+  --ctl:36px;          /* every control on the page is this tall */
+  --gap:10px;          /* and this far from the next one */
 }
+
+/* ---------- the white city ----------
+   The same page in daylight, and the switch is next to the hue slider because
+   it is the same question: what colour the model is. Everything above is a
+   token for exactly this reason — the interface is one set of values and this
+   is the other set. Three of them are not a lightness flip but a reversal: the
+   ink goes dark, the label outline goes white (the outline is what makes a
+   label readable over a pale roof, so it has to be the opposite of the type),
+   and the shadows under type on the model become light instead of dark. */
+body.light{
+  --bg:#e8eaed; --paper:#ffffff; --ink:#15110e; --dim:#5d564d;
+  --accent:hsl(var(--h) 54% 38%);
+  --accent-dk:hsl(var(--h) 58% 28%);
+  --accent-ink:hsl(var(--h) 58% 31%);
+  --gold:#a86c06; --gold-ink:#7d4f03; --gold-lit:#6d4402;
+  --gold-a75:rgba(168,108,6,.75); --gold-a32:rgba(168,108,6,.3);
+  --gold-a12:rgba(168,108,6,.14); --gold-a70:rgba(168,108,6,.55);
+  --line:rgba(21,17,14,.16);
+  --line-hi:rgba(21,17,14,.34);
+  --glass:rgba(255,255,255,.78);
+  --glass-hi:rgba(255,255,255,.92);
+  --shadow:0 16px 40px rgba(33,27,20,.18);
+  --on-accent:#ffffff; --on-gold:#fffaf0; --on-fill-dim:rgba(255,255,255,.72);
+  --out:#ffffff; --out-glow:rgba(255,255,255,.98); --out-soft:rgba(255,255,255,.85);
+  --tip-ring:rgba(255,255,255,.95);
+  --leader-a:rgba(21,17,14,.62); --leader-b:rgba(21,17,14,.18);
+  --leader-c:rgba(21,17,14,.16);
+  --chip:rgba(21,17,14,.045);
+  --dot-ring:rgba(255,255,255,.9);
+  --shade:0 1px 10px rgba(255,255,255,.85);
+  --shade-hi:0 1px 18px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.8);
+  --shade-sub:0 1px 10px rgba(255,255,255,.9);
+  --shade-svg:drop-shadow(0 1px 6px rgba(255,255,255,.9));
+}
+/* the vignette turns into a soft edge rather than a dark one, and the weight
+   at the top of the frame goes with it */
+body.light .sky{
+  background:
+    linear-gradient(to bottom,
+      hsla(205,30%,84%,.5) 0%,
+      hsla(205,28%,87%,.3) 16%,
+      hsla(200,26%,91%,.12) 34%,
+      hsla(40,30%,96%,0) 50%),
+    radial-gradient(130% 92% at 50% 44%, rgba(255,255,255,0) 46%, rgba(58,70,82,.14) 100%);
+}
+body.light .scrim{
+  background:linear-gradient(to bottom,
+    rgba(250,250,251,.9) 0%, rgba(250,250,251,.68) 38%,
+    rgba(250,250,251,.3) 68%, rgba(250,250,251,0) 100%);
+}
+/* the one thing the switch does not change: the CV's building keeps its gold
+   on the model, so on the page the CV's dot stays legible against white */
+body.light .cv-dot{box-shadow:0 0 0 1px rgba(168,108,6,.45)}
+
 *{box-sizing:border-box}
-html,body{height:100%}
-html[data-face="oswald"]{--grotesk:"Barlow Semi Condensed",var(--fallback);--display:"Oswald",var(--fallback);--bold:600}
-html[data-face="barlow"]{--grotesk:"Barlow Semi Condensed",var(--fallback);--display:var(--grotesk);--bold:600}
-html[data-face="plex"]{--grotesk:"IBM Plex Sans Condensed",var(--fallback);--display:var(--grotesk);--bold:600}
-html[data-face="fira"]{--grotesk:"Fira Sans Condensed",var(--fallback);--display:var(--grotesk);--bold:600}
+html,body{height:100%;overscroll-behavior-x:none}
 body{
+  /* A sideways two-finger swipe over the page is the Mac back gesture. app.js
+     takes every wheel event with a horizontal component; this is the other
+     half of it, for the ones that never reach a listener. */
+  overscroll-behavior:none;
   margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
   font:400 15.5px/1.45 var(--grotesk);
   -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
@@ -43,281 +114,196 @@ button{font:inherit;color:inherit}
 
 /* ---------- the map is the page ---------- */
 #map{position:fixed;inset:0;width:100vw;height:100dvh}
-/* the far edge of the data is a hard line; this turns it into distance */
+/* The haze itself is now drawn by the map (map.setSky in app.js), in depth,
+   where it belongs: the far field dissolves into the horizon before the data
+   runs out, instead of ending on a line. What is left here is a vignette and a
+   little weight at the top of the frame, nothing that pretends to be sky. */
 .sky{
   position:fixed;inset:0;z-index:2;pointer-events:none;
   background:
     linear-gradient(to bottom,
-      hsl(var(--h) 24% 93%) 0%,
-      hsla(var(--h),20%,93%,.72) 16%,
-      hsla(var(--h),20%,93%,0) 42%),
-    radial-gradient(130% 90% at 50% 46%, rgba(255,255,255,0) 48%, rgba(13,13,12,.09) 100%);
+      hsla(24,18%,9%,.52) 0%,
+      hsla(24,18%,9%,.34) 16%,
+      hsla(24,17%,10%,.14) 34%,
+      hsla(24,16%,11%,0) 50%),
+    radial-gradient(130% 92% at 50% 44%, rgba(0,0,0,0) 46%, rgba(0,0,0,.4) 100%);
+}
+/* the masthead has no box of its own: this is what keeps it readable over the
+   model, and it is softer than a card would be */
+.scrim{
+  position:fixed;top:0;left:0;right:0;height:min(42vh,340px);z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(16,13,11,.86) 0%, rgba(16,13,11,.62) 38%,
+    rgba(16,13,11,.26) 68%, rgba(16,13,11,0) 100%);
 }
 .maplibregl-canvas{outline:none}
-.maplibregl-ctrl-group{
-  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
-  border-radius:999px;overflow:hidden;backdrop-filter:blur(8px)
-}
-.maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
-.maplibregl-ctrl-bottom-right{margin:0 var(--gut) calc(var(--gut) + 4px) 0}
+.maplibregl-ctrl-attrib,.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{display:none}
 
 /* every overlay sits above the canvas but only takes the pointer where it must */
 .hud{position:fixed;z-index:5}
 
-/* ---------- masthead: the title page, always there ---------- */
+/* ---------- masthead: type on the map, no box ---------- */
 .top{
   top:0;left:0;right:0;pointer-events:none;
-  padding:calc(var(--gut) * .7) var(--gut) 0;
-  display:flex;flex-direction:column;gap:10px;
+  padding:calc(var(--gut) * .9) var(--gut) 0;
+  display:flex;flex-direction:column;gap:var(--gap);
 }
 .top>*{pointer-events:auto}
 .masthead{
-  background:var(--glass);border:1px solid var(--line);border-radius:18px;
-  padding:18px 24px 16px;box-shadow:var(--shadow);backdrop-filter:blur(10px);
-  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:26px;
+  pointer-events:none;
 }
+.masthead>*{pointer-events:auto}
 .masthead .head{flex:1;min-width:0}
-.masthead .links{flex-direction:column;align-items:flex-end;gap:3px;margin:0;align-self:flex-end}
-.masthead .links a{
-  background:none;border:0;border-bottom:1px solid transparent;padding:1px 0;
-  font-weight:400;font-size:13.5px;color:var(--dim);border-radius:0;
+.masthead .links{
+  display:flex;flex-direction:row;align-items:center;gap:16px;margin:0;align-self:flex-end;
 }
-.masthead .links a:hover,.masthead .links a:focus-visible{border-bottom-color:var(--accent)}
-.masthead .links a:hover{color:var(--accent-ink)}
+.k-stack{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.masthead .links a{
+  font-weight:400;font-size:13px;color:var(--dim);
+  border-bottom:1px solid transparent;padding:1px 0;
+  text-shadow:var(--shade);
+}
+.masthead .links a:hover,.masthead .links a:focus-visible{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.masthead .links .ig{border-bottom:0;padding:0;margin:0;line-height:0;flex:0 0 auto}
+.ig svg{
+  width:32px;height:32px;display:block;
+  fill:none;stroke:var(--dim);stroke-width:1.7;
+  filter:var(--shade-svg);
+  transition:stroke .18s,transform .18s;
+}
+.ig .ig-dot{fill:var(--dim);stroke:none;transition:fill .18s}
+.ig:hover svg,.ig:focus-visible svg{stroke:var(--accent-ink);transform:scale(1.1)}
+.ig:hover .ig-dot,.ig:focus-visible .ig-dot{fill:var(--accent-ink)}
 .title{
   margin:0;font-family:var(--display);font-weight:var(--bold);
-  font-size:clamp(28px,5.4vw,74px);line-height:.98;letter-spacing:-.014em;
+  font-size:clamp(28px,5.2vw,70px);line-height:.98;letter-spacing:-.014em;
   display:flex;align-items:baseline;gap:.42em;flex-wrap:wrap;
+  text-shadow:var(--shade-hi);
 }
 .t-name{text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
 .t-rest{
-  font-weight:400;font-size:.52em;letter-spacing:.004em;color:var(--dim);
+  font-weight:400;font-size:.5em;letter-spacing:.004em;color:var(--dim);
   line-height:1.1;
 }
 .t-sub{
-  margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;
+  margin:11px 0 0;display:flex;flex-wrap:wrap;gap:9px;align-items:baseline;
   font-size:13px;letter-spacing:.012em;color:var(--dim);
+  text-shadow:var(--shade-sub);
 }
 .t-sub span:first-child{color:var(--ink);font-weight:var(--bold)}
+.sep{opacity:.4}
 
-/* the working row under the title */
-.bar{display:flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.012em}
-.mark{
-  font-family:var(--display);font-weight:var(--bold);
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:9px 15px;cursor:pointer;backdrop-filter:blur(8px);
+/* ---------- controls: one shape, one height, one gap ---------- */
+.bar{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;height:var(--ctl);
+  padding:0 15px;margin:0;border-radius:999px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--line);
+  box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  font-size:13px;letter-spacing:.012em;white-space:nowrap;
   transition:color .18s,border-color .18s,background .18s;
 }
-.mark:hover,.mark[aria-expanded="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
-
-/* the colour / type dot and its popover */
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mark,.cvbtn{
+  font-family:var(--display);font-weight:var(--bold);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+}
+.mark:hover,.mark[aria-expanded="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.cv-dot{width:9px;height:9px;border-radius:2px;background:var(--gold);box-shadow:0 0 10px var(--gold-a70)}
+.cvbtn:hover,.cvbtn[aria-expanded="true"]{color:var(--on-gold);background:var(--gold);border-color:var(--gold)}
+.cvbtn:hover .cv-dot,.cvbtn[aria-expanded="true"] .cv-dot{background:var(--on-gold);box-shadow:none}
 .tintwrap{position:relative;display:flex;align-items:center}
-.tint{
-  width:28px;height:28px;border-radius:50%;padding:0;cursor:pointer;
-  background:var(--accent);border:1px solid var(--line);
-  box-shadow:inset 0 0 0 2px var(--glass);transition:transform .18s,box-shadow .18s;
+.tint{width:var(--ctl);padding:0;justify-content:center}
+.tint-dot{
+  width:16px;height:16px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 2px var(--dot-ring);transition:transform .18s;
 }
-.tint:hover,.tint[aria-expanded="true"]{transform:scale(1.08);box-shadow:inset 0 0 0 3px var(--glass)}
-.tint:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-.where{
-  margin:0;display:flex;align-items:center;gap:8px;color:var(--dim);
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:8px 15px;backdrop-filter:blur(8px);white-space:nowrap;
-}
+.tint:hover .tint-dot,.tint[aria-expanded="true"] .tint-dot{transform:scale(1.18)}
+.where{cursor:default;color:var(--dim)}
 .where .place{font-weight:var(--bold);color:var(--ink)}
 #context{font-variant-numeric:tabular-nums}
-.sep{opacity:.4}
-.links{margin-left:auto;display:flex;gap:5px;min-width:0}
-.links a{
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:8px 14px;font-weight:var(--bold);backdrop-filter:blur(8px);
-  transition:color .18s,border-color .18s;white-space:nowrap;
-}
-.links a:hover,.links a:focus-visible{color:var(--accent-ink);border-color:var(--accent)}
 .k-short{display:none}
 
-/* ---------- project labels: the other way into a project ---------- */
-.labels{position:fixed;inset:0;z-index:4;pointer-events:none}
-.label{
-  position:absolute;top:0;left:0;display:flex;align-items:baseline;gap:9px;
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:8px 16px 9px;box-shadow:var(--shadow);backdrop-filter:blur(6px);
-  cursor:pointer;pointer-events:auto;white-space:nowrap;
-  transform:translate(-50%,-100%) scale(1);transform-origin:50% 100%;
-  transition:transform .2s cubic-bezier(.2,.9,.3,1.2),opacity .22s,color .18s,
-             border-color .18s,background .18s,box-shadow .2s;
+/* ---------- the right rail: info, view, zoom, north ---------- */
+.rail{
+  right:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:flex-end;gap:var(--gap);
 }
-.label:hover,.label:focus-visible{
-  transform:translate(-50%,-100%) scale(1.14);
-  border-color:var(--accent);color:var(--accent-ink);
-  box-shadow:0 16px 40px rgba(13,13,12,.18);
+.knob{
+  width:var(--ctl);height:var(--ctl);border-radius:50%;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass-hi);border:1px solid var(--line-hi);
+  box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  font-size:17px;line-height:1;color:var(--ink);
+  transition:color .18s,border-color .18s,background .18s;
 }
-.label:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.label:active{transform:translate(-50%,-100%) scale(1.06)}
-.label.on{
-  background:var(--accent);border-color:var(--accent);color:#fff;
-  transform:translate(-50%,-100%) scale(1.08);
-}
-.label.on .l-n{color:rgba(255,255,255,.78)}
-.label.off{opacity:0;pointer-events:none}
-/* a lifted label keeps a leader down to the thing it names */
-.label.lifted::after{
-  content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--lead,0px);
-  background:var(--line);
-}
-.l-n{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
-.l-t{font-size:16px;font-weight:700;letter-spacing:-.025em}
-
-/* ---------- keyboard route to the five buildings ----------
-   Out of sight until one of the buttons takes focus: clicking a building is the
-   way in, this is the way in without a mouse. */
-.jump{
-  left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
-  display:flex;gap:6px;flex-wrap:wrap;max-width:min(620px,calc(100vw - var(--gut) * 2));
-  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;
-}
-.jump:focus-within{opacity:1;transform:none;pointer-events:auto}
-.jump-item{
-  display:flex;align-items:baseline;gap:7px;cursor:pointer;
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:8px 14px;box-shadow:var(--shadow);backdrop-filter:blur(8px);
-  transition:background .18s,color .18s,border-color .18s;
-}
-.jump-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.jump-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.jump-item.on .d-n{color:rgba(255,255,255,.8)}
-.d-n{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
-.d-t{font-size:13px;font-weight:700;letter-spacing:-.02em}
-
-/* ---------- about: same card, on the name's side ---------- */
-.bio{
-  left:var(--gut);top:var(--hudtop,150px);width:min(420px,calc(100vw - var(--gut) * 2));
-  max-height:calc(100dvh - var(--hudtop,150px) - var(--gut) * 1.6);overflow:auto;
-  background:var(--glass);border:1px solid var(--line);border-radius:18px;
-  padding:22px 24px 22px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
-  opacity:0;transform:translateY(-8px);transition:opacity .24s,transform .24s;
-}
-.bio.on{opacity:1;transform:none}
-.bio[hidden]{display:none}
-.bio .p-b+.p-b{margin-top:-4px}
-
-/* ---------- project panel ---------- */
-.panel{
-  right:var(--gut);top:var(--hudtop,150px);width:min(400px,calc(100vw - var(--gut) * 2));
-  max-height:calc(100dvh - var(--hudtop,150px) - var(--gut) * 1.6);overflow:auto;
-  background:var(--glass);border:1px solid var(--line);border-radius:18px;
-  padding:22px 24px 24px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
-  opacity:0;transform:translateY(-8px);transition:opacity .24s,transform .24s;
-}
-.panel.on{opacity:1;transform:none}
-.p-close{
-  position:absolute;top:14px;right:14px;width:28px;height:28px;line-height:1;
-  background:none;border:1px solid var(--line);border-radius:50%;cursor:pointer;color:var(--dim);
-}
-.p-close:hover{color:var(--ink);border-color:var(--ink)}
-.p-n{margin:0 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.p-t{margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
-.p-b{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--dim)}
-.p-shot{
-  margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  background:var(--bg);line-height:0;
-}
-.p-shot img{width:100%;max-height:190px;object-fit:cover;object-position:top;display:block}
-.p-d{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:var(--dim)}
-.p-pts{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.p-pts li{
-  position:relative;padding-left:16px;font-size:13px;line-height:1.4;color:var(--ink);
-}
-.p-pts li::before{
-  content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;
-  background:var(--accent);
-}
-.p-m{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
-.p-w{margin:0;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--dim)}
-.p-tag{font-weight:700;color:var(--accent-ink)}
-.p-link{
-  display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;
-  border-bottom:2px solid var(--accent);padding-bottom:1px;
-}
-.p-link:hover{color:var(--accent-ink)}
-.p-nav{
-  position:sticky;bottom:-24px;margin:18px -24px -24px;padding:12px 24px 16px;
-  border-top:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.p-arrow{
-  width:38px;height:38px;border-radius:50%;cursor:pointer;line-height:1;font-size:19px;
-  background:none;border:1px solid var(--line);color:var(--dim);
-  transition:color .16s,border-color .16s,background .16s,transform .16s;
-}
-.p-arrow:hover{color:#fff;background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
-.p-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.p-count{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-
-.reset{
-  right:var(--gut);bottom:calc(var(--gut) + 104px);
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;
-  box-shadow:var(--shadow);backdrop-filter:blur(8px);transition:color .18s,border-color .18s;
-}
-.reset:hover{color:var(--accent-ink);border-color:var(--accent)}
-
-/* ---------- hint ---------- */
-.hint{
-  font-size:11px;color:var(--dim);pointer-events:none;transition:opacity .5s;
-  left:50%;transform:translateX(-50%);bottom:calc(var(--gut) + 54px + env(safe-area-inset-bottom,0px));
-  background:var(--glass);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px);
-  display:flex;gap:7px;
-}
-.hint.gone{opacity:0}
-
-/* ---------- where the map comes from ---------- */
-.infowrap{right:var(--gut);bottom:calc(var(--gut) + 150px)}
-.info{
-  width:30px;height:30px;border-radius:50%;cursor:pointer;
-  font:700 13px/1 Georgia,serif;color:var(--dim);
-  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
-  backdrop-filter:blur(8px);transition:color .18s,border-color .18s;
-}
+.knob:hover{color:var(--ink);border-color:var(--line-hi);background:var(--glass-hi)}
+.knob:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.info{font:700 13px/1 Georgia,serif}
 .info:hover,.info[aria-expanded="true"]{color:var(--accent-ink);border-color:var(--accent)}
-.infopop[hidden]{display:none}
-.infopop{
-  position:absolute;right:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - var(--gut) * 2));
-  background:var(--glass);border:1px solid var(--line);border-radius:14px;
-  padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
-  font-size:11.5px;line-height:1.45;color:var(--dim);text-align:left;
-  opacity:0;transform:translateY(5px);transition:opacity .18s,transform .18s;
+/* The compass is a dial, not only a button: it can be grabbed with one finger
+   and swung round, which is the gesture that does not collide with the Mac
+   back swipe. touch-action has to be off or the drag becomes a page scroll. */
+.compass{cursor:grab;touch-action:none}
+.compass:hover{border-color:var(--accent)}
+.compass.turning{cursor:grabbing;border-color:var(--accent);transform:scale(1.06)}
+.compass{transition:transform .14s,border-color .18s}
+.compass .needle{
+  width:3px;height:16px;border-radius:2px;display:block;
+  background:linear-gradient(to bottom,var(--accent) 0 50%,var(--dim) 50% 100%);
+  transform:rotate(var(--bearing,0deg));transition:transform .12s linear;
 }
-.infopop.on{opacity:1;transform:none}
+/* while the dial is being swung the needle must not lag behind the thumb */
+.compass.turning .needle{transition:none}
+/* and the ring the needle sits in, so it reads as something to turn */
+.compass::before{
+  content:"";position:absolute;inset:5px;border-radius:50%;
+  border:1px dashed var(--line);pointer-events:none;opacity:0;transition:opacity .18s;
+}
+.compass:hover::before,.compass.turning::before{opacity:1}
+.compass{position:relative}
+/* an arrow that is being held turns the city for as long as it is held */
+#rotl.held,#rotr.held{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+/* nothing on the page is selectable while the city is being turned by a drag */
+body.turning{user-select:none;-webkit-user-select:none}
+body.turning .label{pointer-events:none}
+#reset{background:var(--glass-hi);border-color:var(--line-hi);font-weight:var(--bold);font-size:12px;letter-spacing:.06em}
+#reset:hover{color:var(--accent-ink);border-color:var(--accent)}
+.infowrap{position:relative;display:flex}
+
+/* ---------- popovers ---------- */
+.pop{opacity:0;transition:opacity .18s,transform .18s}
+.pop.on{opacity:1;transform:none}
+.pop[hidden]{display:none}
+.infopop{
+  position:absolute;right:calc(100% + var(--gap));bottom:0;width:min(320px,calc(100vw - var(--gut) * 2));
+  background:var(--glass-hi);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(14px);
+  font-size:11.5px;line-height:1.5;color:var(--dim);text-align:left;
+  transform:translateX(6px);z-index:6;
+}
 .infopop p{margin:0 0 8px}
 .infopop p:last-child{margin:0}
 .infopop strong{color:var(--ink)}
-
-/* ---------- colour control ---------- */
-.tintpop[hidden],.panel[hidden],.bio[hidden],.infopop[hidden]{display:none}
+.io-k{
+  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line);
+}
 .tintpop{
-  position:absolute;top:calc(100% + 8px);left:-6px;z-index:6;
+  position:absolute;top:calc(100% + var(--gap));left:0;z-index:6;
   display:flex;flex-direction:column;align-items:stretch;gap:10px;
-  padding:12px 15px;border:1px solid var(--line);border-radius:16px;
-  background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(10px);
-  opacity:0;transform:translateY(-5px);transition:opacity .18s,transform .18s;
+  padding:13px 15px;border:1px solid var(--line);border-radius:16px;
+  background:var(--glass-hi);box-shadow:var(--shadow);backdrop-filter:blur(14px);
+  transform:translateY(-5px);
 }
-.tintpop.on{opacity:1;transform:none}
 .tint-row{display:flex;align-items:center;gap:11px}
-.tint-f{
-  flex:1;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;
-  background:var(--paper);border:1px solid var(--line);border-radius:999px;
-  padding:5px 10px;min-width:150px;
-}
 .tint-l{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .tint-s{
   appearance:none;-webkit-appearance:none;flex:1;height:3px;margin:0;min-width:120px;
-  background:linear-gradient(to right,hsl(0 84% 50%),hsl(60 84% 50%),hsl(120 84% 50%),
-    hsl(180 84% 50%),hsl(240 84% 50%),hsl(300 84% 50%),hsl(360 84% 50%));
-  cursor:ew-resize;
+  background:linear-gradient(to right,hsl(0 66% 56%),hsl(60 66% 56%),hsl(120 66% 56%),
+    hsl(180 66% 56%),hsl(240 66% 56%),hsl(300 66% 56%),hsl(360 66% 56%));
+  cursor:ew-resize;border-radius:2px;
 }
 .tint-s::-webkit-slider-thumb{
   -webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);
@@ -332,33 +318,262 @@ button{font:inherit;color:inherit}
   background:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;
 }
 .tint-b:hover{color:var(--ink);border-color:var(--ink)}
-.tint-b[aria-pressed="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.tint-b[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+/* the daylight switch is a state, not a mode: it says what it will do and is
+   not filled in while it is on */
+.tint-fill{flex:1}
+#theme[aria-pressed="true"]{color:var(--ink);background:none;border-color:var(--line-hi)}
 
-/* ---------- small screens: the name and the links stay on the top ---------- */
+/* ---------- the buildings that are doors ---------- */
+.labels{position:fixed;inset:0;z-index:4;pointer-events:none}
+/* No plate. A label on a model should read like a marker stuck into the
+   ground, not like a chat bubble floating over it — so what is left is the
+   type itself, a hairline stem down to the roof and a diamond at the foot.
+   Legibility comes from an outline burnt into the text rather than from a
+   box behind it, which is how a game does it: nothing of the city is hidden
+   by a label, and the labels still read over the palest roof. */
+.label{
+  position:absolute;top:0;left:0;display:flex;align-items:baseline;gap:8px;
+  background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
+  /* the padding is the hit area: invisible, but a label with no plate is a
+     line of text a few pixels tall, and aiming at that is miserable */
+  padding:12px 16px 16px;color:var(--ink);
+  text-shadow:0 1px 0 var(--out),0 -1px 0 var(--out),1px 0 0 var(--out),-1px 0 0 var(--out),
+              0 0 9px var(--out-glow),0 0 22px var(--out-soft);
+  cursor:pointer;pointer-events:auto;white-space:nowrap;
+  transform:translate(-50%,-100%);transform-origin:50% 100%;
+  transition:opacity .22s,color .14s,transform .14s;
+}
+/* the leader, drawn at whatever angle reaches the building */
+.label::after{
+  content:"";position:absolute;left:50%;bottom:0;height:1px;width:var(--len,12px);
+  transform-origin:0 50%;transform:rotate(var(--ang,90deg));
+  background:linear-gradient(90deg,var(--leader-a),var(--leader-b));
+}
+.label::before{
+  content:"";position:absolute;left:calc(50% + var(--tie,0px));
+  bottom:calc(0px - var(--drop,12px));
+  width:5px;height:5px;margin:0 0 -2.5px -2.5px;transform:rotate(45deg);
+  background:var(--ink);box-shadow:0 0 0 1px var(--tip-ring);
+}
+.label:hover,.label:focus-visible{color:var(--accent)}
+/* the type grows out of its anchor rather than away from it, so the leader
+   stays put while the name comes forward */
+.label .l-t,.label .l-n{transition:transform .14s cubic-bezier(.2,.9,.3,1.2),color .14s}
+.label:hover .l-t,.label:focus-visible .l-t,.label.on .l-t{transform:scale(1.16)}
+.label:hover .l-n,.label:focus-visible .l-n,.label.on .l-n{transform:scale(1.1)}
+.l-t,.l-n{display:inline-block;transform-origin:50% 100%}
+.label:hover::before,.label:focus-visible::before{background:var(--accent)}
+.label:hover::after,.label:focus-visible::after{
+  background:linear-gradient(90deg,var(--accent),var(--leader-c));
+}
+.label:focus-visible{outline:none}
+.label:focus-visible .l-t{text-decoration:underline;text-underline-offset:4px}
+.label:active .l-t{transform:scale(1.08)}
+.label.on{color:var(--accent)}
+.label.on::before{background:var(--accent);width:7px;height:7px;margin-left:-3.5px}
+.label.on::after{background:linear-gradient(90deg,var(--accent),var(--leader-c))}
+.label.on .l-n{color:var(--accent)}
+.label.off{opacity:0;pointer-events:none}
+.l-n{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--dim)}
+.l-t{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.07em;
+     text-transform:uppercase}
+/* the CV is not a project: bigger and gold, so it reads as the one different
+   thing on the model */
+.label.is-cv{padding:14px 18px 18px}
+.label.is-cv .l-n{color:var(--gold)}
+.label.is-cv .l-t{font-size:21px;letter-spacing:.06em;color:var(--gold)}
+.label.is-cv::before{background:var(--gold);width:7px;height:7px;margin-left:-3.5px}
+.label.is-cv::after{background:linear-gradient(90deg,var(--gold),var(--gold-a12))}
+.label.is-cv:hover .l-t,.label.is-cv:focus-visible .l-t,.label.is-cv.on .l-t{color:var(--gold-lit)}
+.label.is-cv:hover::before,.label.is-cv.on::before{background:var(--gold-lit)}
+
+/* ---------- keyboard route to the same buildings ---------- */
+.jump{
+  left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
+  display:flex;gap:6px;flex-wrap:wrap;max-width:min(620px,calc(100vw - var(--gut) * 2));
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.jump:focus-within{opacity:1;transform:none;pointer-events:auto}
+.jump-item{
+  display:flex;align-items:baseline;gap:7px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  transition:background .18s,color .18s,border-color .18s;
+}
+.jump-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jump-item.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.jump-item.on .d-n{color:var(--on-fill-dim)}
+.jump-item.is-cv.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.d-n{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
+.d-t{font-size:13px;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- cards: about, project, CV ---------- */
+.card{
+  top:var(--hudtop,150px);max-height:calc(100dvh - var(--hudtop,150px) - var(--gut) * 1.6);
+  overflow:auto;background:var(--glass-hi);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px 24px;box-shadow:var(--shadow);backdrop-filter:blur(16px);
+  opacity:0;transform:translateY(-8px);transition:opacity .24s,transform .24s;
+}
+.card.on{opacity:1;transform:none}
+.card[hidden]{display:none}
+/* the left card stops short of the keyboard dock in the bottom-left corner */
+.bio{
+  left:var(--gut);width:min(420px,calc(100vw - var(--gut) * 2));
+  max-height:calc(100dvh - var(--hudtop,150px) - var(--gut) * 2 - 56px);
+}
+.bio .p-b+.p-b{margin-top:-4px}
+.panel{right:var(--gut);width:min(400px,calc(100vw - var(--gut) * 2))}
+/* the project card owns the right column while it is open, so the rail steps
+   out of it rather than being covered by it */
+@media (min-width:861px){
+  .rail{transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+  body.panel-open .rail{
+    transform:translateX(calc(-1 * (min(400px,100vw - var(--gut) * 2) + var(--gap))));
+  }
+}
+.p-close{
+  position:absolute;top:14px;right:14px;width:28px;height:28px;line-height:1;z-index:2;
+  background:var(--glass);border:1px solid var(--line);border-radius:50%;cursor:pointer;color:var(--dim);
+}
+.p-close:hover{color:var(--ink);border-color:var(--ink)}
+.p-n{margin:0 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.p-t{margin:0 0 10px;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);font-weight:var(--bold);letter-spacing:-.035em;line-height:1.02}
+.p-b{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--dim)}
+.p-shot{
+  margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--paper);line-height:0;
+}
+.p-shot img{width:100%;max-height:190px;object-fit:cover;object-position:top;display:block}
+.p-d{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:var(--dim)}
+.p-pts{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.p-pts li{position:relative;padding-left:16px;font-size:13px;line-height:1.4;color:var(--ink)}
+.p-pts li::before{
+  content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+}
+.p-m{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.p-w{margin:0;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--dim)}
+.p-link{
+  display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;
+  border-bottom:2px solid var(--accent);padding-bottom:1px;
+}
+.p-link:hover{color:var(--accent-ink)}
+.p-nav{
+  position:sticky;bottom:-24px;margin:18px -24px -24px;padding:12px 24px 16px;
+  border-top:1px solid var(--line);background:var(--glass-hi);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.p-arrow{
+  width:38px;height:38px;border-radius:50%;cursor:pointer;line-height:1;font-size:19px;
+  background:none;border:1px solid var(--line);color:var(--dim);
+  transition:color .16s,border-color .16s,background .16s,transform .16s;
+}
+.p-arrow:hover{color:var(--on-accent);background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
+.p-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p-count{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- the CV: the one card that is not a project ----------
+   Wider than a project panel and centred, because it is a document and not a
+   note about a building. */
+.cv{
+  left:50%;transform:translate(-50%,-8px);
+  width:min(880px,calc(100vw - var(--gut) * 2));
+  max-height:min(70dvh,calc(100dvh - var(--hudtop,150px) - var(--gut) * 1.6));
+  padding:26px 30px 30px;border-color:var(--gold-a32);
+  box-shadow:var(--shadow),0 0 0 1px var(--gold-a12);
+}
+.cv.on{transform:translate(-50%,0)}
+.cv .p-n{color:var(--gold)}
+.cv .p-t{font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;letter-spacing:-.02em}
+.cv-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line);
+}
+.cv-lead{margin:8px 0 0;max-width:62ch;font-size:13.5px;line-height:1.55;color:var(--dim)}
+.cv-get{
+  display:inline-flex;align-items:center;gap:9px;height:var(--ctl);padding:0 18px;
+  border-radius:999px;background:var(--gold);color:var(--on-gold);border:1px solid var(--gold);
+  font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+  transition:filter .18s,transform .18s;white-space:nowrap;
+}
+.cv-get:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.cv-get:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cv-cols{columns:2;column-gap:34px}
+.cv-sec{break-inside:avoid-column;margin:0 0 20px}
+.cv-k{
+  margin:0 0 12px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);padding-bottom:7px;border-bottom:1px solid var(--line);
+}
+.cv-item{margin:0 0 15px;break-inside:avoid-column}
+.cv-r{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cv-t{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.cv-d{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+.cv-s{margin:2px 0 5px;font-size:12.5px;color:var(--accent-ink)}
+.cv-p{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.cv-p li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.cv-p li::before{
+  content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;
+  background:var(--gold-a75);
+}
+.cv-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cv-tag{
+  font-size:11.5px;color:var(--dim);background:var(--chip);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+}
+
+/* ---------- first load ----------
+   The model is a few megabytes of geometry and takes a moment to parse and
+   draw. Without this the page is a black rectangle for several seconds and
+   reads as broken. */
+.boot{
+  position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);pointer-events:none;transition:opacity .6s;
+}
+.boot span{
+  font-family:var(--display);font-size:12px;font-weight:var(--bold);
+  letter-spacing:.3em;text-transform:uppercase;color:var(--dim);
+}
+.boot span::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+body.drawn .boot{opacity:0}
+
+/* ---------- hint ---------- */
+.hint{
+  font-size:11px;color:var(--dim);pointer-events:none;transition:opacity .5s;
+  left:50%;transform:translateX(-50%);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));
+  background:var(--glass);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;backdrop-filter:blur(8px);display:flex;gap:7px;
+}
+.hint.gone{opacity:0}
+
+/* ---------- small screens ---------- */
 @media (max-width:1180px){
   .k-long{display:none}
   .k-short{display:inline}
+  .cv-cols{columns:1}
 }
 @media (max-width:860px){
   .where{display:none}
-  .links{margin-left:auto;gap:3px}
-  .links a{padding:7px 11px;font-size:12px}
-  .mark{padding:8px 12px}
-  .tintpop{left:auto;right:-6px}
-  .masthead{padding:12px 16px 11px;border-radius:14px;display:block}
-  .masthead .links{flex-direction:row;align-items:center;gap:4px;margin-top:9px;flex-wrap:wrap}
-  .masthead .links a{background:var(--glass);border:1px solid var(--line);padding:6px 11px;font-size:11.5px}
+  .masthead{display:block}
+  .masthead .links{gap:10px;margin-top:10px;flex-wrap:wrap}
+  .k-stack{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+  .ig svg{width:26px;height:26px}
   .title{font-size:clamp(26px,8.4vw,40px);gap:.3em}
   .t-rest{font-size:.46em}
-  .t-sub{margin-top:8px;padding-top:8px;font-size:11.5px;gap:6px}
+  .t-sub{margin-top:8px;font-size:11.5px;gap:7px}
   .t-sub span:nth-child(n+4){display:none}
-  .top{gap:8px;padding-top:10px}
-  .bar{flex-wrap:wrap;row-gap:7px}
-  .panel,.bio{
-    top:auto;left:0;right:0;bottom:0;width:100%;max-height:68dvh;
+  .top{padding-top:12px}
+  .tintpop{left:auto;right:0}
+  .card{
+    top:auto;left:0;right:0;bottom:0;width:100%;max-width:none;max-height:72dvh;
     border-radius:20px 20px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
     transform:translateY(18px);
   }
+  .cv{left:0;transform:translateY(18px);padding:22px 20px}
+  .cv.on{transform:none}
+  .cv-head{display:block}
+  .cv-get{margin-top:12px}
   .jump{
     left:0;right:0;bottom:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;
     padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));
@@ -366,21 +581,14 @@ button{font:inherit;color:inherit}
   }
   .jump::-webkit-scrollbar{display:none}
   .jump-item{flex:0 0 auto}
-  .infowrap{bottom:calc(var(--gut) + 196px)}
   .hint{display:none}
-  .reset{bottom:calc(var(--gut) + 150px);right:var(--gut);padding:8px 14px}
   /* a card open on a phone takes the bottom of the screen: get out of its way */
-  body.reading .reset,body.reading .infowrap{opacity:0;pointer-events:none}
-  .reset,.infowrap{transition:opacity .2s}
-  /* drag, pinch and two fingers do all of this on a touch screen */
-  .maplibregl-ctrl-bottom-right{display:none}
-}
-@media (max-width:520px){
-  .where{display:none}
+  body.reading .rail{opacity:0;pointer-events:none}
+  .rail{transition:opacity .2s}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .panel,.bio,.label,.tintpop{transition:none}
+  .card,.label,.pop{transition:none}
 }
 
 /* ---------- no JavaScript ---------- */
@@ -393,5 +601,4 @@ button{font:inherit;color:inherit}
 .fallback p{margin:0 0 8px;color:var(--dim);line-height:1.5}
 .fallback a{border-bottom:1.5px solid var(--accent)}
 .f-meta{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.f-where{font-size:12.5px;font-style:italic}
 .f-contact{margin-top:32px}

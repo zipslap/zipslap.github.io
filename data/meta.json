@@ -1,15 +1,44 @@
 {
  "bounds": [
+  -0.264,
+  51.472,
+  -0.174,
+  51.537
+ ],
+ "data": [
+  -0.29442,
+  51.45375,
+  -0.14411,
+  51.55519
+ ],
+ "core": [
   -0.25,
   51.496,
   -0.2,
   51.525
  ],
- "centre": [
-  -0.225,
-  51.5105
+ "roam": [
+  -0.241,
+  51.502,
+  -0.209,
+  51.519
  ],
- "buildings": 8923,
+ "frame": [
+  -0.23477,
+  51.50262,
+  -0.21564,
+  51.51744
+ ],
+ "centre": [
+  -0.2252,
+  51.51003
+ ],
+ "window_centre": [
+  -0.219,
+  51.5045
+ ],
+ "buildings": 9779,
+ "buildings_total": 49612,
  "projects": [
   {
    "id": "deskpet",
@@ -30,14 +59,29 @@
    "url": "https://github.com/zipslap/deskpet",
    "loc": 24615,
    "image": "assets/projects/deskpet.jpg",
-   "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on.",
    "lights": false,
-   "building": 4841,
+   "building": 40856,
    "building_name": null,
-   "height": 18.5,
+   "height": 35.0,
    "centre": [
-    -0.22925,
-    51.51027
+    -0.22754,
+    51.51066
+   ],
+   "cluster": [
+    291,
+    7266,
+    7268,
+    33334,
+    33335,
+    33336,
+    33344,
+    40856,
+    40857
+   ],
+   "cluster_n": 9,
+   "cluster_centre": [
+    -0.22706,
+    51.51094
    ]
   },
   {
@@ -58,14 +102,29 @@
    "year": 2026,
    "url": null,
    "loc": 10020,
-   "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine.",
    "lights": false,
-   "building": 2173,
+   "building": 32156,
    "building_name": null,
-   "height": 105.5,
+   "height": 33.5,
    "centre": [
-    -0.22583,
-    51.51571
+    -0.23477,
+    51.51744
+   ],
+   "cluster": [
+    10053,
+    32140,
+    32141,
+    32143,
+    32156,
+    32159,
+    32171,
+    32173,
+    32174
+   ],
+   "cluster_n": 9,
+   "cluster_centre": [
+    -0.2349,
+    51.5175
    ]
   },
   {
@@ -86,14 +145,29 @@
    "year": 2026,
    "url": null,
    "loc": 46412,
-   "why": "A building in the model stands in for the project. Cinematch has no address: nothing you upload to it is written to disk anywhere.",
    "lights": false,
-   "building": 21,
+   "building": 6928,
    "building_name": null,
-   "height": 72.5,
+   "height": 30.5,
    "centre": [
-    -0.21765,
-    51.50803
+    -0.22222,
+    51.50262
+   ],
+   "cluster": [
+    6928,
+    6960,
+    6961,
+    6965,
+    36805,
+    36806,
+    36807,
+    36808,
+    36863
+   ],
+   "cluster_n": 9,
+   "cluster_centre": [
+    -0.22212,
+    51.50254
    ]
   },
   {
@@ -114,14 +188,29 @@
    "year": 2026,
    "url": null,
    "loc": 4064,
-   "why": "A building in the model stands in for the project. The audit is about urgent and emergency care across a trust, not about one site.",
    "lights": false,
-   "building": 30,
+   "building": 251,
    "building_name": null,
    "height": 18.5,
    "centre": [
     -0.21564,
     51.51304
+   ],
+   "cluster": [
+    249,
+    250,
+    251,
+    263,
+    295,
+    18739,
+    25188,
+    25891,
+    25929
+   ],
+   "cluster_n": 9,
+   "cluster_centre": [
+    -0.2158,
+    51.51288
    ]
   },
   {
@@ -142,17 +231,160 @@
    "year": 2026,
    "url": null,
    "loc": 2349,
-   "why": "The tallest building in the window, which is the reference point of the model \u2014 and the model is the project: selecting it lights every building in the scene.",
    "lights": true,
-   "building": 8640,
+   "building": 37534,
    "building_name": null,
    "height": 105.5,
    "centre": [
     -0.22144,
     51.51165
+   ],
+   "cluster": [
+    25088,
+    29041,
+    29042,
+    29043,
+    37534,
+    37535,
+    41409,
+    41654,
+    41655
+   ],
+   "cluster_n": 9,
+   "cluster_centre": [
+    -0.22183,
+    51.51185
    ]
   }
  ],
+ "cv": {
+  "label": "Curriculum Vitae",
+  "n": "CV",
+  "tagline": "The whole record, on one building",
+  "file": null,
+  "profile": "Global Health graduate studying an MPH at Imperial College London. I have run back-end operations in a small food business, reviewed and trained AI systems, and taught; the thread through all of it is measurement. I am after health policy, management and service-evaluation work where the analysis changes what happens on the ward.",
+  "sections": [
+   {
+    "k": "Education",
+    "items": [
+     {
+      "t": "Imperial College London",
+      "s": "MPH Public Health",
+      "d": "Oct 2026 \u2014 present",
+      "p": [
+       "Dissertation in progress: a simulation of how delays build up in NHS urgent and emergency care."
+      ]
+     },
+     {
+      "t": "King's College London",
+      "s": "BA Global Health and Social Science \u2014 2:1",
+      "d": "Sep 2023 \u2014 Jul 2026",
+      "p": [
+       "Dissertation: the relationship between demographic ageing and economic growth, a cross-country panel analysis in R and Stata, aimed at policies for socioeconomic equity across age groups."
+      ]
+     },
+     {
+      "t": "Marymount International School of Rome",
+      "s": "International Baccalaureate \u2014 37/45",
+      "d": "",
+      "p": [
+       "7 in Economics (HL), 6 in Mathematics: Analysis and Approaches (SL)."
+      ]
+     }
+    ]
+   },
+   {
+    "k": "Experience",
+    "items": [
+     {
+      "t": "Administrative Assistant",
+      "s": "Farina & More",
+      "d": "Mar 2024 \u2014 present",
+      "p": [
+       "Manage and optimise back-end operations, daily and long-term, including cash-flow logistics.",
+       "Built and maintain a virtual inventory system."
+      ]
+     },
+     {
+      "t": "AI Reviewer and Trainer",
+      "s": "Outlier",
+      "d": "Oct 2024 \u2014 Jan 2025",
+      "p": [
+       "Evaluated prompts and model responses for clarity, relevance and accuracy.",
+       "Refined training datasets."
+      ]
+     },
+     {
+      "t": "KS3 / KS4 Tutor",
+      "s": "Private tuition",
+      "d": "Oct 2023 \u2014 Dec 2025",
+      "p": [
+       "Part-time GCSE preparation: subject knowledge and confidence."
+      ]
+     },
+     {
+      "t": "Waiter",
+      "s": "INGENIO Business",
+      "d": "Sep 2025 \u2014 present",
+      "p": [
+       "High-end private and corporate events for GESSI, Dolce & Gabbana, Tod's and Ferragamo.",
+       "Setup, guest reception, table service and event coordination."
+      ]
+     }
+    ]
+   },
+   {
+    "k": "Selected projects",
+    "items": [
+     {
+      "t": "Public Health LLM",
+      "s": "Aug 2026",
+      "d": "",
+      "p": [
+       "A local LLM-based public health advisor grounded in core MPH textbook material and structured around Imperial's programme learning outcomes."
+      ]
+     },
+     {
+      "t": "Letterboxd recommender",
+      "s": "Sep 2026",
+      "d": "",
+      "p": [
+       "A content-based film recommender that scrapes a user's own Letterboxd ratings and reviews \u2014 no external API \u2014 and ships as a hosted site, deployed from GitHub via Render."
+      ]
+     },
+     {
+      "t": "The five on this map",
+      "s": "2026",
+      "d": "",
+      "p": [
+       "DeskPet, Text Atlas, Cinematch, the NHS UEC audit and this model itself. Click a labelled building to read one."
+      ]
+     }
+    ]
+   }
+  ],
+  "skills": [
+   "R",
+   "Stata",
+   "Excel",
+   "Microsoft Office",
+   "Large-scale data analysis",
+   "Literature review and synthesis",
+   "GenAI workflows",
+   "Financial and retail awareness",
+   "Customer service",
+   "Italian and English"
+  ],
+  "interests": "Administrative healthcare, public health and operational management. Sociology, psychology and philosophy, with a leaning towards critical theory. University football (BUCS). Writing and music.",
+  "building": 33591,
+  "building_name": "Westfield",
+  "height": 8.0,
+  "area": 102690,
+  "centre": [
+   -0.22135,
+   51.50774
+  ]
+ },
  "source": "OpenStreetMap contributors (ODbL), via the H&F 3D build",
  "height_note": "Building heights are modelled, mostly from mapped floor counts. The buildings that carry a project are stand-ins, not its address."
 }

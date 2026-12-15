@@ -4,74 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Riccardo Ragni</title>
-<meta name="description" content="Riccardo Ragni — public health and software. MPH, Imperial College London. Five projects standing in a model of Hammersmith &amp; Fulham.">
-<link rel="canonical" href="https://ragni.it/">
+<meta name="description" content="Riccardo Ragni — public health and software. MPH, Imperial College London. Five projects and a CV standing in a model of Hammersmith &amp; Fulham.">
+<link rel="canonical" href="https://zipslap.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ragni.it/">
+<meta property="og:url" content="https://zipslap.github.io/">
 <meta property="og:title" content="Riccardo Ragni — software and public health">
-<meta property="og:description" content="An interactive model of Hammersmith &amp; Fulham. Five buildings in it carry a project: click one to read about it.">
+<meta property="og:description" content="An interactive model of Hammersmith &amp; Fulham. Five blocks of it carry a project and one building carries my CV: click one to read it.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Add assets/og.png (1200×630) and uncomment for a picture on the LinkedIn card:
-<meta property="og:image" content="https://ragni.it/assets/og.png"> -->
+<meta property="og:image" content="https://zipslap.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D model of Hammersmith &amp; Fulham seen from the air, with five project labels and the CV building picked out in gold.">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. Five buildings carry a project; the same five are listed below the map." role="application"></div>
+<div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. Five buildings carry a project and one carries the CV; the same ones are listed below the map." role="application"></div>
 <div class="sky" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
 
 <header class="hud top">
   <div class="masthead">
     <div class="head">
-    <h1 class="title">
-      <span class="t-name">Riccardo Ragni</span><span class="t-rest">builds software and studies public health</span>
-    </h1>
-    <p class="t-sub">
-      <span>MPH, Imperial College London</span>
-      <span class="sep">/</span>
-      <span>Available July&nbsp;2027</span>
-      <span class="sep">/</span>
-      <span>Five buildings in this model carry a project &mdash; the pale ones</span>
-    </p>
+      <h1 class="title">
+        <span class="t-name">Riccardo Ragni</span><span class="t-rest">builds software and studies public health</span>
+      </h1>
+      <p class="t-sub">
+        <span>MPH, Imperial College London</span>
+        <span class="sep">/</span>
+        <span>Available July&nbsp;2027</span>
+        <span class="sep">/</span>
+        <span>Every label on this map opens something &mdash; the gold building is my CV</span>
+      </p>
     </div>
     <nav class="links" aria-label="Contact">
+      <div class="k-stack">
       <a href="mailto:riccardoragni05@gmail.com">
         <span class="k-long">riccardoragni05@gmail.com</span><span class="k-short">Email</span></a>
       <a href="https://github.com/zipslap">
         <span class="k-long">github.com/zipslap</span><span class="k-short">GitHub</span></a>
       <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">
         <span class="k-long">linkedin.com/in/riccardo-ragni-36a099328</span><span class="k-short">LinkedIn</span></a>
+      </div>
+      <a class="ig" href="https://www.instagram.com/riccardo.ragni_/" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
+          <circle cx="12" cy="12" r="4.3"/>
+          <circle cx="17.3" cy="6.7" r="1.25" class="ig-dot"/>
+        </svg></a>
     </nav>
   </div>
 
+  <!-- one row, one gap: every control on it is the same height -->
   <div class="bar">
-    <button type="button" class="mark" id="me" aria-expanded="false" aria-controls="bio">About</button>
+    <button type="button" class="pill mark" id="me" aria-expanded="false" aria-controls="bio">About</button>
+    <button type="button" class="pill cvbtn" id="cvbtn" aria-expanded="false" aria-controls="cv">
+      <span class="cv-dot" aria-hidden="true"></span>CV</button>
     <div class="tintwrap">
-      <button type="button" class="tint" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the look" title="Colour and type"></button>
-      <div class="tintpop" id="tintpop" hidden>
+      <button type="button" class="pill tint" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Colour" title="Colour"><span class="tint-dot" aria-hidden="true"></span></button>
+      <div class="tintpop pop" id="tintpop" hidden>
         <div class="tint-row">
           <label class="tint-l" for="hue">Colour</label>
           <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
           <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
         </div>
         <div class="tint-row">
-          <label class="tint-l" for="face">Type</label>
-          <select id="face" class="tint-f">
-            <option value="archivo">Archivo Narrow</option>
-            <option value="oswald">Oswald</option>
-            <option value="barlow">Barlow Semi Condensed</option>
-            <option value="plex">IBM Plex Sans Condensed</option>
-            <option value="fira">Fira Sans Condensed</option>
-          </select>
+          <span class="tint-l">Daylight</span>
+          <span class="tint-fill" aria-hidden="true"></span>
+          <button type="button" id="theme" class="tint-b" aria-pressed="false" aria-label="Switch to the white city">White</button>
         </div>
       </div>
     </div>
-    <p class="where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">8,923 buildings</span></p>
+    <p class="pill where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">9,779 buildings</span></p>
   </div>
 </header>
 
-<aside class="hud bio" id="bio" hidden>
+<aside class="hud card bio" id="bio" hidden>
   <button type="button" class="p-close" id="bio-close" aria-label="Close">✕</button>
   <p class="p-n">About</p>
   <h2 class="p-t">Riccardo Ragni</h2>
@@ -88,63 +97,72 @@
   <p class="p-w"><a class="p-link" href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a></p>
 </aside>
 
+<aside class="hud card cv" id="cv" hidden aria-label="Curriculum vitae"></aside>
+
 <nav class="hud jump" id="dock" aria-label="Projects (keyboard)"></nav>
 
-<aside class="hud panel" id="panel" hidden aria-live="polite"></aside>
+<aside class="hud card panel" id="panel" hidden aria-live="polite"></aside>
 
-<button type="button" class="hud reset" id="reset">Overview</button>
-
-<div class="hud hint" id="hint">Drag to look around <span class="sep">/</span> scroll to zoom <span class="sep">/</span> click a pale building</div>
-
-<div class="hud infowrap">
-  <button type="button" class="info" id="info" aria-expanded="false" aria-controls="infopop" aria-label="About this map" title="About this map">i</button>
-  <div class="infopop" id="infopop" hidden>
-    <p><strong>The map.</strong> Buildings from OpenStreetMap contributors (ODbL), cut
-       out of my Hammersmith &amp; Fulham 3D model. Heights are modelled, mostly from
-       mapped floor counts.</p>
-    <p><strong>The projects.</strong> The five pale buildings each carry a project. They
-       were picked for the skyline before the projects were dealt onto them: a building
-       is a stand-in, never an address.</p>
-    <p>Drag to look around, scroll to zoom, right-drag to orbit. Arrow keys step from one
-       project to the next.</p>
+<!-- the right-hand rail: every control in one column, one gap between each -->
+<div class="hud rail">
+  <button type="button" class="pill wide" id="reset">Overview</button>
+  <div class="infowrap">
+    <button type="button" class="knob info" id="info" aria-expanded="false" aria-controls="infopop" aria-label="About this map" title="About this map">i</button>
+    <div class="infopop pop" id="infopop" hidden>
+      <p class="io-k">Sources</p>
+      <p>Buildings, roads, railways, parks and water: &copy; <strong>OpenStreetMap
+         contributors</strong>, licensed <strong>ODbL</strong>.</p>
+      <p>Cut out of my Hammersmith &amp; Fulham 3D model. Building heights are modelled,
+         mostly from mapped floor counts.</p>
+      <p>Rendered with <strong>MapLibre GL JS</strong> (BSD-3). Type set in
+         <strong>Oswald</strong> and <strong>Barlow Semi Condensed</strong> (OFL).</p>
+    </div>
   </div>
+  <button type="button" class="knob" id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+  <button type="button" class="knob" id="zout" aria-label="Zoom out" title="Zoom out">−</button>
+  <button type="button" class="knob" id="rotl" aria-label="Turn the city anticlockwise" title="Turn left">↺</button>
+  <button type="button" class="knob" id="rotr" aria-label="Turn the city clockwise" title="Turn right">↻</button>
+  <button type="button" class="knob compass" id="north" aria-label="Turn the city: drag the compass round, or press to face north" title="Drag to turn / press for north">
+    <span class="needle" aria-hidden="true"></span></button>
 </div>
+
+<div class="hud hint" id="hint">Drag to look around <span class="sep">/</span> scroll to zoom <span class="sep">/</span> drag the compass to turn <span class="sep">/</span> click a label</div>
+
+<div class="boot" id="boot" aria-hidden="true"><span>Building the city</span></div>
 
 <noscript>
   <div class="fallback">
     <h1>Riccardo Ragni builds software and studies public health.</h1>
-    <p>This page is an interactive 3D model of Hammersmith &amp; Fulham with my projects
-       standing in it, and it needs JavaScript. Here are the projects as text.</p>
+    <p>This page is an interactive 3D model of Hammersmith &amp; Fulham and its
+       neighbours, with my projects standing in it, and it needs JavaScript.
+       Here are the projects as text.</p>
     <article id="deskpet">
   <h2>01 DeskPet</h2>
   <p>A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model — with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.</p>
   <p class="f-meta">TypeScript · Electron / Shipped / 24,615 lines / 2026 <a href="https://github.com/zipslap/deskpet">https://github.com/zipslap/deskpet</a></p>
-  <p class="f-where">A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on.</p>
 </article>
 <article id="atlas">
   <h2>02 Text Atlas</h2>
   <p>A reading environment built around a text rather than a reader&#x27;s settings. Dante&#x27;s Inferno in Longfellow&#x27;s 1867 translation, with an editorial layer machine-checked line by line against the source. No network, no account, no model at runtime.</p>
   <p class="f-meta">TypeScript · Vite / Building / 10,020 lines / 2026</p>
-  <p class="f-where">A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine.</p>
 </article>
 <article id="cinematch">
   <h2>03 Cinematch</h2>
   <p>Import a Letterboxd export and get a read on your taste: what the reviews say that the ratings don&#x27;t, a predicted rating for films you haven&#x27;t seen, a card game played with your own diary, and a 3D room furnished from your library. Nothing you upload is written to disk.</p>
   <p class="f-meta">Python · FastAPI / Building / 46,412 lines / 2026</p>
-  <p class="f-where">A building in the model stands in for the project. Cinematch has no address: nothing you upload to it is written to disk anywhere.</p>
 </article>
 <article id="uec">
   <h2>04 NHS UEC data feasibility audit</h2>
   <p>Before modelling coordination between ambulance services and acute trusts: can published NHS data support it at all? Raw collections kept unmodified and checksummed, a five-stage pipeline that reruns from scratch, coverage tested trust by trust across the winter, and the gaps written down rather than filled in. No synthetic data.</p>
   <p class="f-meta">R / Thesis groundwork / 4,064 lines / 2026</p>
-  <p class="f-where">A building in the model stands in for the project. The audit is about urgent and emergency care across a trust, not about one site.</p>
 </article>
 <article id="hf3d">
   <h2>05 Hammersmith &amp; Fulham in 3D</h2>
   <p>The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling — buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.</p>
   <p class="f-meta">MapLibre GL · Python / Building / 2,349 lines / 2026</p>
-  <p class="f-where">The tallest building in the window, which is the reference point of the model — and the model is the project: selecting it lights every building in the scene.</p>
 </article>
+    <h2>CV</h2>
+    <p>The full curriculum vitae is a PDF: <a href="assets/cv/riccardo-ragni-cv.pdf">riccardo-ragni-cv.pdf</a></p>
     <p class="f-contact">
       <a href="mailto:riccardoragni05@gmail.com">riccardoragni05@gmail.com</a> ·
       <a href="https://github.com/zipslap">GitHub</a> ·

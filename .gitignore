@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+__pycache__/
+
+# the CV PDF carries a phone number: kept out of the public repo on purpose.
+# To publish it, delete this rule, restore "file" in map/data/cv.json, rebuild.
+assets/cv/
