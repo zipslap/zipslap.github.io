@@ -62,13 +62,10 @@
   }
   .in{position:relative;z-index:1}
 
-  .rule{display:flex;align-items:center;gap:14px;margin:0 0 30px}
-  .dot{width:15px;height:15px;border-radius:50%;background:var(--accent);flex:none}
+  /* no kicker: the card says the name and nothing about what is behind it */
+  .rule{display:flex;align-items:center;gap:13px;margin:0 0 34px}
+  .dot{width:17px;height:17px;border-radius:50%;background:var(--accent);flex:none}
   .dot.g{background:var(--gold)}
-  .kicker{
-    font-size:19px;letter-spacing:.17em;text-transform:uppercase;
-    color:var(--dim);font-weight:600;
-  }
 
   h1{
     margin:0;font-family:"Oswald",sans-serif;font-weight:600;
@@ -94,7 +91,7 @@
 
 <div class="card">
   <div class="in">
-    <p class="rule"><span class="dot"></span><span class="dot g"></span><span class="kicker">Five projects and a CV</span></p>
+    <p class="rule"><span class="dot"></span><span class="dot g"></span></p>
     <h1>Riccardo<br>Ragni</h1>
     <p class="sub">Builds software and studies <b>public health</b>.</p>
   </div>

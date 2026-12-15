@@ -547,19 +547,25 @@ The card's title, description and picture are all set: `og:title`,
 The picture is **not** the map. At 1200×630, scaled again into a feed, nine
 thousand buildings turn to mush and the name disappears — so `assets/og.jpg`
 is a plain typographic card in the same palette and the same two faces as the
-site, and the map is the reward for clicking. `tools/og-card.html` is the
-card: edit that, not the JPEG.
+site, and the map is the reward for clicking. It says the name and nothing
+about what is behind the link. `tools/og-card.html` is the card: edit that,
+not the JPEG.
 
-To regenerate it:
+To regenerate it, serve the repo and then do two passes, because you cannot
+know the capture width until you have captured something:
 
-1. Serve the repo and open `/tools/og-card.html?shot=W`, where `W` is the
-   pixel width your screenshot tool returns (1456 here).
-2. Screenshot the window and centre-crop to 1200×630.
+1. Open `/tools/og-card.html` and screenshot the window. Note the pixel width
+   `W` of the image you get back — it is **not** the window width, and it
+   changes if the window is resized between runs.
+2. Reload as `/tools/og-card.html?shot=W`, move the pointer into the black
+   surround so it is not in frame, screenshot again, and centre-crop to
+   1200×630.
 
 The page scales itself so the card measures exactly 1200×630 in a shot `W` px
-wide, whatever the window size and device pixel ratio, so the crop always
-lands; the black surround is there to make it obvious if it ever doesn't.
-Scaling up and letting the capture scale back down also supersamples the type.
+wide, whatever the window size and device pixel ratio, so a centre crop lands
+on it. The black surround is the check: if the crop shows any black edge, `W`
+was wrong — redo step 2 with the width you actually got. Scaling up and
+letting the capture scale back down also supersamples the type.
 LinkedIn caches a card for a while, so a changed image may not show on a link
 already posted; the Post Inspector at
 <https://www.linkedin.com/post-inspector/> forces a re-scrape.
