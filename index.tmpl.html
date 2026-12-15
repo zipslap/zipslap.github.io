@@ -19,37 +19,57 @@
 <body>
 
 <div id="map" aria-label="Interactive model of Hammersmith &amp; Fulham. Five buildings carry a project; the same five are listed below the map." role="application"></div>
+<div class="sky" aria-hidden="true"></div>
 
 <header class="hud top">
-  <button type="button" class="mark" id="me" aria-expanded="false" aria-controls="bio">
-    <span class="mark-n">Riccardo Ragni</span>
-    <span class="mark-s">About</span>
-  </button>
-  <div class="tintwrap">
-    <button type="button" class="tint" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the colour" title="Change the colour"></button>
-    <div class="tintpop" id="tintpop" hidden>
-      <label class="tint-l" for="hue">Colour</label>
-      <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
-      <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
+  <div class="masthead">
+    <div class="head">
+    <h1 class="title">
+      <span class="t-name">Riccardo Ragni</span><span class="t-rest">builds software and studies public health</span>
+    </h1>
+    <p class="t-sub">
+      <span>MPH, Imperial College London</span>
+      <span class="sep">/</span>
+      <span>Available July&nbsp;2027</span>
+      <span class="sep">/</span>
+      <span>Five buildings in this model carry a project &mdash; the pale ones</span>
+    </p>
     </div>
+    <nav class="links" aria-label="Contact">
+      <a href="mailto:riccardoragni05@gmail.com">
+        <span class="k-long">riccardoragni05@gmail.com</span><span class="k-short">Email</span></a>
+      <a href="https://github.com/zipslap">
+        <span class="k-long">github.com/zipslap</span><span class="k-short">GitHub</span></a>
+      <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">
+        <span class="k-long">linkedin.com/in/riccardo-ragni-36a099328</span><span class="k-short">LinkedIn</span></a>
+    </nav>
   </div>
-  <p class="where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">{{BUILDINGS}}</span></p>
-  <nav class="links" aria-label="Contact">
-    <a href="mailto:riccardoragni05@gmail.com">
-      <span class="k-long">riccardoragni05@gmail.com</span><span class="k-short">Email</span></a>
-    <a href="https://github.com/zipslap">
-      <span class="k-long">github.com/zipslap</span><span class="k-short">GitHub</span></a>
-    <a href="https://www.linkedin.com/in/riccardo-ragni-36a099328">
-      <span class="k-long">linkedin.com/in/riccardo-ragni-36a099328</span><span class="k-short">LinkedIn</span></a>
-  </nav>
-</header>
 
-<section class="hud intro" id="intro">
-  <h1>Riccardo&nbsp;Ragni builds software and studies public&nbsp;health</h1>
-  <p>MPH, Imperial College London. Five of the buildings in this model carry a
-     project — the pale ones. Click one, or its label, to read it.
-     Available July&nbsp;2027.</p>
-</section>
+  <div class="bar">
+    <button type="button" class="mark" id="me" aria-expanded="false" aria-controls="bio">About</button>
+    <div class="tintwrap">
+      <button type="button" class="tint" id="tint" aria-expanded="false" aria-controls="tintpop" aria-label="Change the look" title="Colour and type"></button>
+      <div class="tintpop" id="tintpop" hidden>
+        <div class="tint-row">
+          <label class="tint-l" for="hue">Colour</label>
+          <input id="hue" class="tint-s" type="range" min="0" max="359" value="131" aria-label="Hue">
+          <button type="button" id="cycle" class="tint-b" aria-pressed="false">Cycle</button>
+        </div>
+        <div class="tint-row">
+          <label class="tint-l" for="face">Type</label>
+          <select id="face" class="tint-f">
+            <option value="archivo">Archivo Narrow</option>
+            <option value="oswald">Oswald</option>
+            <option value="barlow">Barlow Semi Condensed</option>
+            <option value="plex">IBM Plex Sans Condensed</option>
+            <option value="fira">Fira Sans Condensed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="where"><span class="place">Hammersmith &amp; Fulham</span><span class="sep">/</span><span id="context">{{BUILDINGS}}</span></p>
+  </div>
+</header>
 
 <aside class="hud bio" id="bio" hidden>
   <button type="button" class="p-close" id="bio-close" aria-label="Close">✕</button>

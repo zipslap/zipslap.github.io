@@ -1,15 +1,15 @@
 {
  "bounds": [
-  -0.2435,
-  51.5035,
-  -0.2115,
-  51.5235
+  -0.25,
+  51.496,
+  -0.2,
+  51.525
  ],
  "centre": [
-  -0.2275,
-  51.5135
+  -0.225,
+  51.5105
  ],
- "buildings": 3260,
+ "buildings": 8923,
  "projects": [
   {
    "id": "deskpet",
@@ -32,12 +32,12 @@
    "image": "assets/projects/deskpet.jpg",
    "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on.",
    "lights": false,
-   "building": 1597,
-   "building_name": "Cranston Court,",
-   "height": 21.5,
+   "building": 4841,
+   "building_name": null,
+   "height": 18.5,
    "centre": [
-    -0.235531,
-    51.511086
+    -0.22925,
+    51.51027
    ]
   },
   {
@@ -60,12 +60,12 @@
    "loc": 10020,
    "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine.",
    "lights": false,
-   "building": 1758,
+   "building": 2173,
    "building_name": null,
-   "height": 33.5,
+   "height": 105.5,
    "centre": [
-    -0.234768,
-    51.517444
+    -0.22583,
+    51.51571
    ]
   },
   {
@@ -88,12 +88,12 @@
    "loc": 46412,
    "why": "A building in the model stands in for the project. Cinematch has no address: nothing you upload to it is written to disk anywhere.",
    "lights": false,
-   "building": 3213,
+   "building": 21,
    "building_name": null,
-   "height": 91.6,
+   "height": 72.5,
    "centre": [
-    -0.224985,
-    51.509452
+    -0.21765,
+    51.50803
    ]
   },
   {
@@ -116,12 +116,12 @@
    "loc": 4064,
    "why": "A building in the model stands in for the project. The audit is about urgent and emergency care across a trust, not about one site.",
    "lights": false,
-   "building": 718,
+   "building": 30,
    "building_name": null,
-   "height": 18.0,
+   "height": 18.5,
    "centre": [
-    -0.217461,
-    51.522346
+    -0.21564,
+    51.51304
    ]
   },
   {
@@ -144,12 +144,12 @@
    "loc": 2349,
    "why": "The tallest building in the window, which is the reference point of the model \u2014 and the model is the project: selecting it lights every building in the scene.",
    "lights": true,
-   "building": 3188,
+   "building": 8640,
    "building_name": null,
    "height": 105.5,
    "centre": [
-    -0.221445,
-    51.511652
+    -0.22144,
+    51.51165
    ]
   }
  ],

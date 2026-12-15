@@ -41,6 +41,13 @@
     city: hsl(hue, 72, 47),
     cityLow: hsl(hue, 58, 54),
     cityHigh: hsl(hue, 80, 38),
+    // a city is not one material: these are the uses OSM actually records,
+    // tinted around the chosen hue so the block pattern reads from the air
+    useHealth: hsl((hue + 168) % 360, 38, 58),
+    useCivic: hsl((hue + 128) % 360, 26, 60),
+    useSchool: hsl((hue + 38) % 360, 40, 56),
+    useShops: hsl((hue + 16) % 360, 52, 50),
+    useWorks: hsl(hue, 12, 58),
     cityLit: hsl(hue, 85, 62),
     cityPick: hsl(hue, 90, 26),
     cityDim: hsl(hue, 30, 72),
@@ -59,6 +66,16 @@
   function cityColour(p) {
     const sel = ['boolean', ['feature-state', 'sel'], false];
     const hov = ['boolean', ['feature-state', 'hover'], false];
+    // height carries the shape of the city; use carries what it is for
+    const ramp = ['interpolate', ['linear'], ['get', 'h'], 3, p.cityLow, 12, p.city, 30, p.cityHigh];
+    const byUse = ['match', ['get', 'u'],
+      'health', p.useHealth,
+      'civic', p.useCivic,
+      'religious', p.useCivic,
+      'education', p.useSchool,
+      'commercial', p.useShops,
+      'industrial', p.useWorks,
+      ramp];                       // housing, sheds and anything unlabelled
     return [
       'case',
       ['all', ['has', 'pj'], sel], p.hostLit,
@@ -66,8 +83,7 @@
       ['has', 'pj'], p.host,
       sel, p.cityPick,
       hov, p.cityLit,
-      cityLit ? p.cityLit
-              : ['interpolate', ['linear'], ['get', 'h'], 3, p.cityLow, 12, p.city, 30, p.cityHigh]
+      cityLit ? p.cityLit : byUse
     ];
   }
 
@@ -164,12 +180,23 @@
   /* ---------- state ---------- */
 
   let map, meta, projects = [], byId = {}, labels = [];
-  let selected = null, hovered = null, cityLit = false, home = null, closeBio = null;
+  let selected = null, hovered = null, cityLit = false, home = null, closeBio = null, drift = null;
 
   /* ---------- labels: DOM, anchored to the geography ---------- */
 
   function metresPerPixel(lat, zoom) {
     return 40075016.686 * Math.cos(lat * Math.PI / 180) / (512 * Math.pow(2, zoom));
+  }
+
+  function headerBottom() {
+    const top = document.querySelector('.top');
+    return (top ? top.getBoundingClientRect().bottom : 90) + 14;
+  }
+
+  // everything that hangs from the top of the window clears the masthead,
+  // whose height moves with the viewport and with the chosen face
+  function measureHud() {
+    document.documentElement.style.setProperty('--hudtop', Math.round(headerBottom()) + 'px');
   }
 
   function placeLabels() {
@@ -194,11 +221,14 @@
         const w = l.node.offsetWidth || 130, h = l.node.offsetHeight || 40;
         const base = COARSE ? 10 : 16;
         const onScreen = x > -80 && y > -40 && x < innerWidth + 80 && y < innerHeight + 60;
+        // a label that would hang off the side is pulled back in rather than clipped
+        const edge = w / 2 + 10;
+        if (onScreen) x = Math.min(Math.max(x, edge), innerWidth - edge);
         const hits = box => placed.some(b =>
           !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
         // the engine culls nothing for DOM nodes, so collisions are resolved here:
         // lift the label over its neighbour before giving up on it
-        const ceiling = (innerWidth > 860 ? 86 : 108) + h;   // clear of the top bar
+        const ceiling = headerBottom() + h;   // clear of the masthead
         let off = base, box = null, free = false;
         for (let step = 0; step < 3 && !free; step++) {
           off = base + step * (h + 6);
@@ -363,6 +393,7 @@
         offset: panelOffset(),
         essential: true
       };
+      if (drift) drift.nudge();
       REDUCED ? map.jumpTo(move) : map.flyTo(Object.assign({ duration: 1500, curve: 1.3 }, move));
     }
     placeLabels();
@@ -428,11 +459,12 @@
     const dx = half / kx, dy = half / ky;
     // fitBounds measures the bounds flat, so a pitched camera leaves the city
     // sitting low in the frame; the offset puts it back in the middle
+    if (drift) drift.nudge();
     map.fitBounds([[clon - dx, clat - dy], [clon + dx, clat + dy]], {
       pitch: wide ? 52 : 44,
       bearing: -18,
-      padding: wide ? { top: 90, right: 60, bottom: 90, left: 60 }
-                    : { top: 56, right: 14, bottom: 180, left: 14 },
+      padding: wide ? { top: Math.round(headerBottom()) + 10, right: 60, bottom: 80, left: 60 }
+                    : { top: Math.round(headerBottom()), right: 10, bottom: 120, left: 10 },
       offset: [0, wide ? innerHeight * 0.04 : 0],
       duration: REDUCED ? 0 : 1200,
       essential: true
@@ -441,8 +473,6 @@
   }
 
   function collapseIntro() {
-    const intro = $('#intro');
-    if (intro && !intro.classList.contains('gone')) intro.classList.add('gone');
     const hint = $('#hint');
     if (hint) hint.classList.add('gone');
   }
@@ -492,6 +522,60 @@
     btn.addEventListener('click', e => { e.stopPropagation(); isOpen() ? shut() : open(); });
     addEventListener('pointerdown', e => { if (isOpen() && !pop.contains(e.target) && e.target !== btn) shut(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { shut(); btn.focus(); } });
+  }
+
+  /* ---------- type ---------- */
+
+  const FACES = ['archivo', 'oswald', 'barlow', 'plex', 'fira'];
+
+  function faceControl() {
+    const sel = $('#face');
+    if (!sel) return;
+    const KEY = 'face';
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    const face = FACES.indexOf(saved) >= 0 ? saved : 'archivo';
+    const apply = f => {
+      document.documentElement.dataset.face = f;
+      sel.value = f;
+      // the masthead changes height with the face, so everything hung off it moves
+      requestAnimationFrame(() => { measureHud(); if (map) placeLabels(); });
+    };
+    apply(face);
+    sel.addEventListener('change', () => {
+      apply(FACES.indexOf(sel.value) >= 0 ? sel.value : 'archivo');
+      try { localStorage.setItem(KEY, sel.value); } catch (e) {}
+    });
+  }
+
+  /* ---------- idle: the city keeps turning, slowly ---------- */
+
+  function idleDrift() {
+    if (REDUCED) return;
+    const WAIT = 14000, SPEED = 0.45;    // degrees a second
+    let last = 0, raf = null, timer = null;
+
+    const tick = t => {
+      if (last) map.setBearing(map.getBearing() + ((t - last) / 1000) * SPEED);
+      last = t;
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => { if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
+    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = null; } };
+    const nudge = () => {
+      stop();
+      clearTimeout(timer);
+      timer = setTimeout(start, WAIT);
+    };
+
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev =>
+      addEventListener(ev, nudge, { passive: true }));
+    map.on('dragstart', nudge);
+    map.on('zoomstart', nudge);
+    map.on('movestart', e => { if (e && e.originalEvent) nudge(); });
+    addEventListener('visibilitychange', () => (document.hidden ? stop() : nudge()));
+    nudge();
+    return { nudge, stop };
   }
 
   /* ---------- colour control ---------- */
@@ -597,6 +681,7 @@
     const bio = bioControl();
     closeBio = bio ? () => { if (bio.isOpen()) bio.shut(); } : null;
     colourControl();
+    faceControl();
     infoControl();
     buildDock();
 
@@ -627,10 +712,12 @@
     map.on('load', () => {
       map.setLight({ anchor: 'map', position: [1.6, 205, 38], color: '#ffffff', intensity: 0.38 });
       home = { bounds: meta.bounds };
+      measureHud();
       buildLabels();
       hoverWiring();
       overview();
       placeLabels();
+      drift = idleDrift();
       document.body.classList.add('ready');
       map.resize();
       const hint = $('#hint');
@@ -642,6 +729,7 @@
     map.on('resize', placeLabels);
     addEventListener('resize', () => {
       map.resize();
+      measureHud();
       placeLabels();
     });
     addEventListener('orientationchange', () => setTimeout(() => { map.resize(); overview(); }, 250));

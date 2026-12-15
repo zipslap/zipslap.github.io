@@ -18,13 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.expanduser('~/hf-3d-map/web/data')
 OUT = os.path.join(HERE, 'data')
 
-# The window: White City, Wormwood Scrubs, the Hammersmith Hospital campus,
-# Television Centre and Westfield. Big enough to read as a city, small enough
-# to send over a wire.
-WEST, EAST, SOUTH, NORTH = -0.2435, -0.2115, 51.5035, 51.5235
-SIMPLIFY_M = 0.7          # polygon simplification tolerance, metres
-MIN_AREA = 25             # drop sheds and bin stores
-PRECISION = 6             # decimal places kept (~0.11 m)
+# The window: Wormwood Scrubs and White City down to Shepherd's Bush and
+# Brook Green, Westfield and Television Centre in the middle. Wide enough that
+# the city runs past every edge of the screen - no empty ground in the frame -
+# and still small enough to send over a wire.
+WEST, EAST, SOUTH, NORTH = -0.2500, -0.2000, 51.4960, 51.5250
+SIMPLIFY_M = 1.4          # polygon simplification tolerance, metres
+MIN_AREA = 50             # drop sheds and bin stores
+PRECISION = 5             # decimal places kept (~1.1 m)
 
 # Host buildings: each project is given a building that already exists in the
 # model. They are picked for the skyline, not for any link to the project, and
@@ -151,10 +152,10 @@ def pick_hosts(catalog, n, avoid=()):
     sizeable building in each zone is taken, and the projects are dealt onto
     them in order, so no building is claimed to mean anything.
     """
-    # fractions of the window: four quarters and the centre, so the five
-    # projects are spread across the whole city instead of clustering on the
-    # tall blocks at White City
-    zones = [(0.22, 0.30), (0.26, 0.74), (0.74, 0.30), (0.76, 0.72), (0.50, 0.50)][:n]
+    # fractions of the window: a ring around the middle. Spread enough that no
+    # two projects share a street, close enough that the opening shot holds all
+    # five even on a phone
+    zones = [(0.34, 0.36), (0.36, 0.70), (0.64, 0.34), (0.66, 0.68), (0.50, 0.50)][:n]
     pool = [b for b in catalog if b['area'] >= HOST_MIN_AREA]
     hosts = list(avoid)          # kept out of the way, not handed to a project
     keep = len(hosts)

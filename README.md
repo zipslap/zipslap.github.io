@@ -25,7 +25,8 @@ assemble.sh       index.tmpl.html -> index.html (injects the no-JS fallback)
 index.html        GENERATED. Do not edit by hand
 app.js            the scene: style, camera, selection, labels, colour control
 style.css         the interface laid over the map
-vendor/           MapLibre GL JS 5.24.0 (BSD-3), vendored: no CDN, no tile server
+vendor/           MapLibre GL JS 5.24.0 (BSD-3) and five narrow faces (OFL),
+                  vendored: no CDN, no tile server, no font service
 build_city.py     cuts the city out of the H&F 3D model into data/
 data/*.json       GENERATED. The city, the context layers, the projects, the meta
 map/data/projects.geojson   SOURCE. Project text and the line the panel shows
@@ -78,9 +79,20 @@ Then `python3 -I build_city.py && ./assemble.sh`.
 
 ## Weight
 
-About 520 KB gzipped on first load: MapLibre 270 KB, the city 195 KB, the
-context layers ~55 KB. It is cached after that. A smaller window in
-`build_city.py` is the dial if that is too much.
+About 730 KB gzipped on first load: MapLibre 270 KB, the city 341 KB, roads,
+parks and rail ~85 KB, and one webfont ~35 KB. It is cached after that. The
+window (`WEST/EAST/SOUTH/NORTH`), `MIN_AREA`, `SIMPLIFY_M` and `PRECISION` at
+the top of `build_city.py` are the dials if that is too much: the window is
+deliberately wider than the opening shot so the city runs past every edge of
+the screen instead of ending in empty ground.
+
+## Type
+
+Five narrow faces are vendored in `vendor/fonts/` and chosen from the dot next
+to **About**; see `vendor/fonts/README.md`. Only the family in use is
+downloaded. `--grotesk`, `--display` and `--bold` are set per face by the
+`html[data-face="…"]` rules at the top of `style.css`, so nothing else needs to
+know which face is on.
 
 ## Accessibility and no JavaScript
 
