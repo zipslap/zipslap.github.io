@@ -30,6 +30,28 @@ actually been looked at.
 Map: no copy change (the mechanism moved, not what any project says).
 Picture: `assets/projects/portfolio.jpg`, and `assets/og.jpg` for the card.
 
+## 2026-12-15 — a plain share card, and the CV PDF closed off
+The share preview is no longer the map. At 1200x630, scaled again into a feed,
+nine thousand buildings turn to mush and the name disappears — so the card is
+now typography on the site's own palette and the same two faces (Oswald,
+Barlow Semi Condensed): name, one line about the work, Imperial and the URL,
+over a green wash and a hairline street grid. The map is what you get for
+clicking.
+
+`tools/og-card.html` is the source, not the JPEG. It scales itself so the card
+measures exactly 1200x630 in a screenshot of a given width — the capture here
+is 1456 px for a 1710 px viewport, a 0.85 factor that would otherwise have
+made the crop miss — so regenerating is open, screenshot, centre-crop.
+Scaling up and capturing down also supersamples the type.
+
+He also settled the CV: it does not need publishing, it is on LinkedIn
+already. So `assets/cv/` stays gitignored, `cv.json` keeps `file: null`, the
+Download PDF button stays unrendered, and this is written into the README as
+a decision rather than an open item.
+
+Map: og:image is the card; og:image:alt rewritten.
+Picture: `assets/og.jpg` (64 KB, down from 239 KB).
+
 ## 2026-12-15 — live at zipslap.github.io
 Seen in a browser at last and it works: the block lights as one patch of
 ground, clicking a non-anchor building in the DeskPet block opens DeskPet, no
