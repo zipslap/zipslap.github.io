@@ -30,6 +30,22 @@ actually been looked at.
 Map: no copy change (the mechanism moved, not what any project says).
 Picture: `assets/projects/portfolio.jpg`, and `assets/og.jpg` for the card.
 
+## 2026-12-15 — the card says the name and nothing else
+He cut "Five projects and a CV" from the card: it promised a contents list the
+card does not need to make. The two dots — the site's green and the CV gold —
+stay as the only colour above the name, and the name, the one line of sub and
+the footer are what is left.
+
+Worth knowing for next time: the screenshot width is **not** the window width,
+and it changed between two runs here (1456 then 1495), which silently threw
+the centre crop off by 32 px with no visible sign until I measured. So the
+regeneration note in the README is now explicitly two passes — capture once to
+learn the width, reload with `?shot=W`, capture again — and the black surround
+is the check that the crop landed.
+
+Map: og:image:alt trimmed to match.
+Picture: `assets/og.jpg` (71 KB).
+
 ## 2026-12-15 — a plain share card, and the CV PDF closed off
 The share preview is no longer the map. At 1200x630, scaled again into a feed,
 nine thousand buildings turn to mush and the name disappears — so the card is
