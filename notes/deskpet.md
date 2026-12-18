@@ -2,6 +2,27 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-18 (later) — a button that looks like his, and tools that say what they are
+v0.13.0. Two pieces of the interface were doing their job badly, and looking at
+them rather than at the code was what showed it.
+
+**The help button.** It was a blue square badge bolted to the corner of his
+window — correct, and plainly not part of him. It is now a small speech balloon
+in the same hard-pixel style and palette as the answer balloon it opens, with a
+stepped tail pointing up at him: press the little balloon, get the big one. The
+first version had the tail pointing down, away from the cat; screenshotting it
+is what caught that, since a speech balloon's tail points at whoever is talking.
+
+**The chat header.** Nine identical dark discs in a row, with the status line
+crowded out behind them. Now two rows: the title and the window controls where
+everyone expects them, then the tools, each disc with its name underneath — Set
+up, Pet, Memory, Look, Watch, Sound, Away. They hide when the panel is collapsed.
+`setIcon` had to stop wiping a button's children, since it cleared the captions.
+
+Both changes came from capturing the windows out of the end-to-end harness and
+actually looking at them, which is also where the picture above comes from — no
+guessing at CSS, and nothing from his real screen.
+
 ## 2026-12-18 — he reads what you highlight, and gets out of the way
 v0.12.0, then v0.12.1 the same night. Highlight anything in any app and press the "?" beside him: he reads the
 selection through the macOS Accessibility API, takes a screenshot for context, works
