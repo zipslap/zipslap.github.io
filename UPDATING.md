@@ -85,8 +85,16 @@ Two rules of the map that a new project must not break, both his:
   address.
 * **A project opens only by clicking its building.**
 
+## Publishing
+
+**Push every time.** The site is live at `zipslap.github.io` and a project update is
+not finished until it is on the web: edit the note and the map, rebuild, commit, push.
+Don't wait to be asked — his rule, 18 Dec 2026, after the map sat updated but unpushed.
+
+Check any screenshot before it goes up: the repo is public, and a capture of his
+screen can carry other people's personal data.
+
 ## What not to do
 
-Don't push. The repo has no remote and nothing goes to GitHub without asking.
 Don't touch `ragni.it`'s MX records. Don't hand-edit `data/meta.json` or
 `index.html`. Don't edit the `v2a/`, `v2b/`, `v2c/` folders — reference only.

@@ -8,14 +8,14 @@
     "id": "deskpet",
     "n": "01",
     "title": "DeskPet",
-    "commits": 16,
+    "commits": 21,
     "stack": "TypeScript · Electron",
     "status": "Shipped",
     "year": 2026,
     "url": "https://github.com/zipslap/deskpet",
-    "blurb": "A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model — with offline voices and speech recognition. Ask it to become a mermaid and it redraws its own body plan. Installers for macOS, Windows and Linux.",
+    "blurb": "A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model. Highlight anything on screen and press his button: he reads it, looks at the screen and answers, without you typing a question. Offline voices, and he redraws his own body plan on request.",
     "h": 159.0,
-    "loc": 24615,
+    "loc": 27162,
     "centre": [
      -0.2385,
      51.5225
@@ -25,11 +25,13 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on."
     },
-    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Ask it to become a mermaid and the AI redesigns the voxel body live, no code involved.",
+    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Since v0.12.0 he can be dropped onto any window and asked about what you are looking at: highlight a sentence, press the “?” beside him, and he reads the selection, takes a screenshot for context and answers in a bubble, working out what you need rather than waiting to be asked. He also puts himself in the least intrusive corner of whatever you are working in, and stands still when there is nowhere good. Ask him to become a mermaid and the AI redesigns the voxel body live, no code involved.",
     "points": [
+     "Reads what you highlight and helps with it unprompted — one button, no question typed",
+     "Perches out of the way of the window you are in; never over your highlight",
      "Any provider, switchable mid-chat, or a local model",
      "179 offline neural voices in 49 languages, plus offline speech recognition",
-     "Keys encrypted by the OS; screen sharing off until you ask, per message",
+     "Only the selection is read, never from a password manager, never written to disk",
      "macOS, Windows and Linux installers, MIT licensed"
     ],
     "image": "assets/projects/deskpet.jpg"
@@ -68,14 +70,14 @@
     "id": "atlas",
     "n": "02",
     "title": "Text Atlas",
-    "commits": 43,
+    "commits": 45,
     "stack": "TypeScript · Vite",
     "status": "Building",
     "year": 2026,
     "url": null,
-    "blurb": "A reading environment built around a text rather than a reader's settings. Dante's Inferno in Longfellow's 1867 translation, with an editorial layer machine-checked line by line against the source. No network, no account, no model at runtime.",
+    "blurb": "A reading platform that turns any book into something you can move through: its world, characters, events and ideas, read out of the text itself and tied back to the lines they rest on. Dante's Inferno is the hand-made proof of the format; a plain file or a PDF now arrives the same way, with nothing written about it that the book does not say.",
     "h": 91.4,
-    "loc": 10020,
+    "loc": 16058,
     "centre": [
      -0.23615,
      51.523278
@@ -85,13 +87,16 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine."
     },
-    "detail": "Most reading apps are a set of preferences wrapped around any text. This is the opposite: one edition, laid out for that edition, with an editorial layer — summaries, glosses, context, questions — sitting beside the verse. Every line of that layer is checked by machine against the source text, and anything that drifts is logged as an erratum and closed before it ships. Dante's Inferno in Longfellow's 1867 translation is the first work; Jekyll and Hyde is the second.",
+    "detail": "Built around the text rather than around a reader's settings. A book's text is proved against its source file line by line, and everything around it is labelled, cited and checkable. Give it a file nobody has written about and the engine reads it: who it names and where, which are people and which are places, the words and phrases it returns to, a map of its own order, questions its own text can settle, and a colour palette counted off its own vocabulary. Every derived item quotes the lines it rests on and goes through the same sixteen checks as material an editor writes; where the evidence will not settle something, it says so instead of guessing. A PDF is put back together from the positions of its characters, and a PDF whose pages are pictures of a page is refused with its reason rather than guessed at. Inferno, in Longfellow's 1867 translation, carries a full hand-drawn descent map, 88 characters, 56 events and explanation at three depths.",
     "points": [
-     "One edition, typeset for itself, not a settings panel",
-     "Editorial layer machine-checked line by line against the source",
-     "Errata logged and closed before release",
+     "Any book arrives as an atlas: figures, places, recurring words, a map of its own order and its own questions, all counted off the page and quoted",
+     "Text proved against the source file; structure judged separately and allowed to say 'uncertain'",
+     "Nothing is written that the book does not say — existing commentary takes precedence, and a refusal is reported with its reason",
+     "PDFs read out of their own characters, with running heads and page numbers taken off and the counts shown; a scan is refused, never guessed at",
+     "Every book read in a palette built from its own words and fitted to WCAG AA contrast, changeable by the reader without ever becoming unreadable",
      "No network, no account, no model at runtime"
-    ]
+    ],
+    "image": "assets/projects/atlas.jpg"
    },
    "geometry": {
     "type": "Polygon",

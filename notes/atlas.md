@@ -2,6 +2,126 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-18 — blocks E to H: any book now arrives as an atlas, PDFs included
+The four remaining blocks of the generalisation landed, and the redirect from
+17 December is finished: a book with nothing written about it is no longer a
+text file with a progress bar.
+
+**E, the generaliser.** `engine/derive.ts` reads a book and reports what is in
+it — who it names and where, which of those are people and which are places,
+the words and phrases it returns to, which figures are named beside one
+another, and a map of its own order. Nothing is written: every item is counted
+off the page, cites the units it rests on and quotes them, and goes through the
+same sixteen checks as material an editor writes. Where the evidence will not
+settle something it says so rather than guessing — unclassified names are
+listed, and so is what was not derived and why.
+
+**F, the questions.** Six kinds, all of them facts about the file: which
+division a passage is from, which figure a division names, which of four the
+book names first, where each figure is first named. The right answer and every
+distractor are tested against the text itself, so "none of the others is named
+in this chapter" is a checked claim and not a hope. Seeded shuffling means the
+same book asks the same questions on every build.
+
+**G, the colour.** Each book is read in a palette built from its own
+vocabulary: colour words count treble, the terrain words once, and a book that
+names colour only as white, black and grey gets a quiet near-grey. Every colour
+is then fitted — walked a hundredth at a time until it meets its contrast ratio
+against the surface it sits on — because rotating a passing palette's hue does
+not keep it passing. 864 palettes are asserted in one test; axe sweeps a
+derived book at two hues nobody designed. A reader can change a book's colour,
+and what is stored is the hue and not the colours, so nothing they can set is
+unreadable.
+
+**H, PDFs.** A PDF says where to put each mark and nothing about what a line or
+a paragraph is, so the text is put back together from the positions of its own
+characters: lines from baselines, columns from a band down the page that no
+mark crosses, paragraph breaks from the line spacing, running heads and page
+numbers from what repeats, words rejoined across a line break. A PDF whose
+pages are pictures of a page is refused with its reason — optical character
+recognition is a guess at each word, and a guessed word in a book is worse than
+no book. Both files are kept and downloadable, and the counts of what the
+extraction did are on the book's own source-checks page. Proved on real files:
+a six-page typeset book came back word for word, 2,944 of them; two journal
+articles came through with their running heads off and four pages read in
+column order.
+
+All thirteen corpus books still import, derive and pass strict verification.
+`npm run test:all`: 16 content checks, typecheck, 303 unit tests in 17 files,
+69 end-to-end tests, all green. Four decision records written (21 to 24), each
+with the counts and the faults that produced them.
+
+Map: blurb + detail + points + status rewritten, picture replaced (Moby-Dick,
+imported as a plain file, with its derived map)
+
+## 2026-12-17 — scope reset, and the first four blocks of it built
+Ricky redirected the project: Text Atlas is not a library with one good book in
+it, it is a platform that must turn *any* book into what Inferno already is —
+world, characters, events and ideas, tailored to that book, for a child or an
+adult. The schema turned out to be generic already (every work carries
+`entities`, `map`, `theme`, `terms`); nothing populates those fields for an
+imported book, which is the whole gap. He also settled the rule on AI-written
+material: existing commentary wins, and a model only fills a genuine absence —
+so the importer will have to find apparatus already in an uploaded file before
+anything is written.
+
+Built today, blocks A to D of eight. **A, bugs:** the source-checks page
+white-screened on any imported book, and "What was found" linked straight to
+it. Cause was not a null check but a stale bundle — built before `structure`
+became a required field, with nothing detecting that. Added `ENGINE_REVISION`,
+a build stamp separate from the manifest's `SCHEMA_VERSION`, and the server now
+rebuilds a bundle stamped older before serving it. Added an error boundary per
+route, because one throw was taking the entire application down. Added
+`tests/e2e/crawl.spec.ts`, which imports a book with no editorial and then
+walks every route, every link and every control on both kinds of work;
+verified it catches the original fault by injecting it. It immediately found a
+second defect: the app probed a static bundle path for every imported book and
+fell back to the API when it 404'd, so every imported load logged an expected
+console error — noise that hid real ones. It now reads the index instead.
+**B:** the shelf view is gone entirely (component, toggle, pref, spec), list
+only. An imported file's provenance is off the title line and off the cover,
+behind a small Info button beside the other buttons. **C:** reading aids are
+derived from what a book actually carries rather than a fixed six, every
+available aid defaults on (with a store migration, since v1 shipped three of
+them off), and the collapsed "Reading aids (3 on)" button is now a visible
+named row. A book with no editorial says so instead of offering dead switches.
+
+**D, marks on words:** a highlight or a note can now sit on a word or a
+phrase rather than only on whole lines. The interesting part is what a mark
+stores. Character offsets alone would have been a lie waiting to happen —
+block A's whole point is that editions get rebuilt, and a rebuild can respace
+a line or renumber a unit, after which the old offsets cover words the reader
+never marked. So an anchor carries the quote too, and is checked against the
+edition before anything is drawn: the words are where they were, or they moved
+and the offsets are repaired to the nearest occurrence, or they are gone — and
+in that case nothing is drawn anywhere and `Your notes` says so plainly.
+Losing a highlight is a small harm; silently moving one is a claim about the
+book that nobody made. A note on a phrase underlines the words it was written
+about and names them; the margin keeps a mark for any line carrying one. Your
+notes shows each mark inside the line it sits in with the marked words picked
+out, holds highlights on their own or beside the notes, and exports as
+readable text as well as data. 19 unit tests on the anchor model and four
+end-to-end, one of which rewrites a stored quote to words the edition does not
+contain and asserts nothing is drawn.
+
+Also wrote the documentation blocks A to C never got: two decision records
+(19, the engine revision stamp; 20, a mark stored with its words), the
+architecture and progress entries, and the standing-check counts, which had
+been stale at 163 unit and 66 end-to-end since 1 December.
+
+Still to come: the generaliser that derives entities and a sequence map for
+any book (E), a question generator (F), per-book palettes (G), PDF import
+(H).
+
+Nothing is committed — he has not asked for it, and the tree also carries
+uncommitted work from 16 Dec that is not mine. Full suite green: 16/16 checks,
+220 unit, 63 end-to-end.
+
+Map: blurb + detail + points + loc rewritten / picture retaken.
+Line count method pinned: .ts/.tsx/.css under src, engine, server and tests
+(11,273). The previous 10,020 was recorded by an unknown method and could not
+be reproduced, so the basis has changed, not just the number.
+
 ## 2026-12-15 — log opened, no change recorded
 Opening the log, not an update: nothing was built on Text Atlas today. State carried over from the map as it already stood — **Building**, 10,020 lines, 2026, no public repo.
 
