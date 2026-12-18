@@ -18,6 +18,16 @@ crowded out behind them. Now two rows: the title and the window controls where
 everyone expects them, then the tools, each disc with its name underneath — Set
 up, Pet, Memory, Look, Watch, Sound, Away. They hide when the panel is collapsed.
 `setIcon` had to stop wiping a button's children, since it cleared the captions.
+The composer went the same way: "share my screen" was an unlabelled circle, and
+the send button's own "Send" text had been replaced by a glyph years ago. All
+three now carry their word.
+
+One lesson from the testing. The suite appeared to fail reproducibly on the
+composer change — four failures, twice, where the committed state passed four
+times — and three separate bisections pointed at nothing in the diff. The
+third run failed on the *pet* window's frame rate, which no chat stylesheet can
+touch, and that was the tell: the machine was loaded, not the code. Run the two
+heavy suites back to back on both states before believing a bisection.
 
 Both changes came from capturing the windows out of the end-to-end harness and
 actually looking at them, which is also where the picture above comes from — no
