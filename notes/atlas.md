@@ -2,6 +2,66 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-18 — blocks I to L: every book in the corpus now reads correctly
+
+Four blocks of structural work, and the corpus gate went from 8 of 13 books read
+correctly to **13 of 13**. The question all four answer is the same one: what
+shape does a book say it has, and can the engine read that shape off the file
+without being told?
+
+**I, a division inside a division.** War and Peace is 365 chapters inside
+fifteen books and two epilogues; the Commedia is a hundred cantos across three
+canticles; Hamlet is twenty scenes inside five acts. All three used to arrive
+flat, or broken. A division now holds divisions, on stated evidence — the
+numbering starts over and a heading of its own stands at every place where it
+does — and the rule is written as the exact lines found, refused outright if it
+matches one line more than the divisions it was built from.
+
+**J, headings that stand beside each other, and ones that went missing.**
+Frankenstein is four letters and then twenty-four chapters; the Odyssey two
+prefaces and then twenty-four books. Separately, one edition of Pride and
+Prejudice sets fifty-seven of its sixty-one chapter headings alike, two without
+the full stop, one in mixed case, and the first inside an unclosed illustration
+bracket as `Chapter I.]` — the gap tolerance had been carrying the run across
+all four and quietly losing the first chapter of the novel. A dropped heading is
+now recovered on four pieces of evidence together, and the widened rule is
+thrown away whole if it matches anything else.
+
+**K, what a division is.** A division carries the file's own word for itself —
+preface, glossary, index, letter, chapter — and a role read from where it sits,
+because a note at the front of a book and the notes at the back are the same
+word. A heading may now be a word and no number, which is how the apparatus of a
+book is headed: five divisions that are plainly in the files were invisible
+before, including Beowulf's glossary of proper names and the index to On the
+Origin of Species. Two guards came from the files themselves — an index entry
+reading `Conclusion, general, 480.` passed every other test, and one book heads
+its introduction identically over the text and on its contents page.
+
+**L, a section marked inside its own text.** Every rule before this looks for a
+heading standing over the text it names. The King James Bible has none: it marks
+a chapter only by the reference at the head of each verse, `1:1 In the
+beginning`, and heads the chapter nowhere. It used to arrive as a single section
+of 24,610 paragraphs — the largest thing the project had got wrong. It now
+arrives as 1,189 chapters inside 66 books, each book named as the file names it,
+each chapter openable and citable like any other. Thirty-four chapters begin
+partway along a line, where the verse before them ends; those are found at their
+second verse and the number is reported rather than hidden.
+
+The contents beside the text became the book's own tree rather than a flat list,
+and past 120 sections it arrives closed, so a book of 1,189 chapters is an index
+of its 66 divisions instead of 1,255 rows. Three corpus records turned out to be
+wrong — written by a person recording what a book has without opening the file
+at the place it would be, which is exactly the failure the corpus exists to
+catch in the engine. They are corrected, dated and explained in the file.
+
+Also today: a licence. The software and the idea of it stay with their author,
+all rights reserved; the texts never belonged to anyone and that is said
+separately. Nothing is pushed — his instruction is that this goes out when it is
+ready, and it is not ready yet.
+
+Map: blurb + detail + points + loc rewritten / picture taken / not published —
+repo stays private
+
 ## 2026-12-18 — blocks E to H: any book now arrives as an atlas, PDFs included
 The four remaining blocks of the generalisation landed, and the redirect from
 17 December is finished: a book with nothing written about it is no longer a

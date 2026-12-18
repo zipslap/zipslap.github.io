@@ -70,14 +70,14 @@
     "id": "atlas",
     "n": "02",
     "title": "Text Atlas",
-    "commits": 45,
+    "commits": 58,
     "stack": "TypeScript · Vite",
     "status": "Building",
     "year": 2026,
     "url": null,
-    "blurb": "A reading platform that turns any book into something you can move through: its world, characters, events and ideas, read out of the text itself and tied back to the lines they rest on. Dante's Inferno is the hand-made proof of the format; a plain file or a PDF now arrives the same way, with nothing written about it that the book does not say.",
+    "blurb": "A reading platform that turns any book into something you can move through: its world, characters, events and ideas, read out of the text itself and tied back to the lines they rest on. It also reads the shape a book says it has — chapters inside books, a preface, a glossary, an index — so a thing like the King James Bible arrives as 1,189 chapters inside 66 books rather than as one wall of text. Dante's Inferno is the hand-made proof of the format; a plain file or a PDF now arrives the same way.",
     "h": 91.4,
-    "loc": 16058,
+    "loc": 17926,
     "centre": [
      -0.23615,
      51.523278
@@ -87,8 +87,10 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine."
     },
-    "detail": "Built around the text rather than around a reader's settings. A book's text is proved against its source file line by line, and everything around it is labelled, cited and checkable. Give it a file nobody has written about and the engine reads it: who it names and where, which are people and which are places, the words and phrases it returns to, a map of its own order, questions its own text can settle, and a colour palette counted off its own vocabulary. Every derived item quotes the lines it rests on and goes through the same sixteen checks as material an editor writes; where the evidence will not settle something, it says so instead of guessing. A PDF is put back together from the positions of its characters, and a PDF whose pages are pictures of a page is refused with its reason rather than guessed at. Inferno, in Longfellow's 1867 translation, carries a full hand-drawn descent map, 88 characters, 56 events and explanation at three depths.",
+    "detail": "Built around the text rather than around a reader's settings. A book's text is proved against its source file line by line, and everything around it is labelled, cited and checkable. Give it a file nobody has written about and the engine reads it: the shape the book states — divisions inside divisions, an apparatus named in the file's own words, and sections a book marks only by a reference inside its own text — and then who it names and where, which are people and which are places, the words and phrases it returns to, a map of its own order, questions its own text can settle, and a colour palette counted off its own vocabulary. Every derived item quotes the lines it rests on and goes through the same seventeen checks as material an editor writes; where the evidence will not settle something, it says so instead of guessing. Thirteen public-domain books are held as a gate with their true structure recorded by hand, and every one of the thirteen is now read correctly. Inferno, in Longfellow's 1867 translation, carries a full hand-drawn descent map, 88 characters, 56 events and explanation at three depths.",
     "points": [
+     "A book arrives with the shape it states: chapters inside books, a preface before the text and an index after it, each named in the file's own words",
+     "The King James Bible reads as 1,189 chapters inside 66 books — it heads its chapters nowhere, and marks them only by the reference at the head of each verse",
      "Any book arrives as an atlas: figures, places, recurring words, a map of its own order and its own questions, all counted off the page and quoted",
      "Text proved against the source file; structure judged separately and allowed to say 'uncertain'",
      "Nothing is written that the book does not say — existing commentary takes precedence, and a refusal is reported with its reason",
