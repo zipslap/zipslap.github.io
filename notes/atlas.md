@@ -2,6 +2,50 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-20 — a second copy of every book, and what it found
+
+The project's own check could never answer the question a reader actually asks.
+It proves that the text on screen is the text of the file — every line of the
+file on screen, every line on screen in the file, character for character — and
+a file missing its fourteenth chapter passes that perfectly. Today each book is
+compared with *another edition of itself*: the archive's HTML edition, made from
+the same master by a different path, which marks its own chapters in markup
+rather than in the shape of a line. `npm run second-copy` fetches it, matches
+the pieces by the words they open with — headings can't do it, since one edition
+sets a chapter heading as an engraving and another numbers twelve chapter Is —
+and then compares the words of each piece with the words of the other.
+
+Of fourteen works (the thirteen-book gate plus the Inferno edition that ships):
+five came in whole and in order, three more hold every word in a different
+arrangement, and six differ in a way the record names. **The edition that ships
+is one of the five** — 34 cantos, every heading accounted for, every word the
+same word as an independent rendering of Longfellow's translation. That
+sentence could not be written yesterday.
+
+It found a real fault on its first run: the archive's older closing line, `End
+of Project Gutenberg's <title>, by <author>`, was being read as the last line of
+the hundredth canto of the Commedia. Fixed, with tests, and the thirteen-book
+gate still reads 13 of 13. It also found things in the files themselves —
+Alice's two editions differ by one word (`attempts` against `attempt`), War and
+Peace by one (`bulff` against `buff`), and Pride and Prejudice's plain text
+carries a stray typesetting macro in two chapters. Which edition is right is not
+this project's to settle, and it doesn't pretend to.
+
+What is deliberately not done: the application doesn't show any of this yet. A
+reader is told the text matches the file, and is not yet told that an
+independent edition agrees. That is the next piece of work.
+
+Earlier today, in the same repo: every derived entity and relation now carries a
+warrant saying where the claim comes from and how well the evidence holds it
+(an 18th check fails a build where one doesn't), and the Bible's atlas was
+rebuilt on the file's own 66 divisions, with a published names authority
+deciding person from place instead of word-frequency — which had been filing
+`Amen` and `Woe` as people.
+
+Map: detail + points + loc rewritten / picture unchanged (18 Dec shot still
+shows the current state; today's work is deliberately invisible in the
+interface) / `loc` recounted as tracked `.ts`/`.tsx` lines, 20,534
+
 ## 2026-12-18 — blocks I to L: every book in the corpus now reads correctly
 
 Four blocks of structural work, and the corpus gate went from 8 of 13 books read
