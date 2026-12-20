@@ -2,6 +2,37 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-20 (later) — the second copy is now something a reader can see
+
+The morning's comparison lived in the repository and nowhere else: the app went
+on saying only that the text matches the file. That is fixed. Each book's record
+moved to `content/defaults/second-copy/<id>.json`, one file a work, each naming
+the source file it was made from; a build carries in the record whose SHA-256 is
+the hash of the file it actually read, and nothing else — a title match would be
+a guess, and the guess would be an assurance about a text nobody compared.
+
+The library card now states three claims where it stated two: the text proved
+against the file, the structure measured, and an independent edition agreeing or
+not. The source-checks page carries the whole record — the second copy's address
+and digest, what each edition marks, what was matched and at what level, what
+was set aside on both sides, every heading that was not compared and why, and
+every difference with the words of each side. Where nothing has been compared,
+which is every imported book, the page says so in as many words: a file with a
+chapter missing would pass every other check on it.
+
+A carried claim can rot where nobody touches it, so a 19th build check holds the
+record to four things: it must name this file, describe this reading, match its
+own differences (no "whole and in order" over a recorded difference), and
+account for every heading the second copy sets — matched, empty, outside the
+text, or recorded as beginning nothing here. For the shipped Inferno that is
+38 = 34 + 3 + 1, and the identity holds for all fourteen works. One end-to-end
+test writes a record for a file it invents, so the view of a book an independent
+edition *disagrees* with is exercised too; no shipped book differs from its
+second copy, and that is the case most worth getting right.
+
+Map: detail + points + loc rewritten / new picture (the source-checks page,
+showing the independent-copy section) / `loc` 21,213 tracked `.ts`/`.tsx` lines
+
 ## 2026-12-20 — a second copy of every book, and what it found
 
 The project's own check could never answer the question a reader actually asks.
