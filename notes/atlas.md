@@ -281,3 +281,31 @@ exactly alike and mean opposite things. A reader's own marks were being
 reported as "no longer in the text" while their chapter was still in flight,
 which is a lie about their work rather than a fact about the book. Each of
 those four pages now says what it is waiting for.
+
+## 20 December 2026 — it can be deployed at all
+
+Two servers, and nothing written anywhere about what joined them when the
+thing was hosted. Vite served the page, node answered `/api`, and the proxy
+that made them one origin existed only in the development config. So the
+honest answer to "can this be deployed?" was no — not for want of a feature,
+but because nobody had written the two files that would settle it.
+
+Now the API process serves the built site as well, so a deployment is one
+process answering one port. The part of that worth care is the path
+resolution: a static server's whole job is handing back a file named by a
+stranger, and it must never hand back a file from outside its own directory.
+That is a function of its own with twenty tests — `..`, an encoded `..`, a
+null byte, a symbolic link pointing out of the tree, anything beginning with a
+dot — because it is the one piece here that can be dangerous.
+
+There is a Dockerfile, and there is CI: the whole suite on every push, the
+thirteen-book corpus in a job of its own with the books cached, and a build of
+the image that is then started and asked for the page. Docker is not installed
+on this machine, so the image has never been built here and the first CI run
+is its first test. Written down in three places rather than left to be found.
+
+The day's other lesson: yesterday's "flaky" test was not flaky. Playwright was
+reusing a preview server left running from an earlier measurement, so the run
+was testing a build nobody in that run had made. An hour went into hunting a
+bug in the code under test. The fix is one line and the reason is in the
+config beside it.
