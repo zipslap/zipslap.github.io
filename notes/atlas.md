@@ -309,3 +309,24 @@ reusing a preview server left running from an earlier measurement, so the run
 was testing a build nobody in that run had made. An hour went into hunting a
 bug in the code under test. The fix is one line and the reason is in the
 config beside it.
+
+## 20 December 2026 — accounts, priced and not built
+
+The plan said accounts had to be costed before they were built, so they were
+costed. Three answers: a shared password (a day, breaks nothing), an account
+and a library each (a week, and the thing most likely to go wrong is a cache
+keyed by book rather than by reader, which would quietly hand one person's
+book to another), or accounts with everyone's notes on the server (weeks, a
+synchronisation problem that has nothing to do with reading books, and four
+written promises to rewrite first).
+
+The recommendation is the password, and nothing else until a second reader
+actually exists. A readership of one does not need accounts; it needs a lock
+on the door now that the door exists.
+
+Nothing was built. That is a decision for Ricky, not for me — as is the older
+one sitting in `NOTICE.md`: the notes in this edition came from Wikisource
+under a share-alike licence, and whether that reaches the edition's own
+commentary is unsettled. Making the thing easy to host does not make that
+question answered, so today it is written where anyone about to host it will
+read it.
