@@ -330,3 +330,27 @@ under a share-alike licence, and whether that reaches the edition's own
 commentary is unsettled. Making the thing easy to host does not make that
 question answered, so today it is written where anyone about to host it will
 read it.
+
+## 20 December 2026 — it is live
+
+[**zipslap.github.io/text-atlas**](https://zipslap.github.io/text-atlas/) —
+the Inferno edition, readable, with everything it states about itself: what
+was proved against the file, what the structure check made of its cantos, and
+what an independent second edition found when the two were compared line by
+line.
+
+What went up is the reading copy: the application and the editions it ships
+with. What did not go up is the engine. Ingestion, detection, the derivation
+of an atlas from a book's own text, the nineteen checks and the second-copy
+comparison all run before those files exist, and none of them is in the
+bundle a browser downloads — which is checkable, and was checked: the client
+carries the schema, the colour maths, the passage search and the code that
+joins a manifest to its text parts. Nothing else.
+
+The licensing question that had been sitting in `NOTICE.md` since November
+turned out to answer itself when it was actually put to the source rather
+than assumed: Wikisource marks the Longfellow translation and its notes
+public domain, and its CC BY-SA covers contributors' own writing, not a
+faithful transcription of a public-domain page. The evidence is in the file
+now, with the attribution kept anyway, and a public-domain fallback named in
+case the position is ever disputed.
