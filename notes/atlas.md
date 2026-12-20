@@ -261,3 +261,23 @@ be reproduced, so the basis has changed, not just the number.
 Opening the log, not an update: nothing was built on Text Atlas today. State carried over from the map as it already stood — **Building**, 10,020 lines, 2026, no public repo.
 
 Map: nothing (notes only). Picture: none yet — needs one next time it is running.
+
+## 20 December 2026 — a book arrives in pieces
+
+One file used to hold a whole book. The King James Bible came to 6.4 MB, and a
+reader who wanted Genesis 1 waited for Revelation before the first verse could
+be drawn. Six megabytes before the first word is not a website.
+
+What is sent now is a manifest — the sections' names, numbers and places, the
+atlas, the proofs, everything but the words — and then the words themselves in
+parts of about 400 KB, beginning with the part holding wherever the reader
+stopped last. The Bible's first verse now draws in about a tenth of a second.
+The rest of the book follows quietly behind it, because search and marks and
+quizzes read across the whole of it.
+
+The hard part was not the splitting. It was that four pages could now see a
+section before its words had arrived, and *empty* and *not here yet* look
+exactly alike and mean opposite things. A reader's own marks were being
+reported as "no longer in the text" while their chapter was still in flight,
+which is a lie about their work rather than a fact about the book. Each of
+those four pages now says what it is waiting for.

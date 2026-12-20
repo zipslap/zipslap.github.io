@@ -9,11 +9,11 @@
     "n": "01",
     "title": "DeskPet",
     "commits": 22,
-    "stack": "TypeScript · Electron",
+    "stack": "TypeScript \u00b7 Electron",
     "status": "Shipped",
     "year": 2026,
     "url": "https://github.com/zipslap/deskpet",
-    "blurb": "A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model. Highlight anything on screen and press his button: he reads it, looks at the screen and answers, without you typing a question. Offline voices, and he redraws his own body plan on request.",
+    "blurb": "A voxel pet that lives on your desktop and talks to any AI \u2014 Claude, OpenAI, Gemini, a local model. Highlight anything on screen and press his button: he reads it, looks at the screen and answers, without you typing a question. Offline voices, and he redraws his own body plan on request.",
     "h": 159.0,
     "loc": 27197,
     "centre": [
@@ -25,9 +25,9 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on."
     },
-    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Since v0.12 he can be dropped onto any window and asked about what you are looking at: highlight a sentence, press the “?” beside him, and he reads the selection, takes a screenshot for context and answers in a bubble, working out what you need rather than waiting to be asked. He also puts himself in the least intrusive corner of whatever you are working in, and stands still when there is nowhere good. Ask him to become a mermaid and the AI redesigns the voxel body live, no code involved.",
+    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for \u2014 Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation \u2014 and with nothing configured it is an offline demo. Since v0.12 he can be dropped onto any window and asked about what you are looking at: highlight a sentence, press the \u201c?\u201d beside him, and he reads the selection, takes a screenshot for context and answers in a bubble, working out what you need rather than waiting to be asked. He also puts himself in the least intrusive corner of whatever you are working in, and stands still when there is nowhere good. Ask him to become a mermaid and the AI redesigns the voxel body live, no code involved.",
     "points": [
-     "Reads what you highlight and helps with it unprompted — one button, no question typed",
+     "Reads what you highlight and helps with it unprompted \u2014 one button, no question typed",
      "Perches out of the way of the window you are in; never over your highlight",
      "Any provider, switchable mid-chat, or a local model",
      "179 offline neural voices in 49 languages, plus offline speech recognition",
@@ -70,12 +70,12 @@
     "id": "atlas",
     "n": "02",
     "title": "Text Atlas",
-    "commits": 64,
-    "stack": "TypeScript · Vite",
+    "commits": 65,
+    "stack": "TypeScript \u00b7 Vite",
     "status": "Building",
     "year": 2026,
     "url": null,
-    "blurb": "A reading platform that turns any book into something you can move through: its world, characters, events and ideas, read out of the text itself and tied back to the lines they rest on. It also reads the shape a book says it has — chapters inside books, a preface, a glossary, an index — so a thing like the King James Bible arrives as 1,189 chapters inside 66 books rather than as one wall of text. Dante's Inferno is the hand-made proof of the format; a plain file or a PDF now arrives the same way.",
+    "blurb": "A reading platform that proves what it shows: the text is the file's text, the divisions are the book's own, and an independent copy says the book came in whole and in order. A work is now delivered in pieces \u2014 a manifest, then the words a part at a time \u2014 so the Bible's first verse draws in a tenth of a second instead of after 6.4 MB.",
     "h": 91.4,
     "loc": 21213,
     "centre": [
@@ -87,19 +87,20 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. Text Atlas has no address: it is a reading environment that runs offline, on your own machine."
     },
-    "detail": "Built around the text rather than around a reader's settings. A book's text is proved against its source file line by line, and everything around it is labelled, cited and checkable. Give it a file nobody has written about and the engine reads it: the shape the book states — divisions inside divisions, an apparatus named in the file's own words, and sections a book marks only by a reference inside its own text — and then who it names and where, which are people and which are places, the words and phrases it returns to, a map of its own order, questions its own text can settle, and a colour palette counted off its own vocabulary. Every derived item quotes the lines it rests on and goes through the same nineteen checks as material an editor writes; where the evidence will not settle something, it says so instead of guessing. Thirteen public-domain books are held as a gate with their true structure recorded by hand, and every one of the thirteen is now read correctly. Since 20 December each of them, and the edition that ships, is also compared with a second edition of itself — another rendering of the same work, which marks its chapters in markup rather than in the shape of a line — so that “verified” means the book came in whole and in order and not merely that the file was copied faithfully. Inferno, in Longfellow's 1867 translation, carries a full hand-drawn descent map, 88 characters, 56 events and explanation at three depths.",
+    "detail": "Built around the text rather than around a reader's settings. A book's text is proved against its source file line by line, and everything around it is labelled, cited and checkable. Give it a file nobody has written about and the engine reads it: the shape the book states \u2014 divisions inside divisions, an apparatus named in the file's own words, and sections a book marks only by a reference inside its own text \u2014 and then who it names and where, which are people and which are places, the words and phrases it returns to, a map of its own order, questions its own text can settle, and a colour palette counted off its own vocabulary. Every derived item quotes the lines it rests on and goes through the same nineteen checks as material an editor writes; where the evidence will not settle something, it says so instead of guessing. Thirteen public-domain books are held as a gate with their true structure recorded by hand, and every one of the thirteen is now read correctly. Since 20 December each of them, and the edition that ships, is also compared with a second edition of itself \u2014 another rendering of the same work, which marks its chapters in markup rather than in the shape of a line \u2014 so that \u201cverified\u201d means the book came in whole and in order and not merely that the file was copied faithfully. Inferno, in Longfellow's 1867 translation, carries a full hand-drawn descent map, 88 characters, 56 events and explanation at three depths.",
     "points": [
      "A book arrives with the shape it states: chapters inside books, a preface before the text and an index after it, each named in the file's own words",
-     "The King James Bible reads as 1,189 chapters inside 66 books — it heads its chapters nowhere, and marks them only by the reference at the head of each verse",
+     "The King James Bible reads as 1,189 chapters inside 66 books \u2014 it heads its chapters nowhere, and marks them only by the reference at the head of each verse",
      "Any book arrives as an atlas: figures, places, recurring words, a map of its own order and its own questions, all counted off the page and quoted",
      "Text proved against the source file; structure judged separately and allowed to say 'uncertain'",
-     "Every book checked against a second, independent edition of itself: pieces matched by the words they open with, then word against word — the shipped edition comes through whole and in order, and the whole comparison is shown to the reader, difference by difference",
-     "Nothing is written that the book does not say — existing commentary takes precedence, and a refusal is reported with its reason",
+     "Every book checked against a second, independent edition of itself: pieces matched by the words they open with, then word against word \u2014 the shipped edition comes through whole and in order, and the whole comparison is shown to the reader, difference by difference",
+     "Nothing is written that the book does not say \u2014 existing commentary takes precedence, and a refusal is reported with its reason",
      "PDFs read out of their own characters, with running heads and page numbers taken off and the counts shown; a scan is refused, never guessed at",
      "Every book read in a palette built from its own words and fitted to WCAG AA contrast, changeable by the reader without ever becoming unreadable",
      "No network, no account, no model at runtime"
     ],
-    "image": "assets/projects/atlas.jpg"
+    "image": "assets/projects/atlas.jpg",
+    "updated": "2026-12-20"
    },
    "geometry": {
     "type": "Polygon",
@@ -136,7 +137,7 @@
     "n": "03",
     "title": "Cinematch",
     "commits": 74,
-    "stack": "Python · FastAPI",
+    "stack": "Python \u00b7 FastAPI",
     "status": "Building",
     "year": 2026,
     "url": null,
@@ -254,11 +255,11 @@
     "n": "05",
     "title": "Hammersmith & Fulham in 3D",
     "commits": null,
-    "stack": "MapLibre GL · Python",
+    "stack": "MapLibre GL \u00b7 Python",
     "status": "Building",
     "year": 2026,
     "url": null,
-    "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling — buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
+    "blurb": "The borough modelled from OpenStreetMap as a base for airflow, transmission and disease modelling \u2014 buildings at real heights, a 500 m context ring kept because upwind buildings matter, and a colour mode showing which heights are measured and which are inferred. You are standing in it.",
     "h": 55.9,
     "loc": 2349,
     "centre": [
@@ -268,10 +269,10 @@
     "short": "H&F in 3D",
     "anchor": {
      "type": "landmark",
-     "why": "The tallest building in the window, which is the reference point of the model — and the model is the project: selecting it lights every building in the scene."
+     "why": "The tallest building in the window, which is the reference point of the model \u2014 and the model is the project: selecting it lights every building in the scene."
     },
     "lights": true,
-    "detail": "The borough rebuilt from OpenStreetMap as a base for airflow, transmission and disease modelling, with a 500 m ring of context kept outside the boundary because upwind buildings matter. Heights are honest about themselves: a colour mode shows which are mapped, which come from floor counts and which are guessed from building type. It has an editor — draw, move, retype, export — so a model can start from a corrected city. You are standing in a slice of it.",
+    "detail": "The borough rebuilt from OpenStreetMap as a base for airflow, transmission and disease modelling, with a 500 m ring of context kept outside the boundary because upwind buildings matter. Heights are honest about themselves: a colour mode shows which are mapped, which come from floor counts and which are guessed from building type. It has an editor \u2014 draw, move, retype, export \u2014 so a model can start from a corrected city. You are standing in a slice of it.",
     "points": [
      "Every building at its modelled height, in WGS84",
      "500 m context ring kept for upwind effects",
