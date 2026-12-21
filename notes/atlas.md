@@ -2,6 +2,44 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-21 — the part that is not the picture
+
+Ricky reviewed the reading surface and asked for a redesign: a contents page
+that is not a list of canto numbers, a character graph with the weight of an
+Obsidian vault, labels that appear when you want them, and far less thrown at
+a reader at once. Rather than start drawing, the day went on finding out how
+much of the existing pages was drawing at all. Not much of it was.
+
+So the codebase now has three layers instead of two. `engine/` turns a file
+into a verified edition; a new `view/` turns an edition into the answers a
+view needs — the shape a book's map gives it, where something appears across
+the whole work, who is tied to whom, what a selection lights up, how much to
+show at a given zoom, where the window sits over the scene, and where every
+node goes; `src/` turns those answers into pixels and is the only layer that
+knows a colour. Nothing in `view/` imports React, touches the DOM or measures
+text, so all of it is tested in milliseconds with no browser: 64 new tests,
+512 in all, plus the 78 end-to-end.
+
+Three real bugs fell out of the move. The zoom floor could be computed above
+the ceiling, so a scene smaller than its window was held at a magnification
+larger than the stated maximum. Three recorded relationships with one
+character drew three spokes with the same name on them. And a delivery
+snapshot shared the array it was made from, so an old snapshot quietly caught
+up with the new one behind the caller's back.
+
+Alongside it, the first prototypes: two pages, three sharply different
+variants each — the contents page as the descent itself, as the 1867
+edition's own index of arguments, and as a semantic zoom from six regions to
+every line; the characters as a pannable vault of 88 people, as a spine laid
+on the poem's own order so no layout can lie about sequence, and as a
+repaired version of today's ego graph. They are vanilla JavaScript, canvas
+and SVG, not a line of React, and they run on exactly the same core as the
+application — which is the proof the boundary holds. Every word of their data
+is copied out of the built edition, so nothing in them is a mock-up.
+
+Map: detail + points + loc updated / picture unchanged (the published reader
+is still the truest picture of the shipped thing) / notes
+
 ## 2026-12-20 (later) — the second copy is now something a reader can see
 
 The morning's comparison lived in the repository and nowhere else: the app went
