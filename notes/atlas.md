@@ -48,6 +48,14 @@ at, whether a label fits where it wants to go, which findings still stand,
 and the library list with its fallback and its polling. 573 unit tests in 38
 files now, every core module covered.
 
+Then the proof, because the claim is worth nothing unspoken: a second reader
+written against the core alone and drawn in a terminal — no React, no
+stylesheet, no canvas, no DOM. It imports node:fs and the core and nothing
+else, and prints the library, the contents as the book arranges them, a
+window of lines, 152 nodes after a settled force layout, and where each idea
+falls. `npm run test:all` runs it, so a browser dependency in the core stops
+the suite instead of being found during the redesign.
+
 Map: detail + points + loc updated / picture unchanged (the published reader
 is still the truest picture of the shipped thing) / notes
 
