@@ -37,6 +37,17 @@ and SVG, not a line of React, and they run on exactly the same core as the
 application — which is the proof the boundary holds. Every word of their data
 is copied out of the built edition, so nothing in them is a mock-up.
 
+Then Ricky asked the right question — does the extraction actually contain
+everything the redesign needs — and the audit found six things it did not.
+The reading window was the worst: how much of a long section is drawn, how it
+slides rather than swells, and that a stanza is never cut in half, all inside
+a 724-line component. Also out: marking a quiz and scoring an attempt, a
+reader's marks checked against the edition with *waiting* held apart from
+*adrift*, which aids a book carries and which depths a passage was written
+at, whether a label fits where it wants to go, which findings still stand,
+and the library list with its fallback and its polling. 573 unit tests in 38
+files now, every core module covered.
+
 Map: detail + points + loc updated / picture unchanged (the published reader
 is still the truest picture of the shipped thing) / notes
 

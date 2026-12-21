@@ -70,14 +70,14 @@
     "id": "atlas",
     "n": "02",
     "title": "Text Atlas",
-    "commits": 73,
+    "commits": 74,
     "stack": "TypeScript · Vite",
     "status": "Building",
     "year": 2026,
     "url": "https://zipslap.github.io/text-atlas/",
     "blurb": "A reading platform that proves what it shows: the text is the file's text, the divisions are the book's own, and an independent copy says the book came in whole and in order. A work is now delivered in pieces — a manifest, then the words a part at a time — so the Bible's first verse draws in a tenth of a second instead of after 6.4 MB.",
     "h": 91.4,
-    "loc": 24982,
+    "loc": 25948,
     "centre": [
      -0.23615,
      51.523278
