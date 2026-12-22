@@ -15,7 +15,7 @@
     "url": "https://github.com/zipslap/deskpet",
     "blurb": "A voxel pet that lives on your desktop and talks to any AI — Claude, OpenAI, Gemini, a local model. Highlight anything on screen and press his button: he reads it, looks at the screen and answers, without you typing a question. Offline voices, and he redraws his own body plan on request.",
     "h": 159.0,
-    "loc": 27197,
+    "loc": 27242,
     "centre": [
      -0.2385,
      51.5225
@@ -25,12 +25,12 @@
      "type": "stand-in",
      "why": "A building in the model stands in for the project. DeskPet has no address: it runs on whatever desk it is installed on."
     },
-    "detail": "Click the cat to chat, or talk out loud and hear it answer in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Since v0.12 he can be dropped onto any window and asked about what you are looking at: highlight a sentence, press the “?” beside him, and he reads the selection, takes a screenshot for context and answers in a bubble, working out what you need rather than waiting to be asked. He also puts himself in the least intrusive corner of whatever you are working in, and stands still when there is nowhere good. Ask him to become a mermaid and the AI redesigns the voxel body live, no code involved.",
+    "detail": "Click the cat to chat, or talk out loud; he answers in text, or, with “Speak replies” switched on, in a voice that runs on your own machine. It is a face for whatever model you already pay for — Claude, ChatGPT, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Ollama or LM Studio, switchable mid-conversation — and with nothing configured it is an offline demo. Since v0.12 he can be dropped onto any window and asked about what you are looking at: highlight a sentence, press the “?” beside him, and he reads the selection, takes a screenshot for context and answers in a bubble, working out what you need rather than waiting to be asked. He also puts himself in the least intrusive corner of whatever you are working in, and stands still when there is nowhere good. Ask him to become a mermaid and the AI redesigns the voxel body live, no code involved.",
     "points": [
      "Reads what you highlight and helps with it unprompted — one button, no question typed",
      "Perches out of the way of the window you are in; never over your highlight",
      "Any provider, switchable mid-chat, or a local model",
-     "179 offline neural voices in 49 languages, plus offline speech recognition",
+     "179 offline neural voices in 49 languages, off until you switch them on, plus offline speech recognition",
      "Only the selection is read, never from a password manager, never written to disk",
      "macOS, Windows and Linux installers, MIT licensed"
     ],

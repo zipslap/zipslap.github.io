@@ -2,6 +2,17 @@
 
 Running log. Newest entry first; format in `README.md`.
 
+## 2026-12-22 — spoken replies are optional, off by default
+He used to read every reply aloud. Now he answers in text unless you ask for the
+voice: a "Speak replies" checkbox in the right-click menu (the chat panel's Sound
+button is the same switch) turns it on, and the choice is remembered between
+launches. With it off, no speech is generated at all — chat answers and the help
+button's balloon alike — and the offline voice model is not even loaded at
+launch. The end-to-end runs now check that default directly: no speech for any
+reply until it is switched on, with a control run confirming the check catches it.
+
+Map: detail + points + loc rewritten. Picture: not taken (app was not running).
+
 ## 2026-12-18 (later) — a button that looks like his, and tools that say what they are
 v0.13.0. Two pieces of the interface were doing their job badly, and looking at
 them rather than at the code was what showed it.
