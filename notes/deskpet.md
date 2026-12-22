@@ -10,6 +10,8 @@ launches. With it off, no speech is generated at all — chat answers and the he
 button's balloon alike — and the offline voice model is not even loaded at
 launch. The end-to-end runs now check that default directly: no speech for any
 reply until it is switched on, with a control run confirming the check catches it.
+Released the same day as v0.14.0 (installers for macOS, Windows and Linux on
+GitHub), with the CI actions moved onto Node 24.
 
 Map: detail + points + loc rewritten. Picture: not taken (app was not running).
 
