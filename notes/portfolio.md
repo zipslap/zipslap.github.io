@@ -1,10 +1,15 @@
-# ragni.it — the site itself
+# The portfolio itself
 
 Running log. Newest entry first; format in `README.md`.
 
 Not one of the five projects on the map, so it has no building and no card.
 It gets a log anyway, because the routine in `../UPDATING.md` covers every
 project and this is the one the routine runs on.
+
+## 2026-12-29 — the site is rebuilt as a model on a table
+The full-screen map is replaced by a model of west London you can turn, with a flag for each project. Lift a block and its lid opens on a small scene of what the project does. About, CV and contact have their own page, and there is a plain list for anyone whose browser cannot run 3D. The older map and its three trials are in the git history before this date.
+
+Map: everything rewritten in `app/projects.js` / new pictures, new share image.
 
 ## 2026-12-15 — a project is a block of buildings, not one building
 One building per project turned out to be useless, which is what he said: at
